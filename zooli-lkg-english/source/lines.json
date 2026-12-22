@@ -1,0 +1,1590 @@
+{
+"yay1": {
+"v": "ollie",
+"en": "Wonderful!",
+"kn": "ಶಭಾಷ್!"
+},
+"yay2": {
+"v": "ollie",
+"en": "Well done!",
+"kn": "ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ!"
+},
+"yay3": {
+"v": "ollie",
+"en": "You did it!",
+"kn": "ನೀನು ಗೆದ್ದೆ!"
+},
+"try": {
+"v": "ollie",
+"en": "Almost! Try again.",
+"kn": "ಪರವಾಗಿಲ್ಲ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸು."
+},
+"path": {
+"v": "ollie",
+"en": "Follow the path. Tap the glowing level!",
+"kn": "ಹಾದಿಯಲ್ಲಿ ಹೋಗೋಣ. ಹೊಳೆಯುವ ಹಂತವನ್ನು ಮುಟ್ಟು!"
+},
+"locked": {
+"v": "ollie",
+"en": "Finish the glowing level first!",
+"kn": "ಮೊದಲು ಹೊಳೆಯುವ ಹಂತವನ್ನು ಮುಗಿಸು!"
+},
+"gift": {
+"v": "ollie",
+"en": "You finished this world! A new world is open!",
+"kn": "ನೀನು ಈ ಲೋಕವನ್ನು ಮುಗಿಸಿದೆ! ಹೊಸ ಲೋಕ ತೆರೆದಿದೆ!"
+},
+"name": {
+"v": "ollie",
+"en": "What is your name? Ask a grown up to help you.",
+"kn": "ನಿನ್ನ ಹೆಸರೇನು? ಬರೆಯಲು ದೊಡ್ಡವರ ಸಹಾಯ ಕೇಳು."
+},
+"nice": {
+"v": "ollie",
+"en": "What a lovely name!",
+"kn": "ಎಷ್ಟು ಚಂದದ ಹೆಸರು!"
+},
+"yes1": {
+"v": "ollie",
+"en": "Very good!",
+"kn": "ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ!"
+},
+"yes2": {
+"v": "ollie",
+"en": "That is right!",
+"kn": "ಸರಿಯಾಗಿದೆ!"
+},
+"yes3": {
+"v": "ollie",
+"en": "Excellent!",
+"kn": "ಅದ್ಭುತ!"
+},
+"yes4": {
+"v": "ollie",
+"en": "Yes! Well done.",
+"kn": "ಹೌದು! ಶಾಬಾಶ್."
+},
+"heard": {
+"v": "ollie",
+"en": "Lovely! Now listen to your voice.",
+"kn": "ಸುಂದರ! ಈಗ ನಿನ್ನ ಧ್ವನಿ ಕೇಳು."
+},
+"nohear": {
+"v": "ollie",
+"en": "I could not hear you. Say it a little louder.",
+"kn": "ನನಗೆ ಕೇಳಿಸಲಿಲ್ಲ. ಸ್ವಲ್ಪ ಜೋರಾಗಿ ಹೇಳು."
+},
+"sayit": {
+"v": "ollie",
+"en": "Say it aloud, then tap the tick.",
+"kn": "ಜೋರಾಗಿ ಹೇಳು, ನಂತರ ಟಿಕ್ ಮುಟ್ಟು."
+},
+"h_watch": {
+"v": "panchi",
+"kn": "ನೋಡು, ಕೇಳು, ಜೊತೆಗೆ ಹೇಳು."
+},
+"h_pick": {
+"v": "panchi",
+"kn": "ಸರಿಯಾದ ಚಿತ್ರವನ್ನು ಮುಟ್ಟು."
+},
+"h_scene": {
+"v": "panchi",
+"kn": "ಚಿತ್ರದಲ್ಲಿ ಹುಡುಕು."
+},
+"h_trace": {
+"v": "panchi",
+"kn": "ಚುಕ್ಕೆಯಿಂದ ಶುರು ಮಾಡಿ, ಬೆರಳಿನಿಂದ ತಿದ್ದು."
+},
+"h_cover": {
+"v": "panchi",
+"kn": "ಬೆರಳಿನಿಂದ ಬಣ್ಣ ತುಂಬು."
+},
+"h_match": {
+"v": "panchi",
+"kn": "ಒಂದೇ ತರಹದ ಅಕ್ಷರಗಳನ್ನು ಜೋಡಿಸು."
+},
+"h_grid": {
+"v": "panchi",
+"kn": "ಹೇಳಿದ ಅಕ್ಷರವನ್ನು ಹುಡುಕು."
+},
+"h_spot": {
+"v": "panchi",
+"kn": "ಮೂರು ವ್ಯತ್ಯಾಸಗಳನ್ನು ಹುಡುಕು."
+},
+"h_fill": {
+"v": "panchi",
+"kn": "ಬಿಟ್ಟ ಅಕ್ಷರವನ್ನು ತುಂಬು."
+},
+"h_move": {
+"v": "panchi",
+"kn": "ನೋಡು, ನೀನೂ ಹಾಗೆ ಮಾಡು."
+},
+"h_chant": {
+"v": "panchi",
+"kn": "ಜೊತೆಗೆ ಹೇಳು, ಕ್ರಮವಾಗಿ ಮುಟ್ಟು."
+},
+"h_palm": {
+"v": "panchi",
+"kn": "ನಿನ್ನ ಕೈ ಅಚ್ಚು ಹಾಕು."
+},
+"h_drag": {
+"v": "panchi",
+"kn": "ಸರಿಯಾದ ಜಾಗಕ್ಕೆ ಎಳೆದು ಇಡು."
+},
+"h_mic": {
+"v": "panchi",
+"kn": "ಈಗ ನೀನು ಹೇಳು. ಮೈಕ್ ಮುಟ್ಟಿ ಮಾತನಾಡು."
+},
+"x4da72921": {
+"v": "ollie",
+"en": "Hello, Zooli!."
+},
+"x985d4a6d": {
+"v": "ollie",
+"en": "Say it with me!"
+},
+"xa0ed04e7": {
+"v": "tara",
+"en": "Good morning!"
+},
+"x7d4875c2": {
+"v": "tara",
+"en": "Good night!"
+},
+"x5c8ed62e": {
+"v": "tara",
+"en": "Hello!"
+},
+"xb55554a9": {
+"v": "tara",
+"en": "Goodbye!"
+},
+"x65abca7c": {
+"v": "ollie",
+"en": "Where is good morning?"
+},
+"x3177dd2e": {
+"v": "ollie",
+"en": "Where is good night?"
+},
+"x12095fb2": {
+"v": "ollie",
+"en": "Who is saying hello?"
+},
+"x6d0cca09": {
+"v": "ollie",
+"en": "This is me."
+},
+"x7c81546e": {
+"v": "ollie",
+"en": "Who are you? Tap the picture."
+},
+"xcbc72d83": {
+"v": "ollie",
+"en": "Look! This is your name."
+},
+"xc80e111e": {
+"v": "ollie",
+"en": "Choose your favourite colour. Colour the pencil!"
+},
+"x11e41e06": {
+"v": "ollie",
+"en": "Clap, clap, clap."
+},
+"x417a8e36": {
+"v": "ollie",
+"en": "Sing and move with me!"
+},
+"x7d3a11f1": {
+"v": "tara",
+"en": "Our two hands go clap, clap, clap!"
+},
+"x5e5887b1": {
+"v": "tara",
+"en": "Our two legs go tap, tap, tap!"
+},
+"x30b09148": {
+"v": "tara",
+"en": "Our one head wears a cap, cap, cap!"
+},
+"x04c498f4": {
+"v": "ollie",
+"en": "What do we clap?"
+},
+"x56bb9bd0": {
+"v": "ollie",
+"en": "What do we tap?"
+},
+"xd006dda8": {
+"v": "ollie",
+"en": "What goes on our head?"
+},
+"x799af885": {
+"v": "ollie",
+"en": "Rani's first day."
+},
+"x4db49a37": {
+"v": "ollie",
+"en": "Listen to the story of Rani."
+},
+"x0db2c11f": {
+"v": "tara",
+"en": "Today is Rani's first day at school."
+},
+"xfb552e7a": {
+"v": "tara",
+"en": "Rani holds Amma's hand very tight."
+},
+"x2ad4f971": {
+"v": "tara",
+"en": "At the gate, Rani feels shy. Don't go, Amma!"
+},
+"xc37fa165": {
+"v": "tara",
+"en": "Amma says, I will be here when you come out."
+},
+"x8f96f29d": {
+"v": "tara",
+"en": "A smiling teacher takes Rani inside. Rani waves. Bye bye, Amma!"
+},
+"xf67b2a60": {
+"v": "ollie",
+"en": "Where did Rani go?"
+},
+"x36383c7c": {
+"v": "ollie",
+"en": "Who held Rani's hand?"
+},
+"xa70c082c": {
+"v": "ollie",
+"en": "Who took Rani inside?"
+},
+"xff3eafc6": {
+"v": "ollie",
+"en": "Let us move! Watch, then do it too."
+},
+"x1d2b8845": {
+"v": "ollie",
+"en": "Sit!"
+},
+"x99be0906": {
+"v": "ollie",
+"en": "Stand!"
+},
+"x672ddbdd": {
+"v": "ollie",
+"en": "Walk!"
+},
+"x7780980e": {
+"v": "ollie",
+"en": "Run!"
+},
+"x640dfd5b": {
+"v": "ollie",
+"en": "Stop!"
+},
+"x259cbce5": {
+"v": "ollie",
+"en": "Dance!"
+},
+"x27f6ef5c": {
+"v": "ollie",
+"en": "Clap your hands!"
+},
+"xcedbc63e": {
+"v": "ollie",
+"en": "Wave your arms!"
+},
+"x3d9aa076": {
+"v": "ollie",
+"en": "Raise your hand!"
+},
+"x8e896ca2": {
+"v": "ollie",
+"en": "Touch your toes!"
+},
+"x6bf5f3ca": {
+"v": "ollie",
+"en": "Bend your waist!"
+},
+"x76d99717": {
+"v": "ollie",
+"en": "Stamp your feet!"
+},
+"xbf58eb83": {
+"v": "ollie",
+"en": "Paper magic."
+},
+"x6d07fd88": {
+"v": "ollie",
+"en": "Stick paper bits on the elephant!"
+},
+"x9862e472": {
+"v": "ollie",
+"en": "Now stick paper balls on the flower!"
+},
+"x84cd4109": {
+"v": "ollie",
+"en": "Colour splash."
+},
+"xa5cf9fde": {
+"v": "ollie",
+"en": "Scribble! Use any colour you like."
+},
+"xedf4f7ac": {
+"v": "ollie",
+"en": "Print your hands!"
+},
+"x346cd3dd": {
+"v": "ollie",
+"en": "Left hand. Blue!"
+},
+"xfcc1cc63": {
+"v": "ollie",
+"en": "Right hand. Red!"
+},
+"xb5d0690a": {
+"v": "ollie",
+"en": "My day."
+},
+"x4e9e9c23": {
+"v": "ollie",
+"en": "Let us talk about our day."
+},
+"x6b28cc7e": {
+"v": "tara",
+"en": "I wake up."
+},
+"xb09782b7": {
+"v": "tara",
+"en": "I brush my teeth."
+},
+"x8dc56cf2": {
+"v": "tara",
+"en": "I eat my food."
+},
+"xe2b47848": {
+"v": "tara",
+"en": "I play."
+},
+"xa98f64bb": {
+"v": "tara",
+"en": "I read my book."
+},
+"x90f96f75": {
+"v": "tara",
+"en": "I go to sleep."
+},
+"xf13c5384": {
+"v": "ollie",
+"en": "What do you do when you wake up?"
+},
+"x830553b6": {
+"v": "ollie",
+"en": "What do you do when you are hungry?"
+},
+"xe2a79892": {
+"v": "ollie",
+"en": "What do you do at night?"
+},
+"xddb725af": {
+"v": "ollie",
+"en": "Family time."
+},
+"x04c5ecdb": {
+"v": "ollie",
+"en": "Point to the father."
+},
+"x586fc6dd": {
+"v": "ollie",
+"en": "Point to the grandmother."
+},
+"xc9e8dbaa": {
+"v": "ollie",
+"en": "Point to the child who is lifting a hand."
+},
+"xdb665b7c": {
+"v": "ollie",
+"en": "Point to the mother."
+},
+"x69c9f929": {
+"v": "ollie",
+"en": "Scribble on the window!"
+},
+"xb0a999a6": {
+"v": "ollie",
+"en": "Sleeping lines."
+},
+"x1e363ca7": {
+"v": "ollie",
+"en": "Left to right, left to right. My name is sleeping line."
+},
+"xe10c9f58": {
+"v": "ollie",
+"en": "Help the animals find their food!"
+},
+"xdfeef050": {
+"v": "ollie",
+"en": "Sleeping lines, all by myself."
+},
+"x7a9b90ae": {
+"v": "ollie",
+"en": "Now you draw it. Go from dot to dot."
+},
+"x1ececcea": {
+"v": "ollie",
+"en": "Run and play."
+},
+"xf17a7971": {
+"v": "ollie",
+"en": "Sing with me!"
+},
+"x2384bb30": {
+"v": "tara",
+"en": "Children run and children play!"
+},
+"x11598392": {
+"v": "tara",
+"en": "Jump, jump, jump, every day!"
+},
+"xea2d5cb9": {
+"v": "tara",
+"en": "Read a book and eat a treat,"
+},
+"xbd0b90a6": {
+"v": "tara",
+"en": "Share with every friend you meet!"
+},
+"xd37680e7": {
+"v": "ollie",
+"en": "Who is running?"
+},
+"x291d091d": {
+"v": "ollie",
+"en": "What can you read?"
+},
+"xc4df9473": {
+"v": "ollie",
+"en": "Standing lines."
+},
+"xf841445a": {
+"v": "ollie",
+"en": "Top to bottom, top to bottom. My name is standing line."
+},
+"xbd07613b": {
+"v": "ollie",
+"en": "Drop each pencil into its cup!"
+},
+"x7e281da5": {
+"v": "ollie",
+"en": "At the fair."
+},
+"x6663a41a": {
+"v": "ollie",
+"en": "Find the balloon."
+},
+"x8d5fcb72": {
+"v": "ollie",
+"en": "Find the big wheel."
+},
+"xdd28e96f": {
+"v": "ollie",
+"en": "Find the food."
+},
+"x1df8c398": {
+"v": "ollie",
+"en": "Find the clay pots."
+},
+"xc8336c8b": {
+"v": "ollie",
+"en": "Find the cow."
+},
+"x02f9e6f1": {
+"v": "ollie",
+"en": "Standing lines, all by myself."
+},
+"x19e8817f": {
+"v": "ollie",
+"en": "Go from the top dot to the bottom dot."
+},
+"x54a745b2": {
+"v": "ollie",
+"en": "Light up the bulbs!"
+},
+"x440eb8d7": {
+"v": "ollie",
+"en": "Rahim likes to read."
+},
+"xd3d4676d": {
+"v": "ollie",
+"en": "Listen to the story of Rahim."
+},
+"x2b202bb9": {
+"v": "tara",
+"en": "Rahim loves his book. Who can he read to?"
+},
+"x2810c284": {
+"v": "tara",
+"en": "Sister is fast asleep."
+},
+"x9cd64f42": {
+"v": "tara",
+"en": "Mother is busy. Grandmother is busy too."
+},
+"x2ec086e6": {
+"v": "tara",
+"en": "Father is busy. Grandfather is busy too."
+},
+"xee898ae2": {
+"v": "tara",
+"en": "Then who can I read to?"
+},
+"x3bde32d5": {
+"v": "tara",
+"en": "I know! I can read to myself!"
+},
+"x893074d9": {
+"v": "ollie",
+"en": "What does Rahim love?"
+},
+"xa5269c9b": {
+"v": "ollie",
+"en": "Who was asleep?"
+},
+"x536857cd": {
+"v": "ollie",
+"en": "Who read the book?"
+},
+"x90f6f1a5": {
+"v": "ollie",
+"en": "Build a ladder."
+},
+"x43480efa": {
+"v": "ollie",
+"en": "Sleeping and standing lines together. Build the bridge!"
+},
+"x897fa286": {
+"v": "ollie",
+"en": "Tiger twins."
+},
+"x94c14c17": {
+"v": "ollie",
+"en": "Find three things that are different!"
+},
+"x75c38198": {
+"v": "ollie",
+"en": "The four-line house."
+},
+"x721af536": {
+"v": "ollie",
+"en": "Meet the four lines."
+},
+"x52f236c3": {
+"v": "ollie",
+"en": "Top red line."
+},
+"xd7b0fe35": {
+"v": "ollie",
+"en": "First blue line."
+},
+"x62425558": {
+"v": "ollie",
+"en": "Second blue line."
+},
+"x1ef45b87": {
+"v": "ollie",
+"en": "Bottom red line."
+},
+"x57e58e3a": {
+"v": "ollie",
+"en": "Standing line. Start from the dot."
+},
+"x6ae85fee": {
+"v": "ollie",
+"en": "Sleeping line. Start from the dot."
+},
+"xbc4bba28": {
+"v": "ollie",
+"en": "What are they doing?."
+},
+"xeb41d0bf": {
+"v": "ollie",
+"en": "Point to the father. He is playing with blocks."
+},
+"xbec4a53d": {
+"v": "ollie",
+"en": "Point to the dog. It has a ball."
+},
+"x0dff62df": {
+"v": "ollie",
+"en": "Point to the girl. She is sitting on the mat."
+},
+"xe51c113a": {
+"v": "ollie",
+"en": "Point to the mother. She is reading a book."
+},
+"x15c411da": {
+"v": "ollie",
+"en": "Letters T, L, I."
+},
+"x0dd66dad": {
+"v": "ollie",
+"en": "This is the letter T. Trace it. Start from the dot."
+},
+"xa9039dbb": {
+"v": "ollie",
+"en": "T!"
+},
+"x09518b2d": {
+"v": "ollie",
+"en": "This is the letter L. Trace it. Start from the dot."
+},
+"x8c97950e": {
+"v": "ollie",
+"en": "L!"
+},
+"xf675051a": {
+"v": "ollie",
+"en": "This is the letter I. Trace it. Start from the dot."
+},
+"x238aa573": {
+"v": "ollie",
+"en": "I!"
+},
+"x039f68ce": {
+"v": "ollie",
+"en": "Letter twins."
+},
+"x4286c206": {
+"v": "ollie",
+"en": "It's raining."
+},
+"xbf0f4e51": {
+"v": "tara",
+"en": "It's raining, it's pouring,"
+},
+"xd6cb96de": {
+"v": "tara",
+"en": "The old man is snoring."
+},
+"xd501119a": {
+"v": "tara",
+"en": "He went to bed and bumped his head,"
+},
+"x1f6f3174": {
+"v": "tara",
+"en": "And couldn't get up in the morning!"
+},
+"x4d4e6ccf": {
+"v": "ollie",
+"en": "What is falling from the sky?"
+},
+"xa24cd33c": {
+"v": "ollie",
+"en": "Who was snoring?"
+},
+"xa5cbdd6c": {
+"v": "ollie",
+"en": "Letters H, F, E."
+},
+"x593f5798": {
+"v": "ollie",
+"en": "This is the letter H. Trace it. Start from the dot."
+},
+"xc57c8332": {
+"v": "ollie",
+"en": "H!"
+},
+"xba2f7433": {
+"v": "ollie",
+"en": "This is the letter F. Trace it. Start from the dot."
+},
+"x4b239367": {
+"v": "ollie",
+"en": "F!"
+},
+"x32415c47": {
+"v": "ollie",
+"en": "This is the letter E. Trace it. Start from the dot."
+},
+"xbb94555f": {
+"v": "ollie",
+"en": "E!"
+},
+"xd57570a4": {
+"v": "ollie",
+"en": "Find my letter."
+},
+"xb87196aa": {
+"v": "ollie",
+"en": "Find the letter T."
+},
+"x6a5826dc": {
+"v": "ollie",
+"en": "Find the letter E."
+},
+"x73f7ae92": {
+"v": "ollie",
+"en": "Find the letter F."
+},
+"x625775fd": {
+"v": "ollie",
+"en": "Find the letter H."
+},
+"xcbb09d98": {
+"v": "ollie",
+"en": "The bee and the elephant."
+},
+"x59544e34": {
+"v": "ollie",
+"en": "Listen to the story."
+},
+"x68d8e24a": {
+"v": "tara",
+"en": "Little Bee is lost. She cannot find her home."
+},
+"x6ba6489f": {
+"v": "tara",
+"en": "Kind Mr. Elephant says, I will help you!"
+},
+"x978a34ce": {
+"v": "tara",
+"en": "Is it this nest? No! A bird lives here."
+},
+"x1f0f8dd8": {
+"v": "tara",
+"en": "Is it this cave? No! A bat lives here."
+},
+"xd8a3fc70": {
+"v": "tara",
+"en": "Is it this hive? Yes! This is my home!"
+},
+"x1821d459": {
+"v": "tara",
+"en": "Thank you, Mr. Elephant!"
+},
+"x0b36f291": {
+"v": "ollie",
+"en": "Who was lost?"
+},
+"xe728a091": {
+"v": "ollie",
+"en": "Who helped the bee?"
+},
+"x6e9acfa5": {
+"v": "ollie",
+"en": "Where is the bee's home?"
+},
+"xefa853be": {
+"v": "ollie",
+"en": "Slanting lines."
+},
+"xef545859": {
+"v": "ollie",
+"en": "Right slanting line. Slide down!"
+},
+"x42e3a86a": {
+"v": "ollie",
+"en": "Left slanting line. Slide down!"
+},
+"xc41e5a9a": {
+"v": "ollie",
+"en": "My free time."
+},
+"x137a313b": {
+"v": "ollie",
+"en": "What do you like to do?"
+},
+"x3888e27c": {
+"v": "tara",
+"en": "Travelling."
+},
+"x1c567497": {
+"v": "tara",
+"en": "Dancing."
+},
+"xa8e338ab": {
+"v": "tara",
+"en": "Playing."
+},
+"xfe261158": {
+"v": "tara",
+"en": "Reading."
+},
+"xe98b3781": {
+"v": "ollie",
+"en": "Tap the one you like best!"
+},
+"x648395fb": {
+"v": "ollie",
+"en": "Colour your picture!"
+},
+"x2f863759": {
+"v": "ollie",
+"en": "Slants on four lines."
+},
+"x1cbd2191": {
+"v": "ollie",
+"en": "Right slanting line. Start from the dot."
+},
+"x9ffdb976": {
+"v": "ollie",
+"en": "Left slanting line. Start from the dot."
+},
+"x65030018": {
+"v": "ollie",
+"en": "Letters A, X."
+},
+"xd27d05bb": {
+"v": "ollie",
+"en": "This is the letter A. Trace it. Start from the dot."
+},
+"x8c63eadb": {
+"v": "ollie",
+"en": "A!"
+},
+"xc5d3e046": {
+"v": "ollie",
+"en": "This is the letter X. Trace it. Start from the dot."
+},
+"x41d6b1fe": {
+"v": "ollie",
+"en": "X!"
+},
+"x8fc38801": {
+"v": "ollie",
+"en": "Letters V, W."
+},
+"xdbb6932d": {
+"v": "ollie",
+"en": "This is the letter V. Trace it. Start from the dot."
+},
+"x30c12eb5": {
+"v": "ollie",
+"en": "V!"
+},
+"x8d2a101e": {
+"v": "ollie",
+"en": "This is the letter W. Trace it. Start from the dot."
+},
+"xa9d5a60b": {
+"v": "ollie",
+"en": "W!"
+},
+"x341c5329": {
+"v": "ollie",
+"en": "Colour the letters."
+},
+"x8ee8e4c1": {
+"v": "ollie",
+"en": "Find A, W, V and X. Tap to colour them!"
+},
+"x8a521ede": {
+"v": "ollie",
+"en": "Magic words."
+},
+"x33223d3b": {
+"v": "ollie",
+"en": "These are magic words."
+},
+"x4d4e3013": {
+"v": "tara",
+"en": "May I have a laddu, please?"
+},
+"x16fd636c": {
+"v": "tara",
+"en": "Thank you for the gift!"
+},
+"x567cf219": {
+"v": "tara",
+"en": "Oh! I am sorry."
+},
+"x0b5358eb": {
+"v": "ollie",
+"en": "When do we say thank you?"
+},
+"x295efa4b": {
+"v": "ollie",
+"en": "You want a laddu. Say please! Tap the laddu."
+},
+"xbd8eb632": {
+"v": "ollie",
+"en": "Letters Y, M, N."
+},
+"x378a4467": {
+"v": "ollie",
+"en": "This is the letter Y. Trace it. Start from the dot."
+},
+"x717a4041": {
+"v": "ollie",
+"en": "Y!"
+},
+"xebe594dc": {
+"v": "ollie",
+"en": "This is the letter M. Trace it. Start from the dot."
+},
+"x1b4ecf65": {
+"v": "ollie",
+"en": "M!"
+},
+"x39d45753": {
+"v": "ollie",
+"en": "This is the letter N. Trace it. Start from the dot."
+},
+"x5a40a3f6": {
+"v": "ollie",
+"en": "N!"
+},
+"x1286c941": {
+"v": "ollie",
+"en": "Letters K, Z."
+},
+"xf9df5854": {
+"v": "ollie",
+"en": "This is the letter K. Trace it. Start from the dot."
+},
+"x50b2a44b": {
+"v": "ollie",
+"en": "K!"
+},
+"xfdf9c894": {
+"v": "ollie",
+"en": "This is the letter Z. Trace it. Start from the dot."
+},
+"x5fca22be": {
+"v": "ollie",
+"en": "Z!"
+},
+"xf0f3ef40": {
+"v": "ollie",
+"en": "Stripy letters."
+},
+"x002025c8": {
+"v": "ollie",
+"en": "Draw stripes on the letter M!"
+},
+"xa4f93b1a": {
+"v": "ollie",
+"en": "Draw stripes on the letter Z!"
+},
+"x4f73a77c": {
+"v": "ollie",
+"en": "Draw stripes on the letter Y!"
+},
+"x2297e408": {
+"v": "ollie",
+"en": "Draw stripes on the letter N!"
+},
+"x08670c54": {
+"v": "ollie",
+"en": "Draw stripes on the letter K!"
+},
+"xeafd3806": {
+"v": "ollie",
+"en": "Draw stripes on the letter V!"
+},
+"x315debc8": {
+"v": "ollie",
+"en": "Chhuk-chhuk train."
+},
+"xb605ccb8": {
+"v": "ollie",
+"en": "Listen to Mary's story."
+},
+"xb7b74ffd": {
+"v": "tara",
+"en": "Mary takes her chalk. She draws an engine."
+},
+"xfdf4a4f9": {
+"v": "tara",
+"en": "Oh! The slate is full. Where will the next one go?"
+},
+"xfcb812eb": {
+"v": "tara",
+"en": "She draws on the floor. One more, and one more!"
+},
+"x494a37da": {
+"v": "tara",
+"en": "Now her train is very, very long!"
+},
+"xc2fe2541": {
+"v": "tara",
+"en": "Chhuk, chhuk, chhak! Off it goes!"
+},
+"xb33c0d10": {
+"v": "ollie",
+"en": "What did Mary draw?"
+},
+"xe8a28909": {
+"v": "ollie",
+"en": "Who drew the train?"
+},
+"x7f65f978": {
+"v": "ollie",
+"en": "Curvy lines."
+},
+"xe145380a": {
+"v": "ollie",
+"en": "Curves are fun! Trace the curve."
+},
+"x60a2a755": {
+"v": "ollie",
+"en": "Days of the week."
+},
+"x1a4a7ebe": {
+"v": "ollie",
+"en": "Sing the days with me!"
+},
+"x19df32b9": {
+"v": "tara",
+"en": "Sunday"
+},
+"x8c472a1a": {
+"v": "tara",
+"en": "Monday"
+},
+"x64f5ef88": {
+"v": "tara",
+"en": "Tuesday"
+},
+"x920e3590": {
+"v": "tara",
+"en": "Wednesday"
+},
+"xb36f02ab": {
+"v": "tara",
+"en": "Thursday"
+},
+"x0bc6e6d7": {
+"v": "tara",
+"en": "Friday"
+},
+"xe89b08d6": {
+"v": "tara",
+"en": "Saturday"
+},
+"x1c565382": {
+"v": "ollie",
+"en": "Name the pictures."
+},
+"x3f5e01e0": {
+"v": "ollie",
+"en": "Look and say."
+},
+"xb5c6d124": {
+"v": "tara",
+"en": "Fan."
+},
+"x0473eeb8": {
+"v": "tara",
+"en": "Bat."
+},
+"x2868a842": {
+"v": "tara",
+"en": "Car."
+},
+"x695afad2": {
+"v": "tara",
+"en": "Ant."
+},
+"x9b0a3c17": {
+"v": "tara",
+"en": "Tap."
+},
+"x123d34ed": {
+"v": "tara",
+"en": "Pan."
+},
+"x75ffc8e7": {
+"v": "ollie",
+"en": "Where is the fan?"
+},
+"xa8589ccf": {
+"v": "ollie",
+"en": "Where is the bat?"
+},
+"x70bf0bb9": {
+"v": "ollie",
+"en": "Where is the car?"
+},
+"xf6a23bb3": {
+"v": "ollie",
+"en": "Where is the ant?"
+},
+"x2104eee9": {
+"v": "ollie",
+"en": "Where is the tap?"
+},
+"x718d53a3": {
+"v": "ollie",
+"en": "Where is the pan?"
+},
+"x35ad27a1": {
+"v": "ollie",
+"en": "Letters C, O."
+},
+"x5d9c8853": {
+"v": "ollie",
+"en": "This is the letter C. Trace it. Start from the dot."
+},
+"x6cdeacbd": {
+"v": "ollie",
+"en": "C!"
+},
+"xbb0c7a02": {
+"v": "ollie",
+"en": "This is the letter O. Trace it. Start from the dot."
+},
+"xd7dc6673": {
+"v": "ollie",
+"en": "O!"
+},
+"xc51c366b": {
+"v": "ollie",
+"en": "Letters Q, G."
+},
+"xf816a533": {
+"v": "ollie",
+"en": "This is the letter Q. Trace it. Start from the dot."
+},
+"x22902129": {
+"v": "ollie",
+"en": "Q!"
+},
+"xcf89a8d5": {
+"v": "ollie",
+"en": "This is the letter G. Trace it. Start from the dot."
+},
+"x93f0487d": {
+"v": "ollie",
+"en": "G!"
+},
+"x8154ff16": {
+"v": "ollie",
+"en": "Carrot letters."
+},
+"x12dd64c2": {
+"v": "ollie",
+"en": "Our holidays."
+},
+"x3b393a4e": {
+"v": "ollie",
+"en": "A holiday story."
+},
+"x53056ee6": {
+"v": "tara",
+"en": "On Sunday, Ravi and Sita clean the house."
+},
+"xa387326a": {
+"v": "tara",
+"en": "On Monday, they visit their uncle."
+},
+"xc4fb708e": {
+"v": "tara",
+"en": "On Tuesday, they go to the market."
+},
+"x157a7e92": {
+"v": "tara",
+"en": "On Wednesday, they swim."
+},
+"x5ee4fc63": {
+"v": "tara",
+"en": "On Thursday, they see the zoo."
+},
+"xb899f723": {
+"v": "tara",
+"en": "On Friday, they go to the fair."
+},
+"x8bab9fd8": {
+"v": "tara",
+"en": "On Saturday, they have a picnic. What a happy holiday!"
+},
+"xaeaa77e6": {
+"v": "ollie",
+"en": "What did they see on Thursday?"
+},
+"xe3c8b4e1": {
+"v": "ollie",
+"en": "Where did they go on Friday?"
+},
+"x5b2a2bb4": {
+"v": "ollie",
+"en": "What did they do on Wednesday?"
+},
+"x3094b5bc": {
+"v": "ollie",
+"en": "Letters D, P."
+},
+"xc0b53739": {
+"v": "ollie",
+"en": "This is the letter D. Trace it. Start from the dot."
+},
+"x2c3c69a7": {
+"v": "ollie",
+"en": "D!"
+},
+"xb471c942": {
+"v": "ollie",
+"en": "This is the letter P. Trace it. Start from the dot."
+},
+"x910d7cdf": {
+"v": "ollie",
+"en": "P!"
+},
+"xd205fc34": {
+"v": "ollie",
+"en": "Letters B, R."
+},
+"x7415807b": {
+"v": "ollie",
+"en": "This is the letter B. Trace it. Start from the dot."
+},
+"xf91fdbbe": {
+"v": "ollie",
+"en": "B!"
+},
+"xe143f7df": {
+"v": "ollie",
+"en": "This is the letter R. Trace it. Start from the dot."
+},
+"xdcf95f61": {
+"v": "ollie",
+"en": "R!"
+},
+"xd163703d": {
+"v": "ollie",
+"en": "Hunt the Q."
+},
+"xcfc84617": {
+"v": "ollie",
+"en": "Find every letter Q!"
+},
+"xa61a619f": {
+"v": "ollie",
+"en": "Bicycle twins."
+},
+"x225e3e63": {
+"v": "ollie",
+"en": "Letters S, U, J."
+},
+"x6403955c": {
+"v": "ollie",
+"en": "This is the letter S. Trace it. Start from the dot."
+},
+"xe17d6782": {
+"v": "ollie",
+"en": "S!"
+},
+"x5bb3ec68": {
+"v": "ollie",
+"en": "This is the letter U. Trace it. Start from the dot."
+},
+"xd64b2423": {
+"v": "ollie",
+"en": "U!"
+},
+"xdbda4676": {
+"v": "ollie",
+"en": "This is the letter J. Trace it. Start from the dot."
+},
+"x520e5450": {
+"v": "ollie",
+"en": "J!"
+},
+"xd3bdfa33": {
+"v": "ollie",
+"en": "Months of the year."
+},
+"x7be95459": {
+"v": "ollie",
+"en": "Sing the months with me!"
+},
+"xa2d64ac9": {
+"v": "tara",
+"en": "January"
+},
+"x56b4526a": {
+"v": "tara",
+"en": "February"
+},
+"x234ae978": {
+"v": "tara",
+"en": "March"
+},
+"xcbd0f5b5": {
+"v": "tara",
+"en": "April"
+},
+"x1013c715": {
+"v": "tara",
+"en": "May"
+},
+"x32df7c8a": {
+"v": "tara",
+"en": "June"
+},
+"xe6abe8ae": {
+"v": "tara",
+"en": "July"
+},
+"x699781a6": {
+"v": "tara",
+"en": "August"
+},
+"x3df1f790": {
+"v": "tara",
+"en": "September"
+},
+"x71c9f294": {
+"v": "tara",
+"en": "October"
+},
+"x224c8e37": {
+"v": "tara",
+"en": "November"
+},
+"xd4602e00": {
+"v": "tara",
+"en": "December"
+},
+"x80cbcacd": {
+"v": "ollie",
+"en": "Trace A to Z."
+},
+"xd51c3726": {
+"v": "ollie",
+"en": "Trace A to Z, in order!"
+},
+"x800dd6e7": {
+"v": "ollie",
+"en": "Latha can dance."
+},
+"xa2aae74a": {
+"v": "ollie",
+"en": "Listen to Latha's story."
+},
+"x65284076": {
+"v": "tara",
+"en": "Komala Ma'am teaches dance. Thaka dhimi thai!"
+},
+"x9e961312": {
+"v": "tara",
+"en": "Lift your left hand! Latha lifts the right."
+},
+"xdf58bc16": {
+"v": "tara",
+"en": "Everybody jump! Latha sits down."
+},
+"x50d61d68": {
+"v": "tara",
+"en": "Everyone giggles. But Ma'am knows what to do."
+},
+"xb3bf4935": {
+"v": "tara",
+"en": "Follow Latha! Up or down, just join in!"
+},
+"x6add9f5e": {
+"v": "tara",
+"en": "Latha can dance. And so can you!"
+},
+"x4abbcfd2": {
+"v": "ollie",
+"en": "Who can dance?"
+},
+"x968f629d": {
+"v": "ollie",
+"en": "Who said, follow Latha?"
+},
+"xb4b9411c": {
+"v": "ollie",
+"en": "Missing letters."
+},
+"x6765cae6": {
+"v": "ollie",
+"en": "Which letter is missing?"
+},
+"x624e0298": {
+"v": "ollie",
+"en": "ABC song."
+},
+"x0ff29eb7": {
+"v": "ollie",
+"en": "Sing A B C with me!"
+},
+"x623edd28": {
+"v": "tara",
+"en": "A."
+},
+"x56f4f89f": {
+"v": "tara",
+"en": "B."
+},
+"xa6c8aa00": {
+"v": "tara",
+"en": "C."
+},
+"x27722627": {
+"v": "tara",
+"en": "D."
+},
+"x7bf696a0": {
+"v": "tara",
+"en": "E."
+},
+"x73fe5945": {
+"v": "tara",
+"en": "F."
+},
+"xab7e8d48": {
+"v": "tara",
+"en": "G."
+},
+"x99a16411": {
+"v": "tara",
+"en": "H."
+},
+"x4f2ee463": {
+"v": "tara",
+"en": "I."
+},
+"xb5e2deda": {
+"v": "tara",
+"en": "J."
+},
+"xef99993e": {
+"v": "tara",
+"en": "K."
+},
+"x01cebd91": {
+"v": "tara",
+"en": "L."
+},
+"x40bf7de9": {
+"v": "tara",
+"en": "M."
+},
+"xe4f3b28c": {
+"v": "tara",
+"en": "N."
+},
+"x2155c57c": {
+"v": "tara",
+"en": "O."
+},
+"x419c3b09": {
+"v": "tara",
+"en": "P."
+},
+"x7ecb9f2d": {
+"v": "tara",
+"en": "Q."
+},
+"xdbbd0cdd": {
+"v": "tara",
+"en": "R."
+},
+"xae7346a5": {
+"v": "tara",
+"en": "S."
+},
+"x41b075e8": {
+"v": "tara",
+"en": "T."
+},
+"x3ebcdc3b": {
+"v": "tara",
+"en": "U."
+},
+"xf02e3ef8": {
+"v": "tara",
+"en": "V."
+},
+"x74057b90": {
+"v": "tara",
+"en": "W."
+},
+"x832944e4": {
+"v": "tara",
+"en": "X."
+},
+"x52235e71": {
+"v": "tara",
+"en": "Y."
+},
+"x80f0bbf8": {
+"v": "tara",
+"en": "Z."
+},
+"x31dc6943": {
+"v": "ollie",
+"en": "All about me."
+},
+"x53b727e2": {
+"v": "ollie",
+"en": "This is your name. Tap the first letter!"
+},
+"x634ecb10": {
+"v": "ollie",
+"en": "I can write A to Z."
+},
+"x9f7e0a86": {
+"v": "ollie",
+"en": "Now write A to Z, all by yourself!"
+},
+"xe4a0959e": {
+"v": "ollie",
+"en": "You did it! You know all your letters. We are so proud of you!"
+},
+"xd4488ad0": {
+"v": "tara",
+"en": "I am a girl!"
+},
+"x385c2b20": {
+"v": "tara",
+"en": "I am a boy!"
+},
+"x7ccf6ca3": {
+"v": "ollie",
+"en": "Ollie says."
+},
+"xd84c9c91": {
+"v": "ollie",
+"en": "Feed the animals! Drag the food to each friend."
+},
+"x220611ee": {
+"v": "ollie",
+"en": "Put each pencil in the cup of the same colour."
+},
+"x6331888b": {
+"v": "ollie",
+"en": "Take each friend home. Drag them to their house."
+},
+"xc88150f3": {
+"v": "ollie",
+"en": "Join the train! Drag the engine and the carriages."
+},
+"xbbc07ecd": {
+"v": "ollie",
+"en": "Find the twins! Drag each letter to its twin."
+},
+"xad8076ca": {
+"v": "ollie",
+"en": "Match the same letters! Drag each letter to its twin."
+},
+"xb8ef6bfd": {
+"v": "ollie",
+"en": "Now you say it! Tap the microphone and speak."
+},
+"x6fc96b1d": {
+"v": "ollie",
+"en": "Please."
+},
+"x787792e1": {
+"v": "ollie",
+"en": "Thank you."
+},
+"x56b2f36a": {
+"v": "ollie",
+"en": "Sorry."
+}
+}
