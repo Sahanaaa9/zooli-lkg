@@ -27,6 +27,12 @@ npm run dev                 # http://localhost:5173
 
 The speech proxy runs on both `dev` and `preview`.
 
+### What the built site shows
+
+`npm run build` puts the **Zooli LKG English** app (`zooli-lkg-english/app`) on the
+home page and this React demo at **`/demo`**. The switch is `lkgHome()` in
+`vite.config.ts`. `npm run dev` still opens the React demo.
+
 ### ▶ The introduction video
 
 Drop the finished video at **`public/videos/zooli-intro.mp4`** — that exact
