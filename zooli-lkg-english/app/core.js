@@ -24,12 +24,12 @@ function wake(){
   if(AC){AC.resume();return}
   const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
   AC=new A();master=AC.createGain();master.connect(AC.destination);mus=AC.createGain();mus.gain.value=0;mus.connect(master);
-  for(const [u,g] of [['v/mus.mp3',.5],['v/amb.mp3',.55]])loadBuf(u).then(b=>{if(!b)return;const s=AC.createBufferSource(),v=AC.createGain();v.gain.value=g;s.buffer=b;s.loop=true;s.connect(v).connect(mus);s.start()});
+  for(const [u,g] of [['v/mus.mp3',.9],['v/amb.mp3',.7]])loadBuf(u).then(b=>{if(!b)return;const s=AC.createBufferSource(),v=AC.createGain();v.gain.value=g;s.buffer=b;s.loop=true;s.connect(v).connect(mus);s.start()});
   duck(false);
 }
 document.addEventListener('visibilitychange',()=>AC&&(document.hidden?AC.suspend():AC.resume()));
 /* music drops well under every voice so small ears catch each word */
-const duck=on=>AC&&mus.gain.setTargetAtTime(!S.music?0:on?.1:.42,AC.currentTime,on?.08:.6);
+const duck=on=>AC&&mus.gain.setTargetAtTime(!S.music?0:on?.06:.7,AC.currentTime,on?.08:.6);
 /* ── lip sync ──
    For every recorded line we measure, 60 times a second, how open a mouth would be: the strength of the vowel band
    (350–1800 Hz, so m/b/p close the beak and s/f/sh hardly open it). While the line plays, the beak shape is picked

@@ -27,15 +27,21 @@ function tree(back){useSubject('en');const s=screen('tree-s'),live=()=>scr==s;le
   /* the top: the friend with stars and coins, the welcome, and the grown-ups' button */
   const hud=h('div','hud hhud');const bd=h('button','bdy');bd.setAttribute('aria-label','Your friend’s room');bd.append(hatOn(med(S.buddy)));bd.onclick=()=>{sfx.pop();store(()=>tree('en'))};const st=h('span','st',`<img src="s/star.webp" alt="Stars"><b>${allStars()}</b>`),co=h('button','st coins',`<img src="r/coin.webp" alt=""><b>${S.coins}</b>`);co.setAttribute('aria-label',`Zooli Store. ${S.coins} coins`);co.onclick=()=>{sfx.coin();store(()=>tree('en'))};hud.append(bd,st,co);
   const gear=rnd('gear',t('grown')+'. '+t('hold'),()=>{});gear.classList.add('gear');gear.title=t('hold');let ht;gear.onpointerdown=()=>{gear.classList.add('hold');ht=setTimeout(()=>{gear.classList.remove('hold');hush();grown(s,()=>tree('en'))},1300)};gear.onpointerup=gear.onpointerleave=()=>{clearTimeout(ht);gear.classList.remove('hold')};gear.onkeydown=e=>{if(e.key=='Enter')grown(s,()=>tree('en'))};
-  const top=h('div','top htop');top.append(hud,h('span','sp'),gear);const hi=h('button','hi'),sign=h('div','tname','<b>Zooli</b>');sign.append(hi);s.append(top,sign);
+  const top=h('div','top htop');/* browsers keep a page silent until the first tap, so this button shows whether the music is really on */
+  const mb=rnd('spk','Music',()=>{S.music=mb.classList.contains('off');save();duck(false);mu();sfx.pop()}),mu=()=>{const off=!AC||!S.music;mb.classList.toggle('off',off);mb.setAttribute('aria-pressed',!off)};mb.classList.add('mbtn');mu();s.addEventListener('click',()=>setTimeout(mu,60));
+  top.append(hud,h('span','sp'),mb,gear);const hi=h('button','hi'),sign=h('div','tname','<b>Zooli</b>');sign.append(hi);s.append(top,sign);
   const hiText=()=>{hi.innerHTML='<img src="s/wave.webp" alt=""><span></span>';$('span',hi).textContent=S.name?`Hello, ${S.name}!`:'What is your name?'};hiText();hi.onclick=()=>{sfx.tap();nameBox()};
 
   const lay=()=>{const W=innerWidth,H=innerHeight,k=Math.max(H/HH,W/HW,0),z=W/k<960?W/960:k,w=HW*z,hh=HH*z,gap=H-hh;stage.style.cssText=`width:${w}px;height:${hh}px;left:${Math.max(W-w,Math.min(0,W/2-w*.5045))}px;top:${gap>0?gap:gap*.35}px`;s.classList.toggle('gap',gap>4);s.style.setProperty('--z',z);const D0=Math.max(30,58*z);P.forEach(b=>b.style.width=b.style.height=D0+'px');
     const q=Math.min(devicePixelRatio||1,1.5);cv.width=W*q;cv.height=H*q;cv.k=q;flies=[...Array(RM?0:30)].map((_,i)=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.2,a:Math.random()*6.3,v:.15+Math.random()*.4,c:['#ffe9a0','#fff','#ffc0dd','#fff3c0'][i%4]}))};lay();onSize=lay;
   const g=cv.getContext('2d');(function fly(){if(!live())return;const k=cv.k,w=cv.width/k,hh=cv.height/k;g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,w,hh);for(const f of flies){f.a+=.012;f.y-=f.v;f.x+=Math.sin(f.a)*.35;if(f.y<-8){f.y=hh+6;f.x=Math.random()*w}const t=.35+.65*Math.abs(Math.sin(f.a*1.7));g.fillStyle=f.c;g.globalAlpha=t*.28;g.beginPath();g.arc(f.x,f.y,f.r*3.4,0,7);g.fill();g.globalAlpha=t;g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill()}requestAnimationFrame(fly)})();
 
-  /* Ollie says hello, by name when she has recorded it */
-  const hello=async()=>{const k=S.name&&await nameKey();if(!live()||busy)return;if(k){const id=k.slice(0,-3);D.txt[id]={en:`Hello, ${S.name}!`};say(id)}else say('T_hello',{cap:1});hi.classList.remove('wv');void hi.offsetWidth;hi.classList.add('wv')};if(AC)setTimeout(hello,500);else firstTouch=()=>hello();
+  /* a happy hello from Ollie: "Yay! Hello, Asha! Let's sing and play!", with a cheer, confetti and Ollie jumping at her door.
+     Coming back from a lesson or a shelf she only says the hello */
+  Object.assign(D.txt,{T_yay:{en:'Yay!'},T_hey:{en:'Hello!'},T_play:{en:'Let’s sing and play!'}});
+  const hello=async()=>{const k=S.name&&await nameKey();if(!live()||busy)return;const id=k?k.slice(0,-3):'T_hey';if(k)D.txt[id]={en:`Hello, ${S.name}!`};hi.classList.remove('wv');void hi.offsetWidth;hi.classList.add('wv');
+    if(back)return say(id);sfx.tada();burstAt(sign,60,1.5);const o=P[0];o.classList.add('joy');setTimeout(()=>o.classList.remove('joy'),3600);await wait(420);if(live()&&!busy)await say(['T_yay',id,'T_play'])};
+  if(AC)setTimeout(hello,500);else firstTouch=()=>hello();
   if(back)s.classList.add('from');
 
   function box(cls){const m=h('div','modal hbox '+cls),d=h('div'),x=rnd('x','Close',()=>{sfx.tap();hush();close()});const close=()=>{m.remove();busy=0};d.append(x);m.append(d);m.onclick=e=>{if(e.target==m)x.onclick()};s.append(m);busy=1;return{m,d,close}}
