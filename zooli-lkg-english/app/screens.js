@@ -129,7 +129,7 @@ async function play(l,only){
       const wt=ws.map(e=>e.textContent.replace(/[^\p{L}\p{N}]/gu,'').length+1.5),tot=wt.reduce((a,b)=>a+b,0)||1,V=seg.reduce((a,x)=>a+x[1]-x[0],0);let run=0;
       ws.forEach((e,k)=>{let v=V*run/tot+1,at=0;run+=wt[k];for(const [a,b] of seg){if(v<=b-a){at=a+v;break}v-=b-a;at=b}setTimeout(()=>{if(my==sayId&&live()&&e.isConnected){ws.forEach(z=>z.classList.remove('on'));e.classList.add('on')}},at)});setTimeout(()=>e0(ws),d*1000)}}});const e0=ws=>{ws.forEach(z=>z.classList.remove('on'));spk.classList.remove('on')};await r;if(!live())return new Promise(()=>{});return true}};
   ol.onclick=()=>{sfx.tap();last.length&&c.ask(last[0])};
-  let bad=0;const title=l.n==1&&S.name?`${KN()?'ನಮಸ್ಕಾರ':'Hello'}, ${S.name}!`:l.title;words(title);if(!only){await enterClass(s,live);if(!live())return;if(l.n==1){await greet(st,c);if(!live())return}await intro(l,st,c);if(!live())return}last=[];
+  let bad=0;const title=l.n==1&&S.name?`${KN()?'ನಮಸ್ಕಾರ':'Hello'}, ${S.name}!`:l.title;words(title);if(!only){await enterClass(s,live);if(!live())return;let hi=l.n==1;if(hi&&!S.name){hi=false;await greet(st,c);if(!live())return}await intro(l,st,c,hi);if(!live())return}last=[];
   for(let i=0;i<steps.length;i++){if(!live())return;dots.children[i].classList.add('on');kind=steps[i].k;st.className='st0 k-'+kind;first=true;words(steps[i].t||steps[i].rounds?.[0].t||l.title);
     try{bad+=await ACT[kind](st,steps[i],c)||0}catch(e){console.error(l.n,kind,e)}if(!live())return;await wait(150)}
   if(only){hush();sfx.win();ol.set('clap',1900);for(let i=0;i<3;i++)setTimeout(()=>live()&&burst(innerWidth*(.3+.2*i),innerHeight*.35,34,1.2),i*220);await wait(1500);if(live())only.back();return}
