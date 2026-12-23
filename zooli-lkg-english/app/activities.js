@@ -23,6 +23,7 @@ const tellName=(b,p,c,busy)=>{if(p[0]=='#'||p[0]=='='||!wordOf(p))return;let on=
 const spellName=async(c,L)=>{for(const x of L)if(c.live()&&D.letters[x])await c.say(D.letters[x].a)};
 /* the new letter glows inside its word */
 const hi1=(w,L)=>{const i=w.indexOf(L);return i<0?w:w.slice(0,i)+'<i>'+L+'</i>'+w.slice(i+L.length)};
+const RPL='<svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-7.700 5.800l2.900.8A5 5 0 1 0 12 7v3.500L6 5.800 12 1z"/></svg>';
 const ACT={
 watch(st,s,c){return new Promise(async done=>{
   let i=0,run=0,intro=1;
@@ -129,17 +130,24 @@ drag(st,s,c){return new Promise(done=>{let bad=0,sel=null,left=s.items.length;st
   box.append(A,B);st.append(box)})},
 /* ── speaking practice: hear it, say it, hear yourself. The sound stays in this page's memory and is dropped straight after. ── */
 async mic(st,s,c){let strm=null,off=!navigator.mediaDevices||!window.MediaRecorder||S.nomic;const stop=()=>{strm&&strm.getTracks().forEach(t=>t.stop());strm=null};let first=true;
-  for(const w of s.words){if(!c.live())break;await new Promise(async ok=>{st.innerHTML='';const b=h('div','speak'),p=h('div','spic',w.p=='buddy'?`<img class="bud" src="i/b_${S.buddy||'redpanda'}.webp" alt="">`:pic(w.p)),tell=()=>w.spell?spellName(c,w.spell):c.say(w.a),t=h('b','sw'),m=h('button','micb',MIC+'<svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" pathLength="100"/></svg>'),n=nav(off?'tick':'next');if(w.p[0]!='#')t.textContent=w.t;m.setAttribute('aria-label','Speak');b.append(p,t,m);st.append(b);n.onclick=()=>{sfx.tap();hush();ok()};
+  for(const w of s.words){if(!c.live())break;await new Promise(async ok=>{st.innerHTML='';const b=h('div','speak'),p=h('div','spic',w.p=='buddy'?`<img class="bud" src="i/b_${S.buddy||'redpanda'}.webp" alt="">`:pic(w.p)),tell=()=>w.spell?spellName(c,w.spell):c.say(w.a),t=h('b','sw'),m=h('button','micb',MIC+'<svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" pathLength="100"/></svg>'),n=nav(off?'tick':'next');if(w.p[0]!='#')t.textContent=w.t;m.setAttribute('aria-label','Speak');
+    /* replay: on the left the teacher says it again, on the right the child hears their own voice again */
+    const row=h('div','mrow'),rp=(cls,img,lb,al)=>{const x=h('button','rpl '+cls,`<span style="background-image:url(${img})"></span><i>${RPL}</i><em>${lb}</em>`);x.setAttribute('aria-label',al);return x},again=rp('ag',CO[SUB].poster,CO[SUB].n,'Listen again'),me=rp('me',`i/b_${S.buddy||'redpanda'}.webp`,KN()?'ನಾನು':'Me','Hear my voice again');me.classList.add('none');row.append(again,m,me);
+    let busy=1,mine=null,q=null;const hold=v=>{busy=v;row.classList.toggle('mbusy',!!v)},quiet=()=>{try{q&&q.stop()}catch(e){}q=null};hold(1);
+    const playMine=async()=>{quiet();duck(true);const g=AC.createGain();q=AC.createBufferSource();q.buffer=mine.a;g.gain.value=Math.min(6,.8/mine.pk);q.connect(g).connect(master);q.start();p.classList.add('beat');me.classList.add('on');await wait(mine.a.duration*1000);p.classList.remove('beat');me.classList.remove('on')};
+    again.onclick=async()=>{if(busy)return;hold(1);m.classList.remove('ready');sfx.pop();hush();again.classList.add('on');p.classList.add('beat');await tell();p.classList.remove('beat');again.classList.remove('on');if(!c.live())return;hold(0);m.classList.add('ready')};
+    me.onclick=async()=>{if(busy||!mine)return;hold(1);m.classList.remove('ready');sfx.pop();hush();await playMine();duck(false);if(!c.live())return;hold(0);m.classList.add('ready')};
+    b.append(p,t,row);st.append(b);n.onclick=()=>{sfx.tap();quiet();hush();ok()};
     const tickMode=()=>{off=true;m.remove();n.innerHTML=IC.tick;n.classList.add('mid');n.onclick=async()=>{n.onclick=null;await bravo(c,p);ok()};b.append(n)};
     if(off)tickMode();
     if(first){await c.ask(off?'sayit':s.a,off?lineText('sayit'):s.t);first=false}else c.words(off?lineText('sayit'):s.t);
-    await tell();if(off)return;m.classList.add('ready');let busy=0;
-    m.onclick=async()=>{if(busy)return;busy=1;hush();m.classList.remove('ready');
-      try{strm=strm||await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){busy=0;tickMode();c.say('sayit');return}
+    await tell();if(!c.live())return;hold(0);if(off)return;m.classList.add('ready');
+    m.onclick=async()=>{if(busy)return;hold(1);hush();m.classList.remove('ready');
+      try{strm=strm||await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){tickMode();await c.say('sayit');hold(0);return}
       if(!c.live())return stop();const R=new MediaRecorder(strm),bits=[];R.ondataavailable=e=>bits.push(e.data);const end=new Promise(r=>R.onstop=r);duck(true);m.classList.add('rec');c.look('listen');R.start();await wait(2600);R.state!='inactive'&&R.stop();await end;m.classList.remove('rec');
       let a=null,pk=0;try{a=await AC.decodeAudioData(await new Blob(bits,{type:R.mimeType}).arrayBuffer());const d=a.getChannelData(0);for(let i=0;i<d.length;i+=7)pk=Math.max(pk,Math.abs(d[i]))}catch(e){}
-      if(!c.live())return stop();if(!a||pk<.02){await c.say('nohear');m.classList.add('ready');busy=0;return}
-      await c.say('heard');duck(true);const q=AC.createBufferSource(),g=AC.createGain();q.buffer=a;g.gain.value=Math.min(6,.8/pk);q.connect(g).connect(master);q.start();p.classList.add('beat');await wait(a.duration*1000);await tell();p.classList.remove('beat');if(!c.live())return stop();sfx.ok();burstAt(p);c.clap();m.classList.add('ready');busy=0;if(!n.isConnected)st.append(n)}
+      if(!c.live())return stop();if(!a||pk<.02){await c.say('nohear');m.classList.add('ready');hold(0);return}
+      mine={a,pk};me.classList.remove('none');await c.say('heard');if(!c.live())return stop();await playMine();if(!c.live()||!b.isConnected)return;again.classList.add('on');await tell();again.classList.remove('on');if(!c.live())return stop();sfx.ok();burstAt(p);c.clap();m.classList.add('ready');hold(0);if(!n.isConnected)st.append(n)}
     st.append(n);n.classList.add('soft')});}
   stop();return 0},
 grid(st,s,c){return new Promise(done=>{let bad=0;st.innerHTML='';c.ask(s.a,s.t);const n=s.cells.length==15?5:4,g=h('div','gr g'+n),W=s.want;g.style.gridTemplate=`repeat(${s.cells.length/n},minmax(0,1fr))/repeat(${n},minmax(0,1fr))`;let left=s.cells.filter(x=>W[x]).length;
