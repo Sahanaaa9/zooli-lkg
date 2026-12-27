@@ -28,7 +28,7 @@ async function board(s, pairs, o) {
     if (busy || c.won || open.includes(c)) return; turn(s, c.el, true); c.seen = true; open.push(c); if (open.length < 2) return;
     busy = true; const [a, b] = open; open = []; await s.wait(520);
     if (a.k !== b.k) { s.tries++; s.sfx.soft(); await Promise.all([s.say(['peek', 'peek2', 'peek3'][miss++ % 3]), s.wait(1300)]); turn(s, a.el, false); turn(s, b.el, false); busy = false; return; }
-    a.won = b.won = true; for (const x of [a, b]) { x.el.classList.add('paired'); s.act(x.el, 'spin', 600); s.sparkle(x.el, { n: 22 }); } s.sfx.good();
+    a.won = b.won = true; for (const x of [a, b]) { x.el.classList.add('paired'); s.act(x.el, 'spin', 600); s.sparkle(x.el, { n: 22 }); } s.sfx.good(); s.cheer();
     const t = trophies[found++]; t.classList.add('full'); s.put(a.pic, { at: s.where(t), w: 11 }); s.sparkle(t, { n: 10 });
     await (o.say ? s.say(o.say(a)) : s.praise()); if (found === pairs.length) { s.help(null); done(); } else busy = false;
   });
@@ -45,7 +45,7 @@ async function pairs(s) {
   for (const ks of [['ball', 'sun', 'ball'], ['butterfly', 'frog', 'cat', 'frog']]) {
     const a = grid(ks.length, { wide: 4, tall: ks.length === 3 ? 3 : 2, gap: ks.length === 3 ? 28 : 23, y: 55, pgap: ks.length === 3 ? 31 : 44, py: 48, pdy: 30 }), twin = ks.find((k, i) => ks.indexOf(k) !== i), es = ks.map((k, i) => ({ k, el: flipCard(s, k, { at: a[i], w: ks.length === 3 ? 25 : 30, up: true, delay: i * 90 }) })); let got = 0;
     s.ask('find'); s.help(() => es.find(e => e.k === twin && !e.on)?.el);
-    await new Promise(go => es.forEach(e => e.el.onclick = () => { if (e.on) return; if (e.k !== twin) { s.wrong(e.el); return s.say('again'); } e.on = true; s.sfx.count(got * 2); e.el.classList.add('paired'); s.act(e.el, 'cheer', 600); s.sparkle(e.el, { n: 14 }); if (++got === 2) go(); })); s.help(null); await s.wait(300); await s.say('yespair'); await s.clear();
+    await new Promise(go => es.forEach(e => e.el.onclick = () => { if (e.on) return; if (e.k !== twin) { s.wrong(e.el); return s.say('again'); } e.on = true; s.sfx.count(got * 2); e.el.classList.add('paired'); s.act(e.el, 'cheer', 600); s.sparkle(e.el, { n: 14 }); if (got) s.cheer(); else s.clap(e.el); if (++got === 2) go(); })); s.help(null); await s.wait(300); await s.say('yespair'); await s.clear();
   }
 }
 

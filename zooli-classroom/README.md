@@ -2,7 +2,7 @@
 
 The teaching part of Zooli on its own, for ages 3 to 6. The class, subject and chapter are already chosen: it opens on the lesson introduction and ends when the lesson is complete. There is no login, home page or menu, and no teaching character.
 
-Everything is taught on a blackboard. A piece of chalk writes and draws while a voice explains; then the child traces, writes alone, and tries the idea out on the same board. A duster wipes it clean for the next activity.
+Everything is taught on a blackboard. A piece of chalk writes and draws while a voice explains; then a few snapshots come alive, the child plays with the idea, traces, writes alone, and tries the idea out on the same board. A duster wipes it clean for the next activity.
 
 This folder is independent. It uses nothing outside itself, and nothing outside it was changed.
 
@@ -26,12 +26,12 @@ It has to be opened through one of these, not by double-clicking `index.html`, b
 
 | Lesson | Activities |
 |---|---|
-| Counting 1 to 5 | rub the dust away, board lesson, trace 1 to 5, five eggs to hatch and count, count and write the number alone, feed the animals |
-| Letter A | the secret letter, trace A, write A alone, find every A, write the missing A into words, does it begin with A? |
-| Colours | board lesson, trace pictures in coloured chalk, choose a chalk and draw alone, rub to paint, guess and mix two paints, what colour is it? |
-| Shapes | board lesson, count the sides, trace, draw alone (each turns into something), spot them in real things, build a house and rocket |
+| Counting 1 to 5 | rub the dust away, board lesson, five snapshots, five eggs to hatch and count, feed the animals, trace 1 to 5, count and write the number alone |
+| Letter A | the secret letter, snapshots (a boy eats an apple, an ant walks, an arrow hits a target), find every A, does it begin with A?, trace A, write A alone, write the missing A into words |
+| Colours | board lesson, snapshots, rub to paint, guess and mix two paints, trace pictures in coloured chalk, choose a chalk and draw alone, what colour is it? |
+| Shapes | board lesson, snapshots, count the sides, spot them in real things, trace, draw alone (each turns into something), build a house and rocket |
 | A seed grows | board lesson, plant it, what does it need?, water and sun, parts of a plant, trace the plant, draw it alone, put the story in order |
-| Kannada ಅ | board lesson, trace ಅ, write ಅ alone, colour it with beads, build words |
+| Kannada ಅ | board lesson, colour ಅ with beads, trace it, write it alone, build words, snapshots of those words |
 
 Then seven more, each with its own colour of board. Every one goes: introduction, demonstration by the hand, the child alone, the same idea used another way, recall.
 
@@ -62,6 +62,8 @@ js/board.js             the chalk that writes, draws and colours; the duster
 js/moves.js             shared interactions: choose, drag, trace, rub
 js/practise.js          writing alone, and deciding if it looks right
 js/extras.js, props.js  for the seven later lessons: demonstrations, filling places, cutting pictures; drawn props and scenery
+js/snapshots.js         photos that come alive after the teaching; their movement is in css/snapshots.css
+js/cheers.js            claps, balloons, fireworks, rainbow and stars after every right answer
 js/lessons/             one file per lesson; index.js lists them
 js/art.js, fx.js        drawn shapes and plants; sparkles and confetti
 js/audio.js, lines.js   voice, sounds, music; shared praise
@@ -119,6 +121,8 @@ It needs `sherpa-onnx` and `ffmpeg`. Words the model says wrongly are corrected 
 `python3 tests/play.py --size 390x844 --touch --wrong` plays every lesson in a real browser from beginning to end, and makes mistakes on purpose. It needs Playwright, Chrome and the server running.
 
 ## Credits
+
+Clapping: CC0 recordings from the same collection. *Clap_ses2* and, by AlaskaRobotics, *cheering and clapping crowd 1* and *2*.
 
 Animal sounds: real recordings from freesound.org, all released as CC0 (public domain), taken from the ESC-50 collection by K. J. Piczak and trimmed. Dog: *Buddy Bark* by InDaHouse20. Cat: *cat meow* by tuberatanka. Cow: *Cow mooing in south of France* by felix.blume. Frog: *pond frog* by maphill. Bird: *Song thrush* by urupin. Rooster: *Cock-a-doodle-doo* by cocoricosound.
 

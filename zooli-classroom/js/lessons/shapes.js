@@ -1,10 +1,11 @@
 /* Shapes · Circle, square and triangle
-   the board draws each shape → feel each shape → trace it → draw it alone → spot it in real things → build with it */
+   the board draws each shape → snapshots → feel each shape → spot it in real things → trace it → draw it alone → build with it */
 import { INK, onBoard, shuffle } from '../stage.js';
 import { choose, dragAll, trace } from '../moves.js';
 import { shape, ghost, outline, thing } from '../art.js';
 import { write, takeChalk } from '../board.js';
 import { practise } from '../practise.js';
+import { snapshots } from '../snapshots.js';
 import { LINES, PRAISE } from '../lines.js';
 
 const COL = { circle: 'red', square: 'blue', triangle: 'yellow' }, KINDS = Object.keys(COL);
@@ -17,6 +18,8 @@ const lines = {
   i_circle: 'Surprise! It is a football!', i_square: 'Look! It is a window!', i_triangle: 'Wow! It is a tent!',
   q_circle: ['Where is the circle?', 'Where is the circle? Tap it!'], q_square: ['Where is the square?', 'Where is the square? Tap it!'], q_triangle: ['Where is the triangle?', 'Where is the triangle? Tap it!'],
   circle: 'Circle!', square: 'Square!', triangle: 'Triangle!',
+  photos: ['Tap a photo!', 'Look, three photos! Can you see a shape in each one? Tap one, and see!'],
+  s_circle: 'The wheels are circles. Round and round they go!', s_square: 'A square box. Pop! Hello, rabbit!', s_triangle: 'The sail is a triangle. The boat is sailing on the sea!', s_end: 'Circle! Square! Triangle!',
   m_circle: ['Tap the circle!', 'This is a circle. It is round, like a ball. Tap it, and watch it roll!'], r_circle: 'Wheee! Circles can roll.',
   m_square: ['Tap all 4 sides', 'This is a square. Tap every side, and count with me.'], r_square: 'Four sides! They are all the same.',
   m_triangle: ['Tap all 3 sides', 'This is a triangle. Tap every side.'], r_triangle: 'Three sides! That is a triangle.',
@@ -29,7 +32,7 @@ const lines = {
 };
 
 const P = { circle: 'M50 6A44 44 0 1 1 49.900 6', square: 'M10 10H90V90H10V10', triangle: 'M50 8L94 88H6L50 8' };
-/* 1 · on the board: the chalk draws each shape, then the child finds them */
+/* on the board: the chalk draws each shape, then the child finds them */
 async function lesson(s) {
   await takeChalk(s); await s.say('hi'); const at = [[20, 50, 28, 32], [50, 50, 72, 32], [80, 50, 50, 62]], es = [];
   for (const [i, k] of KINDS.entries()) { const said = s.say('t_' + k), e = await write(s, { d: [P[k]], box: [-6, -6, 112, 112], line: 9, w: 40, at: at[i], colour: onBoard(INK[COL[k]]), ms: 2300, button: true, label: k }); es.push(e); await said; s.act(e, 'grow');
@@ -43,7 +46,10 @@ async function lesson(s) {
   await s.praise();
 }
 
-/* 2 · a circle rolls; squares and triangles have sides to count */
+/* snapshots: the three shapes at work */
+const snaps = s => snapshots(s, [{ id: 'circle', word: 'circle', say: 's_circle', sound: [['chuff', 200], ['toot', 1900]] }, { id: 'square', word: 'square', say: 's_square', sound: [['boing', 600], ['boing', 1100]] }, { id: 'triangle', word: 'triangle', say: 's_triangle', sound: [['splash', 300], ['splash', 1500]] }], { outro: 's_end' });
+
+/* a circle rolls; squares and triangles have sides to count */
 async function meet(s) {
   const c = s.put(shape('circle', 'red'), { at: [50, 58, 50, 50], w: 50, button: true, label: 'circle' }); s.help(() => c);
   s.ask('m_circle'); await new Promise(go => c.onclick = () => { c.onclick = null; go(); }); s.help(null);
@@ -66,16 +72,16 @@ async function meet(s) {
   }
 }
 
-/* 3 · draw them */
+/* draw them */
 async function draw(s) {
   for (const k of KINDS) {
-    s.ask('d_' + k); const t = await trace(s, { d: [P[k]], box: '-14 -14 128 128', w: 11, size: 62, at: [50, 58, 50, 50], ink: INK[COL[k]] });
-    const e = s.put(shape(k, COL[k]), { at: [50, 58, 50, 50], w: 50, z: 4 }); s.leave(t, 250); s.act(e, k === 'circle' ? 'spin' : 'cheer', 800); s.sparkle(e, { n: 30 }); s.sfx.magic(); await s.say(k); await s.clear();
+    s.ask('d_' + k); const t = await trace(s, { carry: { circle: 'football', square: 'car', triangle: 'k_ladybird' }[k] || 'bee', d: [P[k]], box: '-14 -14 128 128', w: 11, size: 62, at: [50, 58, 50, 50], ink: INK[COL[k]] });
+    const e = s.put(shape(k, COL[k]), { at: [50, 58, 50, 50], w: 50, z: 4 }); s.leave(t, 250); s.act(e, k === 'circle' ? 'spin' : 'cheer', 800); s.sparkle(e, { n: 30 }); s.sfx.magic(); s.cheer(); await s.say(k); await s.clear();
   }
   await s.praise();
 }
 
-/* 4 · draw them alone */
+/* draw them alone */
 async function alone(s) {
   for (const k of ['circle', 'triangle', 'square']) {
     s.ask('me_' + k); const t = await practise(s, { d: [P[k]], not: KINDS.filter(q => q !== k).map(q => [P[q]]), colour: INK[COL[k]], ms: 1500 });
@@ -84,7 +90,7 @@ async function alone(s) {
   await s.praise();
 }
 
-/* 5 · shapes are hiding in real things */
+/* shapes are hiding in real things */
 async function spot(s) {
   const T = { clock: 'k_clock', window: thing.window(), tent: thing.tent(), ball: 'football', gift: 'gift', melon: thing.melon(), book: 'book' };
   for (const [i, [win, kind, a, b]] of [['clock', 'circle', 'tent', 'gift'], ['window', 'square', 'ball', 'melon'], ['tent', 'triangle', 'clock', 'window'], ['ball', 'circle', 'melon', 'book']].entries()) {
@@ -93,7 +99,7 @@ async function spot(s) {
   }
 }
 
-/* 6 · build */
+/* build */
 async function build(s) {
   /* kind, colour, x, y, size: x and y are stage units from the middle of the building */
   const plans = [
@@ -122,5 +128,5 @@ async function build(s) {
 export default {
   id: 'shapes', title: 'Shapes', subject: 'Colours and shapes', lang: 'en', packs: ['shapes', 'shared'],
   lines, praise: PRAISE, sticker: 'football',
-  steps: [lesson, meet, draw, alone, spot, build]
+  steps: [lesson, snaps, meet, spot, draw, alone, build]
 };

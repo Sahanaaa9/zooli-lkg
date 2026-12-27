@@ -1,10 +1,11 @@
 /* Colours · Red, blue and yellow, and what happens when they mix
-   the board teaches three colours → trace with coloured chalk → choose a chalk and draw alone → paint with a finger → guess, mix and stir → say the colour */
+   the board teaches three colours → snapshots → paint with a finger → guess, mix and stir → trace with coloured chalk → choose a chalk and draw alone → say the colour */
 import { shuffle, INK } from '../stage.js';
 import { choose, rub, load, draggable, trace } from '../moves.js';
 import { bowl, thing } from '../art.js';
 import { write, sketch, colour, chalkStick } from '../board.js';
 import { practise } from '../practise.js';
+import { snapshots } from '../snapshots.js';
 import { LINES, PRAISE } from '../lines.js';
 
 const POT = { red: 'pot_r', blue: 'pot_b', yellow: 'pot_y', green: 'pot_g' };
@@ -14,7 +15,9 @@ const lines = {
   l_red: 'Red, like an apple.', l_blue: 'Blue, like a ball.', l_yellow: 'Yellow, like the sun.',
   red: 'Red!', blue: 'Blue!', yellow: 'Yellow!',
   hi: 'What a colourful blackboard!',
-  tr_red: ['Trace the red apple', 'Take the red chalk. Start at the green dot, and trace the apple.'], tr_blue: ['Trace the blue ball', 'Now trace the ball with blue chalk.'], tr_yellow: ['Trace the yellow sun', 'And trace the sun. Do not forget the sunshine!'],
+  tr_red: ['Trace the red apple', 'Take the red chalk. Start at the green dot, trace the apple, and catch the stars!'], tr_blue: ['Trace the blue ball', 'Now trace the ball with blue chalk.'], tr_yellow: ['Trace the yellow sun', 'And trace the sun. Do not forget the sunshine!'],
+  photos: ['Tap a photo!', 'Look, three photos! What is happening in each one? Tap one, and see!'],
+  s_red: 'Up, up, up! A red balloon is flying away!', s_blue: 'Flap, flap! A blue bird is flying in the sky.', s_yellow: 'Good morning! The yellow sun is coming up.', s_end: 'Red! Blue! Yellow!',
   c_blue: ['Which chalk is blue?', "Let's draw a blue ball. Tap the blue chalk!"], c_red: ['Which chalk is red?', "Let's draw a red apple. Tap the red chalk!"], c_yellow: ['Which chalk is yellow?', "Let's draw a yellow sun. Tap the yellow chalk!"],
   dr_blue: ['Draw a ball', 'Now draw a ball, all by yourself. Go round and round!'], dr_red: ['Draw an apple', 'Now draw a round apple.'], dr_yellow: ['Draw the sun', 'Now draw a big, round sun.'],
   p_red: ['Rub to paint the apple red', 'Oh no! The apple has lost its colour. Rub with your finger, and paint it red.'],
@@ -29,7 +32,7 @@ const lines = {
   a_green: 'Yes! The parrot is green.', a_yellow: 'Yes! The sun is yellow.', a_blue: 'Yes! The butterfly is blue.', a_red: 'Yes! The ladybird is red.'
 };
 
-/* 1 · on the board: each chalk rubs its own colour, then draws something of that colour */
+/* on the board: each chalk rubs its own colour, then draws something of that colour */
 async function lesson(s) {
   s.ui.caption('Tap a chalk!'); s.asked = 'open'; let left = 3, busy = false, done; const all = new Promise(r => done = r), cs = ['red', 'blue', 'yellow'], PIC = { red: 'apple', blue: 'ball', yellow: 'sun' }, TRUE = { red: '#f2564a', blue: '#46a6f5', yellow: '#ffd12e' };
   const sticks = cs.map((c, i) => s.put(chalkStick(TRUE[c]), { at: [22 + i * 28, 80, 20 + i * 30, 83], w: 25, idle: 'bob', delay: i * 120, button: true, label: c + ' chalk', z: 3 }));
@@ -44,17 +47,20 @@ async function lesson(s) {
   await all; await s.say('hi'); await s.wait(300);
 }
 
-/* 2 · trace a picture with coloured chalk */
+/* snapshots: the three colours, out in the world */
+const snaps = s => snapshots(s, [{ id: 'red', word: '<i>red</i>', say: 's_red', sound: [['grow', 300]] }, { id: 'blue', word: '<i style="color:#2f8fe8">blue</i>', say: 's_blue', sound: [['whoosh', 200], ['whoosh', 1500]] }, { id: 'yellow', word: '<i style="color:#dc9a00">yellow</i>', say: 's_yellow', sound: [['magic', 500]] }], { outro: 's_end' });
+
+/* trace a picture with coloured chalk */
 const LINE = { red: ['M50 26C38 14 8 18 8 50C8 80 30 96 50 90C70 96 92 80 92 50C92 18 62 14 50 26', 'M50 26Q50 12 60 4'], blue: ['M50 6A44 44 0 1 1 49.900 6'], yellow: ['M50 24A26 26 0 1 1 49.900 24', 'M50 14V2', 'M86 50H98', 'M50 86V98', 'M14 50H2'] };
 async function trace3(s) {
   for (const [c, k] of [['red', 'apple'], ['blue', 'ball'], ['yellow', 'sun']]) {
-    s.ask('tr_' + c); const t = await trace(s, { d: LINE[c], box: '-14 -14 128 128', w: 9, size: 68, at: [50, 57, 50, 50], ink: INK[c] });
-    const e = s.put(k, { at: [50, 57, 50, 50], w: 52, z: 4 }); s.leave(t, 250); s.sfx.magic(); s.sparkle(e, { n: 30, colours: [INK[c], '#fff'] }); s.act(e, 'cheer', 800); await s.say('l_' + c); await s.clear();
+    s.ask('tr_' + c); const t = await trace(s, { carry: { red: 'ant', blue: 'bluebird', yellow: 'bee' }[c], d: LINE[c], box: '-14 -14 128 128', w: 9, size: 68, at: [50, 57, 50, 50], ink: INK[c] });
+    const e = s.put(k, { at: [50, 57, 50, 50], w: 52, z: 4 }); s.leave(t, 250); s.sfx.magic(); s.sparkle(e, { n: 30, colours: [INK[c], '#fff'] }); s.cheer(); s.act(e, 'cheer', 800); await s.say('l_' + c); await s.clear();
   }
   await s.praise();
 }
 
-/* 3 · choose the right chalk, then draw with it alone */
+/* choose the right chalk, then draw with it alone */
 async function alone(s) {
   const cs = ['red', 'blue', 'yellow'], TRUE = { red: '#f2564a', blue: '#46a6f5', yellow: '#ffd12e' };
   for (const [c, k] of [['blue', 'ball'], ['red', 'apple'], ['yellow', 'sun']]) {
@@ -66,7 +72,7 @@ async function alone(s) {
   await s.praise();
 }
 
-/* 4 · give the colour back, rubbing with a finger */
+/* give the colour back, rubbing with a finger */
 async function paint(s) {
   for (const [c, k] of [['red', 'apple'], ['blue', 'umbrella'], ['yellow', 'banana2']]) {
     const img = await load(`assets/img/${k}.webp`), fit = (g, N) => { const z = N * .94 / Math.max(img.width, img.height); g.drawImage(img, (N - img.width * z) / 2, (N - img.height * z) / 2, img.width * z, img.height * z); };
@@ -79,7 +85,7 @@ async function paint(s) {
   }
 }
 
-/* 5 · two pots, one bowl, and a finger to stir */
+/* two pots, one bowl, and a finger to stir */
 async function mix(s) {
   const SVG = 'http://www.w3.org/2000/svg';
   for (const [i, [a, b, made, gift]] of [['blue', 'yellow', 'green', 'frog'], ['red', 'yellow', 'orange', 'carrot'], ['red', 'blue', 'purple', thing.grapes()]].entries()) {
@@ -113,7 +119,7 @@ async function mix(s) {
   }
 }
 
-/* 6 · what colour is it? */
+/* what colour is it? */
 async function ask(s) {
   for (const [k, c, q] of [['parrot', 'green', 'q1'], ['sun', 'yellow', 'q2'], ['butterfly', 'blue', 'q3'], ['k_ladybird', 'red', 'q4']]) {
     const p = s.put(k, { at: [50, 47, 50, 40], w: 42, idle: 'bob' }), others = shuffle(Object.keys(POT).filter(x => x !== c)).slice(0, 2);
@@ -125,5 +131,5 @@ async function ask(s) {
 export default {
   id: 'colours', title: 'Colours', subject: 'Colours and shapes', lang: 'en', packs: ['colours', 'shared'],
   lines, praise: PRAISE, sticker: 'parrot',
-  steps: [lesson, trace3, alone, paint, mix, ask]
+  steps: [lesson, snaps, paint, mix, trace3, alone, ask]
 };

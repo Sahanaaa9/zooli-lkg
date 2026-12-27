@@ -97,7 +97,7 @@ export function dragAll(s, items, places, { onPlace, onWrong, fits, snap = [0, 0
         if (onWrong) onWrong(it, p); else s.say(s.lesson.lines.again ? 'again' : 'K_try');
         return false;
       }
-      sfx.good(); s.sparkle(p, { n: 16 });
+      sfx.good(); s.sparkle(p, { n: 16 }); if (left > 1) s.clap(p); else s.cheer();
       if (stay) s.glideTo(it.el, p, 260, ...snap);
       const last = !--left; if (last) s.help(null);
       Promise.resolve(onPlace && onPlace(it, p, items.length - left)).then(() => last && done(bad));
@@ -107,7 +107,7 @@ export function dragAll(s, items, places, { onPlace, onWrong, fits, snap = [0, 0
 }
 
 /** Finger tracing over strokes. o: d (svg paths), box ('x y w h'), w (line width), carry (picture moved by the finger),
-    ink (colours), tol, faint (weaker guide) */
+    ink (colours), tol, faint (weaker guide). Stars lie along the way, and the finger collects them. */
 export function trace(s, o) {
   return new Promise(done => {
     const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), W = o.w || 10;
@@ -128,6 +128,8 @@ export function trace(s, o) {
       const green = mk('circle', { cx: start.x, cy: start.y, r: W * .72, fill: '#35b34a', stroke: '#fff', 'stroke-width': 2, class: 'pulse' });
       const spark = mk('circle', { r: W * .45, fill: '#fff', stroke: '#ffb300', 'stroke-width': 1.6, opacity: 0 });
       const rider = o.carry && mk('image', { href: `assets/img/${o.carry}.webp`, width: W * 2.6, height: W * 2.6 });
+      const gap = 26, stars = Array.from({ length: Math.max(1, Math.min(5, Math.round(len / gap) - 1)) }, (_, j, a) => j).map((j, _, a) => { const at = Math.round(N * (j + 1) / (a.length + 1)), q = W * 1.7, e = mk('image', { href: 'assets/img/star.webp', width: q, height: q, x: pts[at].x - q / 2, y: pts[at].y - q / 2 }); return { at, e }; });
+      const collect = () => stars.forEach(t => { if (t.got || at < t.at) return; t.got = true; sfx.count(stars.filter(x => x.got).length + 1); const p = new DOMPoint(pts[t.at].x, pts[t.at].y).matrixTransform(svg.getScreenCTM()); burst(p.x, p.y, { n: 9, power: .55, colours: ['#ffe46b', '#fff'] }); t.e.remove(); });
       const ride = p => rider && (rider.setAttribute('x', p.x - W * 1.3), rider.setAttribute('y', p.y - W * 1.6));
       ride(start); if (rider) green.setAttribute('opacity', .7);
       let at = 0, down = false, k = 0;
@@ -141,13 +143,13 @@ export function trace(s, o) {
         const m = svg.getScreenCTM().inverse(), q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m);
         let hit = -1;
         for (let n = at; n <= Math.min(N, at + 8); n++) if (Math.hypot(pts[n].x - q.x, pts[n].y - q.y) < tol) hit = n;
-        if (hit > at) { at = hit; ink.setAttribute('stroke-dashoffset', len * (1 - at / N)); ride(pts[at]); if (at % 3 === 0) sfx.step(); }
+        if (hit > at) { at = hit; ink.setAttribute('stroke-dashoffset', len * (1 - at / N)); ride(pts[at]); collect(); if (at % 3 === 0) sfx.step(); }
         if (at >= N - 1) finish();
       };
       const finish = () => {
         clearInterval(guide); ink.setAttribute('stroke-dashoffset', 0); svg.onpointerdown = svg.onpointermove = svg.onpointerup = svg.onpointercancel = null;
         const p = new DOMPoint(stop.x, stop.y).matrixTransform(svg.getScreenCTM()); burst(p.x, p.y, { n: 16, power: .8 }); sfx.good();
-        [red, green, spark, rider, bed[i][2]].forEach(e => e && e.remove());
+        at = N; collect(); [red, green, spark, rider, bed[i][2]].forEach(e => e && e.remove());
         o.onStroke && o.onStroke(i);
         if (++i < o.d.length) stroke(); else setTimeout(() => s.alive && done(host), 350);
       };

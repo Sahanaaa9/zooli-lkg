@@ -89,7 +89,7 @@ async function hop(s) {
     s.help(() => !busy && pads[n]);
     pads.forEach((p, i) => p.onclick = async () => {
       if (busy || i < n) return; if (i !== n) { s.wrong(p); if (++miss > 1) { pads[n].classList.add('glow'); setTimeout(() => pads[n]?.classList.remove('glow'), 2200); } return s.say(n ? 'h' + (n + 1) : 'again'); }
-      busy = true; s.sfx.boing(); s.act(frog, 'jump', 520); await s.glideTo(frog, p, 520, 0, -.55); s.sfx.splash(); s.sfx.count(n); s.act(p, 'grow'); s.sparkle(p, { n: 14, kind: 'dot', colours: ['#fff', '#8fd2ff'] }); p.classList.remove('glow');
+      busy = true; s.sfx.boing(); s.act(frog, 'jump', 520); await s.glideTo(frog, p, 520, 0, -.55); s.sfx.splash(); s.sfx.count(n); s.act(p, 'grow'); s.sparkle(p, { n: 14, kind: 'dot', colours: ['#fff', '#8fd2ff'] }); p.classList.remove('glow'); if (n < 4) s.clap(p);
       const h = s.say('n' + ++n); miss = 0; if (n === 5) { s.help(null); await h; done(); } else busy = false;
     });
     s.ask(round ? 'hop2' : 'hop'); await all; s.right(frog, true); await s.say('frog'); await s.praise(); await s.clear();

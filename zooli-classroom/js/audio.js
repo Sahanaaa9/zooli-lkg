@@ -22,7 +22,7 @@ export function wake() {
       const s = AC.createBufferSource(), g = AC.createGain();
       g.gain.value = vol; s.buffer = buf; s.loop = true; s.connect(g).connect(music); s.start();
     }).catch(() => {});
-  duck(false);
+  duck(false); ['clap', 'yay', 'hooray', 'small'].forEach(loadClap);
 }
 document.addEventListener('visibilitychange', () => AC && (document.hidden ? AC.suspend() : AC.resume()));
 
@@ -69,10 +69,19 @@ export async function speak(id, text, names) {
   return true;
 }
 
+/** Clapping, under the voice and never waited for: 'clap', 'yay', 'hooray' or 'small'. */
+const claps = {}; let clapping = null;
+const loadClap = n => claps[n] || (claps[n] = fetch(`assets/sound/cheers/${n}.mp3`).then(r => r.arrayBuffer()).then(b => AC.decodeAudioData(b)).catch(() => { delete claps[n]; return null; }));
+function quiet() { if (!clapping) return; const [s, g] = clapping; clapping = null; g.gain.setTargetAtTime(0, AC.currentTime, .06); try { s.stop(AC.currentTime + .3); } catch { /* already over */ } }
+export async function applaud(n) {
+  if (!AC) return; const b = await loadClap(n); if (!b) return;
+  quiet(); const s = AC.createBufferSource(), g = AC.createGain(); g.gain.value = .42; s.buffer = b; s.connect(g).connect(master); s.start(); clapping = [s, g];
+}
+
 /** Plays a recording from assets/sound/animals, alone and clear. Resolves true when it was heard to the end. */
 const sounds = {};
 export async function hear(name) {
-  hush(); const me = turn;
+  hush(); quiet(); const me = turn;
   const buf = AC ? await (sounds[name] || (sounds[name] = fetch(`assets/sound/animals/${name}.mp3`).then(r => r.arrayBuffer()).then(b => AC.decodeAudioData(b)).catch(() => { delete sounds[name]; return null; }))) : null;
   if (me !== turn) return false;
   duck(true);

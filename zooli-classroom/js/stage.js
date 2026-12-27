@@ -5,6 +5,7 @@ import { speak, hear, hush, sfx, onTalk } from './audio.js';
 import { burstAt, calm } from './fx.js';
 import { shown } from './lines.js';
 import { wipe } from './board.js';
+import { cheer, clap } from './cheers.js';
 
 const never = new Promise(() => {});
 export const node = (tag, cls, html) => {
@@ -106,8 +107,11 @@ export class Stage {
   clear() { return wipe(this); }
 
   /* ── answers ── */
-  /** right: chime, sparkles, and the thing itself is happy */
-  right(e, quiet) { sfx.good(); if (e) { burstAt(e); this.act(e, 'cheer', 700); } this.hints = 0; return quiet ? Promise.resolve() : this.praise(); }
+  /** a cheer over the whole board, and a small clap beside one thing */
+  cheer() { if (this.alive) cheer(this.root); }
+  clap(e) { if (this.alive) clap(this.root, e); }
+  /** right: chime, sparkles, a cheer, and the thing itself is happy */
+  right(e, quiet) { sfx.good(); this.cheer(); if (e) { burstAt(e); this.act(e, 'cheer', 700); } this.hints = 0; return quiet ? Promise.resolve() : this.praise(); }
   /** not yet: a soft sound and a little shake, never a red cross */
   wrong(e) { this.tries++; sfx.soft(); if (e) this.act(e, 'no', 420); }
 

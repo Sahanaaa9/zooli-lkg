@@ -65,7 +65,7 @@ async function grow(s) {
     s.help(() => !busy && tubs[cs.indexOf(want())]);
     tubs.forEach((t, i) => t.onclick = async () => {
       if (busy) return; if (cs[i] !== want()) { s.wrong(t); s.act(face, 'no', 500); if (await s.say('hint')) await chant(s, body, ks); return; }
-      busy = true; s.act(t, 'jump', 350); s.sfx.note(i); s.sfx.munch(); s.act(face, 'munch', 500); const e = add(cs[i], 'bottom'); s.sparkle(e, { n: 12 }); s.say(cs[i]); await s.wait(420); busy = false; if (ks.length === total) { s.help(null); done(); }
+      busy = true; s.act(t, 'jump', 350); s.sfx.note(i); s.sfx.munch(); s.act(face, 'munch', 500); const e = add(cs[i], 'bottom'); s.sparkle(e, { n: 12 }); if (ks.length < total) s.clap(t); else s.cheer(); s.say(cs[i]); await s.wait(420); busy = false; if (ks.length === total) { s.help(null); done(); }
     });
     s.ask(r ? 'worm2' : 'worm'); await all; body.forEach((e, i) => setTimeout(() => s.act(e, 'jump', 400), i * 80)); s.act(face, 'cheer', 900); await s.say('grew'); await s.praise(); await s.clear();
   }
