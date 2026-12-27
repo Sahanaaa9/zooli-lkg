@@ -27,7 +27,7 @@ It has to be opened through one of these, not by double-clicking `index.html`, b
 | Lesson | Activities |
 |---|---|
 | Counting 1 to 5 | rub the dust away, board lesson, five snapshots, five eggs to hatch and count, feed the animals, trace 1 to 5, count and write the number alone |
-| Letter A | the secret letter, snapshots (a boy eats an apple, an ant walks, an arrow hits a target), find every A, does it begin with A?, trace A, write A alone, write the missing A into words |
+| Letter A | meet A and tickle it, feed the hungry boy apples, run the ant round the garden and home, shoot arrows at every A, trace A, write the missing A into words |
 | Colours | board lesson, snapshots, rub to paint, guess and mix two paints, trace pictures in coloured chalk, choose a chalk and draw alone, what colour is it? |
 | Shapes | board lesson, snapshots, count the sides, spot them in real things, trace, draw alone (each turns into something), build a house and rocket |
 | A seed grows | board lesson, plant it, what does it need?, water and sun, parts of a plant, trace the plant, draw it alone, put the story in order |
@@ -63,6 +63,7 @@ js/moves.js             shared interactions: choose, drag, trace, rub
 js/practise.js          writing alone, and deciding if it looks right
 js/extras.js, props.js  for the seven later lessons: demonstrations, filling places, cutting pictures; drawn props and scenery
 js/snapshots.js         photos that come alive after the teaching; their movement is in css/snapshots.css
+js/play-a.js, backdrops.js  the Letter A games, and the full-colour places behind them (css/play-a.css)
 js/cheers.js            claps, balloons, fireworks, rainbow and stars after every right answer
 js/lessons/             one file per lesson; index.js lists them
 js/art.js, fx.js        drawn shapes and plants; sparkles and confetti

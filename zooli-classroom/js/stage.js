@@ -6,6 +6,7 @@ import { burstAt, calm } from './fx.js';
 import { shown } from './lines.js';
 import { wipe } from './board.js';
 import { cheer, clap } from './cheers.js';
+import { backdrops } from './backdrops.js';
 
 const never = new Promise(() => {});
 export const node = (tag, cls, html) => {
@@ -52,7 +53,8 @@ export class Stage {
     this.timer = setInterval(() => this.nudge(), 500);
   }
   end() {
-    this.alive = false; clearInterval(this.timer); hush(); this.offTalk(); this.hideHand();
+    this.alive = false; clearInterval(this.timer);
+    if (this.behind) { const p = this.behind; p.classList.add('gone'); this.ui.host.classList.remove('outdoors'); setTimeout(() => p.remove(), 500); } hush(); this.offTalk(); this.hideHand();
     removeEventListener('pointerdown', this.touch, true); removeEventListener('keydown', this.touch, true);
   }
 
@@ -104,6 +106,8 @@ export class Stage {
   /** a small number tag on a thing that has been counted */
   tag(e, text) { e.querySelector('.tag')?.remove(); e.append(node('i', 'tag', text)); }
 /** the duster cleans the board */
+  /** a colourful place over the board, until this activity ends */
+  backdrop(name) { this.behind = node('div', 'backdrop', backdrops[name]); this.ui.board.append(this.behind); this.ui.host.classList.add('outdoors'); }
   clear() { return wipe(this); }
 
   /* ── answers ── */
