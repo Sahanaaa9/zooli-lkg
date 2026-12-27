@@ -15,8 +15,8 @@ It has to be opened through one of these, not by double-clicking `index.html`, b
 
 | Address | Opens |
 |---|---|
-| `/` | the unfinished lesson, or Counting |
-| `/?lesson=letter-a` | one lesson (`counting`, `letter-a`, `colours`, `shapes`, `seed`, `kannada-a`) |
+| `/` | the unfinished lesson, or Counting. When the first six are done, the first new lesson |
+| `/?lesson=letter-a` | one lesson (`counting`, `letter-a`, `colours`, `shapes`, `seed`, `kannada-a`, `listen`, `sequence`, `missing`, `memory`, `sort`, `odd`, `pattern`) |
 | `/?lesson=seed&step=4` | one activity of a lesson |
 | `/?lesson=seed&fresh` | a lesson from its beginning |
 
@@ -26,12 +26,26 @@ It has to be opened through one of these, not by double-clicking `index.html`, b
 
 | Lesson | Activities |
 |---|---|
-| Counting 1 to 5 | board lesson, trace 1 to 5, count the ducklings, count and write the number alone, feed the animals |
-| Letter A | board lesson, trace A, write A alone, find every A, write the missing A into words, does it begin with A? |
-| Colours | board lesson, trace pictures in coloured chalk, rub to paint, mix two paints, what colour is it? |
-| Shapes | board lesson, count the sides, trace, draw alone, spot them in real things, build a house and rocket |
-| A seed grows | board lesson, plant it, what does it need?, water and sun, parts of a plant, trace the plant, put the story in order |
+| Counting 1 to 5 | rub the dust away, board lesson, trace 1 to 5, five eggs to hatch and count, count and write the number alone, feed the animals |
+| Letter A | the secret letter, trace A, write A alone, find every A, write the missing A into words, does it begin with A? |
+| Colours | board lesson, trace pictures in coloured chalk, choose a chalk and draw alone, rub to paint, guess and mix two paints, what colour is it? |
+| Shapes | board lesson, count the sides, trace, draw alone (each turns into something), spot them in real things, build a house and rocket |
+| A seed grows | board lesson, plant it, what does it need?, water and sun, parts of a plant, trace the plant, draw it alone, put the story in order |
 | Kannada ಅ | board lesson, trace ಅ, write ಅ alone, colour it with beads, build words |
+
+Then seven more, each with its own colour of board. Every one goes: introduction, demonstration by the hand, the child alone, the same idea used another way, recall.
+
+| Lesson | Introduction | Demonstration | On their own | Used another way | Recall |
+|---|---|---|---|---|---|
+| Listen and guess | who is behind the bushes? | the radio, together | the radio, with 2, 3, then 4 animals | carry sound boxes to their animals | who is in the barn? (new order) |
+| Arrange the sequence | build stairs, one more each time | the hand loads number 1 | trains of 3 and 5 wagons | groups from fewest to most, no numerals | the frog hops 1 to 5 |
+| Complete the missing part | the wind takes a wing | the hand mends the house | choose the piece that fits, then 4-piece puzzles | draw the missing roof, wheel and window | covered by a cloth: what is gone? |
+| Flip and remember | what is a pair? | two cards at a time | 4, 6, then 8 cards | pairs that belong together | what is gone from the row? |
+| Sort it out | each basket has a colour | the apple | nine things, three colours | fruits, animals, vehicles | find what is in the wrong place |
+| Odd one out | a circle of fruits, and a bus | the hand thinks aloud | four groups, a little harder each time | who may join the circle? | open the windows and decide |
+| What comes next? | tap out a pattern like a song | the hand finds the next one | colours, shapes, things; AB, ABC, AAB | grow a caterpillar, then make your own | gaps in the middle |
+
+There are no timers. Each finished lesson wins a surprise sticker; the first six lessons share one page of stickers and the seven later ones another.
 
 When a child writes alone, the drawing may be big, small or crooked; it only has to look like the letter. If it does not, the chalk shows once more how it goes. After three tries a faint letter stays on the board to write over.
 
@@ -47,6 +61,7 @@ js/stage.js             what one activity can do: put, say, ask, right, wrong, h
 js/board.js             the chalk that writes, draws and colours; the duster
 js/moves.js             shared interactions: choose, drag, trace, rub
 js/practise.js          writing alone, and deciding if it looks right
+js/extras.js, props.js  for the seven later lessons: demonstrations, filling places, cutting pictures; drawn props and scenery
 js/lessons/             one file per lesson; index.js lists them
 js/art.js, fx.js        drawn shapes and plants; sparkles and confetti
 js/audio.js, lines.js   voice, sounds, music; shared praise
@@ -57,8 +72,9 @@ tools/, tests/          for developers only; the lessons do not need them
 
 ## Add a lesson
 
-1. Write `js/lessons/<name>.js`. It exports `id`, `title`, `bg`, `lines` (what is shown and said), `packs` and `steps`, a list of `async (s) => { … }` activities. An activity ends when its function returns. `counting.js` is a good one to copy.
-2. Add it to `js/lessons/index.js`.
+1. Write `js/lessons/<name>.js`. It exports `id`, `title`, `lines` (what is shown and said), `sticker`, `packs` and `steps`, a list of `async (s) => { … }` activities. An activity ends when its function returns. `counting.js` is a good one to copy.
+   Optional: `scene` (chalk scenery from `props.js`) and `group` (lessons of one group share a sticker page).
+2. Add it to `js/lessons/index.js`. The order there is the order children play.
 3. Make its voice (below). A line without a recording still shows its caption.
 
 Positions are `[x, y, portraitX, portraitY]` in percent, so each activity has a layout for wide and for tall screens.
@@ -103,5 +119,7 @@ It needs `sherpa-onnx` and `ffmpeg`. Words the model says wrongly are corrected 
 `python3 tests/play.py --size 390x844 --touch --wrong` plays every lesson in a real browser from beginning to end, and makes mistakes on purpose. It needs Playwright, Chrome and the server running.
 
 ## Credits
+
+Animal sounds: real recordings from freesound.org, all released as CC0 (public domain), taken from the ESC-50 collection by K. J. Piczak and trimmed. Dog: *Buddy Bark* by InDaHouse20. Cat: *cat meow* by tuberatanka. Cow: *Cow mooing in south of France* by felix.blume. Frog: *pond frog* by maphill. Bird: *Song thrush* by urupin. Rooster: *Cock-a-doodle-doo* by cocoricosound.
 
 Pictures, music and Kannada recordings: the existing Zooli app. Fonts: Baloo 2 and Baloo Tamma 2, SIL Open Font License (`assets/font/OFL.txt`). Narrator model: Kokoro, Apache 2.0.

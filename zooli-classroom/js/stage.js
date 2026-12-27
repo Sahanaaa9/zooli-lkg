@@ -1,7 +1,7 @@
 /* The stage of one activity: puts things on screen, speaks, waits and gives hints.
    Every activity gets its own Stage. When it ends, `alive` turns false and anything still
    waiting simply never continues, so a skipped activity can never disturb the next one. */
-import { speak, hush, sfx, onTalk } from './audio.js';
+import { speak, hear, hush, sfx, onTalk } from './audio.js';
 import { burstAt, calm } from './fx.js';
 import { shown } from './lines.js';
 import { wipe } from './board.js';
@@ -58,8 +58,12 @@ export class Stage {
   /* ── time and voice ── */
   wait(ms) { return new Promise(r => setTimeout(r, ms)).then(() => this.alive ? 0 : never); }
   say(id) { if (!this.alive) return never; if (id === 'again') id = ['again', 'again2', 'again3'][this.miss++ % 3]; return speak(id, shown(this.lesson.lines[id]), this.lesson.packs).then(v => this.alive ? v : never); }
+  /** plays a real recording, assets/sound/animals/<name>.mp3 */
+  hear(name) { if (!this.alive) return never; return hear(name).then(v => this.alive ? v : never); }
+  /** What the speaker button and the hints play. An activity about sounds sets `replay` to play its sound instead. */
+  repeat() { return this.replay ? this.replay() : this.say(this.asked); }
   /** An instruction: spoken, shown as a few words, and repeated by the speaker button. */
-  ask(id) { if (!this.alive) return never; this.asked = id; this.ui.caption(shown(this.lesson.lines[id])); return this.say(id); }
+  ask(id) { if (!this.alive) return never; this.asked = id; this.replay = null; this.ui.caption(shown(this.lesson.lines[id])); return this.say(id); }
   /** after a miss the praise is for not giving up */
   praise() {
     const p = this.tries > this.praised && this.lesson.lines.try1 ? ['try1', 'try2', 'try3'] : this.lesson.praise; this.praised = this.tries;
@@ -116,7 +120,7 @@ export class Stage {
     this.hints++; const [a, b] = [].concat(h);
     if (!a || !a.isConnected) return;
     this.showHand(a, b);
-    if (this.hints % 3 === 2 && this.asked) this.say(this.asked);
+    if (this.hints % 3 === 2 && this.asked) this.repeat();
     this.lastTouch = performance.now();
   }
   showHand(a, b) {

@@ -17,12 +17,12 @@ export class Player {
   constructor(host, lesson, opts = {}) {
     Object.assign(this, { host, lesson, opts, at: 0, open: true });
     host.innerHTML = ''; host.className = `lesson ${lesson.id}`; host.lang = lesson.lang || 'en';
-    this.board = node('div', 'board');
+    this.board = node('div', 'board', lesson.scene || '');
     /* the wooden frame and the wall lie over the board, so nothing drawn can spill out of it */
     this.frame = node('div', 'frame', '<div class="ledge"><i></i><i></i><i></i><i></i><b></b></div>');
     this.dots = node('div', 'dots'); this.dots.setAttribute('role', 'progressbar'); this.dots.setAttribute('aria-label', 'Lesson progress');
     this.cap = node('p', 'cap'); this.cap.setAttribute('aria-live', 'polite');
-    this.hear = this.button('hear', 'Hear it again', () => { sfx.tap(); this.stage?.asked && this.stage.say(this.stage.asked); });
+    this.hear = this.button('hear', 'Hear it again', () => { sfx.tap(); this.stage?.asked && this.stage.repeat(); });
     this.tune = this.button('music', 'Music', () => { settings.music = !settings.music; setMusic(settings.music); this.tune.classList.toggle('off', !settings.music); });
     this.tune.classList.toggle('off', !settings.music); this.hear.hidden = true;
     this.play = node('div', 'play');
@@ -87,9 +87,10 @@ export class Player {
     this.opts.onComplete?.(saved);
     const s = this.stage = new Stage(this.play, this.lesson, this), L = this.lesson;
     sfx.win(); confetti(); setTimeout(() => s.alive && confetti(70), 1500);
-    /* six places for stickers, one for each lesson. The ones still to win are a chalk question mark */
-    const spots = [[10, 42, 20, 60], [25, 60, 50, 60], [10, 77, 80, 60], [90, 42, 20, 75], [75, 60, 50, 75], [90, 77, 80, 75]], all = Object.values(this.opts.all || { [L.id]: L });
-    const places = all.slice(0, 6).map((l, i) => {
+    /* a place for the sticker of each lesson of this group (the first six, or the seven after them). The ones still to win are a chalk question mark */
+    const every = Object.values(this.opts.all || { [L.id]: L }), all = every.filter(l => l.group === L.group);
+    const spots = all.length > 6 ? [[9, 36, 14, 60], [22, 57, 38, 60], [9, 79, 62, 60], [91, 36, 86, 60], [78, 57, 26, 75], [91, 79, 50, 75], [27, 28, 74, 75]] : [[10, 42, 20, 60], [25, 60, 50, 60], [10, 77, 80, 60], [90, 42, 20, 75], [75, 60, 50, 75], [90, 77, 80, 75]];
+    const places = all.slice(0, 7).map((l, i) => {
       const won = read(l.id).done && (l !== L || p.done), e = s.put(won ? l.sticker : '<b class="glyph pale" style="--c:#fffdf2">?</b>', { at: spots[i], w: 19, delay: 300 + i * 110, idle: won ? 'bob' : '', cls: won ? '' : 'slot', label: won ? 'Sticker' : 'A surprise', tap: () => { won ? sfx.count(i) : sfx.boing(); s.act(e, won ? 'jump' : 'no', 700); won && s.sparkle(e, { n: 12 }); } });
       return e;
     });

@@ -69,6 +69,19 @@ export async function speak(id, text, names) {
   return true;
 }
 
+/** Plays a recording from assets/sound/animals, alone and clear. Resolves true when it was heard to the end. */
+const sounds = {};
+export async function hear(name) {
+  hush(); const me = turn;
+  const buf = AC ? await (sounds[name] || (sounds[name] = fetch(`assets/sound/animals/${name}.mp3`).then(r => r.arrayBuffer()).then(b => AC.decodeAudioData(b)).catch(() => { delete sounds[name]; return null; }))) : null;
+  if (me !== turn) return false;
+  duck(true);
+  if (buf) { playing = AC.createBufferSource(); playing.buffer = buf; playing.connect(master); playing.start(); tell(true); }
+  await new Promise(r => setTimeout(r, buf ? buf.duration * 1000 + 80 : 1200));
+  if (me !== turn) return false;
+  hush(); return true;
+}
+
 function tone(f, at, len, vol = .14, type = 'sine', to) {
   if (!AC) return;
   const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + at;
@@ -106,5 +119,9 @@ export const sfx = {
   munch() { for (let i = 0; i < 3; i++) noise(i * .17, .1, .2, 1500, 600); },
   magic() { for (let i = 0; i < 14; i++) tone(700 * 1.09 ** i, i * .055, .5, .05); },
   grow() { tone(260, 0, .8, .09, 'triangle', 780); },
+  flip() { noise(0, .12, .12, 1200, 2600); tone(520, .02, .1, .05, 'sine', 760); },
+  chuff() { for (let i = 0; i < 8; i++) noise(i * .22 - i * i * .008, .14, .17, 700, 380); },
+  toot() { [0, .32].forEach((t, i) => [587, 740, 880].forEach(f => tone(f, t, i ? .6 : .22, .06, 'triangle'))); },
+  note(i) { tone([392, 523, 659, 784][i % 4], 0, .5, .16, 'triangle'); tone([392, 523, 659, 784][i % 4] * 2, .02, .3, .05); },
   win() { [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, i * .11, .8, .12)); }
 };

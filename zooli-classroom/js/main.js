@@ -24,7 +24,9 @@ export function openClassroom(host, { lesson = ORDER[0], step = null, fresh = fa
 
 const host = document.getElementById('classroom');
 if (host) {
-  const q = new URLSearchParams(location.search), unfinished = ORDER.find(id => { const p = read(id); return p.step > 0 && p.step < p.steps; });
+  const q = new URLSearchParams(location.search), unfinished = ORDER.find(id => { const p = read(id); return p.step > 0 && p.step < p.steps; })
+    /* when the first six are all finished, the next new lesson is waiting */
+    || (ORDER.slice(0, 6).every(id => read(id).done) && ORDER.find(id => !read(id).done));
   const step = parseInt(q.get('step'), 10);
   openClassroom(host, { lesson: q.get('lesson') || unfinished || ORDER[0], step: step > 0 ? step - 1 : null, fresh: q.has('fresh') });
 }

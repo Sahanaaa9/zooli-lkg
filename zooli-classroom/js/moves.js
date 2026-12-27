@@ -21,7 +21,7 @@ export function choose(s, options, { onWrong, onRight, again = true } = {}) {
       if (++miss > 1) good.el.classList.add('glow');      /* after two misses the answer glows */
       let heard = true;
       if (onWrong) heard = await onWrong(o); else if (s.lesson.lines.again) heard = await s.say('again'); else heard = await s.say('K_try');
-      if (heard && !over && again && s.asked) s.say(s.asked);
+      if (heard && !over && again && s.asked) s.repeat();
     };
   });
 }
@@ -73,6 +73,7 @@ export function draggable(s, el, targets, drop) {
     if (t && e.type !== 'pointercancel') tryDrop(t); else home();
   };
   el.onpointerup = up; el.onpointercancel = up;
+  el.addEventListener('dropon', e => { if (picked?.el === el && s.alive) tryDrop(e.detail); });      /* the child tapped the thing, then its place */
   /* tap, or Enter on a keyboard */
   el.addEventListener('click', () => {
     if (el.dataset.done || el.dataset.dragged || !s.alive) return;

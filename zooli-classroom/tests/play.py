@@ -10,7 +10,8 @@ The player looks only at what the activity itself offers as its next hint, then 
 import argparse, asyncio, math, pathlib, sys, time
 from playwright.async_api import async_playwright
 
-ALL = ['counting', 'letter-a', 'colours', 'shapes', 'seed', 'kannada-a']
+ALL = ['counting', 'letter-a', 'colours', 'shapes', 'seed', 'kannada-a',
+       'listen', 'sequence', 'missing', 'memory', 'sort', 'odd', 'pattern']
 LOOK = """() => {
   const p = document.getElementById('classroom').player, s = p?.stage; if (!s) return null;
   const mid = e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width, r.height]; };
@@ -66,7 +67,7 @@ async def play(b, lesson, o):
         k = s and s['kind']
         if not s or k == 'wait': await pg.wait_for_timeout(150); continue
         turn += 1
-        if o.shots: await pg.screenshot(path=f'{o.shots}/{lesson}-{W}-{step + 1}-{turn:03d}.jpg', type='jpeg', quality=70)
+        if o.shots: await pg.wait_for_timeout(700); await pg.screenshot(path=f'{o.shots}/{lesson}-{W}-{step + 1}-{turn:03d}.jpg', type='jpeg', quality=70)
         if k in ('tap', 'drag'):
             if s.get('off'): notes.append(f'activity {step + 1}: {s["label"]} is off the screen')
             if not s['free']: notes.append(f'activity {step + 1}: {s["label"]} is covered at {s["at"][:2]}')
@@ -96,7 +97,7 @@ async def play(b, lesson, o):
     await pg.wait_for_timeout(2500)
     if o.shots: await pg.screenshot(path=f'{o.shots}/{lesson}-{W}-end.jpg', type='jpeg', quality=70)
     await c.close()
-    print(f'{"FAIL" if errors else "ok"}   {lesson} {o.size} {time.time() - t0:.0f}s, saved {saved.get(lesson)}', *errors, *sorted(set(notes)), sep='\n     ')
+    print(f'{"FAIL" if errors else "ok"}   {lesson} {o.size} {time.time() - t0:.0f}s, saved {saved.get(lesson)}', *dict.fromkeys(errors), *sorted(set(notes)), sep='\n     ')
     return not errors
 
 
