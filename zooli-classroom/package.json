@@ -1,0 +1,1 @@
+{"type":"module","private":true,"name":"zooli-classroom","version":"1.0.0","scripts":{"start":"node serve.mjs"}}

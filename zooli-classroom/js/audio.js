@@ -1,0 +1,109 @@
+/* Sound: the narrator, small sound effects and soft music.
+   Narration lives in one pack per lesson, assets/voice/<pack>.json = { lineId: base64 mp3 }.
+   That is the same format the main Zooli app uses for its voices. */
+let AC, master, music;
+const packs = {}, clips = {};
+let playing = null, turn = 0, musicOn = true;
+const subs = new Set();
+/** f(true) when the narrator starts a line, f(false) when it ends */
+export const onTalk = f => (subs.add(f), () => subs.delete(f));
+const tell = on => subs.forEach(f => f(on));
+
+/** Browsers stay silent until the first tap. Call this from any pointer or key event. */
+export function wake() {
+  if (AC) { if (AC.state !== 'running') AC.resume(); return; }
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  AC = new Ctx();
+  master = AC.createGain(); master.connect(AC.destination);
+  music = AC.createGain(); music.gain.value = 0; music.connect(master);
+  for (const [url, vol] of [['assets/sound/mus.mp3', .8], ['assets/sound/amb.mp3', .6]])
+    fetch(url).then(r => r.arrayBuffer()).then(b => AC.decodeAudioData(b)).then(buf => {
+      const s = AC.createBufferSource(), g = AC.createGain();
+      g.gain.value = vol; s.buffer = buf; s.loop = true; s.connect(g).connect(music); s.start();
+    }).catch(() => {});
+  duck(false);
+}
+document.addEventListener('visibilitychange', () => AC && (document.hidden ? AC.suspend() : AC.resume()));
+
+/* the music drops far below every spoken line, so small ears catch each word */
+function duck(on) { if (AC) music.gain.setTargetAtTime(!musicOn ? 0 : on ? .05 : .32, AC.currentTime, on ? .08 : .7); }
+export function setMusic(on) { musicOn = on; duck(false); }
+
+export const loadPack = name => packs[name] || (packs[name] = fetch(`assets/voice/${name}.json`)
+  .then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => { delete packs[name]; return {}; }));
+
+async function clip(id, names) {
+  if (clips[id]) return clips[id];
+  for (const n of names) {
+    const b64 = (await loadPack(n))[id];
+    if (!b64) continue;
+    const raw = atob(b64), u = new Uint8Array(raw.length);
+    for (let i = 0; i < u.length; i++) u[i] = raw.charCodeAt(i);
+    try { return clips[id] = await AC.decodeAudioData(u.buffer); } catch { return null; }
+  }
+  return null;
+}
+
+export function hush() {
+  turn++;
+  if (playing) { try { playing.stop(); } catch { /* already over */ } playing = null; tell(false); }
+  duck(false);
+}
+
+/** Speaks one line. Resolves true when it was heard to the end, false when something else cut in. */
+export async function speak(id, text, names) {
+  hush();
+  const me = turn, sleep = ms => new Promise(r => setTimeout(r, ms));
+  const buf = AC ? await clip(id, names) : null;
+  if (me !== turn) return false;
+  duck(true);
+  let ms = 700 + (text || '').length * 45;      /* no sound available: leave time to read */
+  if (buf) {
+    playing = AC.createBufferSource(); playing.buffer = buf; playing.connect(master); playing.start();
+    ms = buf.duration * 1000 + 60; tell(true);
+  }
+  await sleep(ms);
+  if (me !== turn) return false;
+  hush();
+  return true;
+}
+
+function tone(f, at, len, vol = .14, type = 'sine', to) {
+  if (!AC) return;
+  const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + at;
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  if (to) o.frequency.exponentialRampToValueAtTime(to, t + len);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0005, t + len);
+  o.connect(g).connect(master); o.start(t); o.stop(t + len + .05);
+}
+function noise(at, len, vol, from, to) {
+  if (!AC) return;
+  const n = AC.sampleRate * len | 0, b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(), t = AC.currentTime + at;
+  s.buffer = b; f.type = 'bandpass'; f.Q.value = .8;
+  f.frequency.setValueAtTime(from, t); f.frequency.exponentialRampToValueAtTime(to, t + len);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + len * .3); g.gain.exponentialRampToValueAtTime(.0005, t + len);
+  s.connect(f).connect(g).connect(master); s.start(t);
+}
+const SCALE = [523, 587, 659, 698, 784, 880, 988, 1047, 1175, 1319];
+export const sfx = {
+  tap() { tone(620, 0, .12, .09, 'sine', 880); },
+  pop() { tone(480, 0, .1, .14, 'sine', 1300); },
+  /* each count sounds one step higher than the last */
+  count(i) { tone(SCALE[Math.min(i, 9)], 0, .4, .13, 'triangle'); tone(SCALE[Math.min(i, 9)] * 2, .03, .25, .04); },
+  good() { [784, 988, 1319].forEach((f, i) => tone(f, i * .08, .5, .12)); },
+  soft() { tone(330, 0, .22, .08, 'sine', 262); },
+  boing() { tone(260, 0, .22, .13, 'triangle', 620); },
+  drop() { tone(700, 0, .16, .1, 'sine', 240); },
+  step() { tone(440 + Math.random() * 120, 0, .06, .04); },
+  splash() { noise(0, .35, .16, 900, 300); tone(300, 0, .2, .08, 'sine', 700); },
+  rain() { noise(0, .9, .09, 3800, 2400); },
+  whoosh() { noise(0, .5, .13, 300, 1800); },
+  munch() { for (let i = 0; i < 3; i++) noise(i * .17, .1, .2, 1500, 600); },
+  chuff() { for (let i = 0; i < 10; i++) noise(i * (.3 - i * .015), .16, .17, 500, 220); tone(880, .1, .5, .05, 'triangle'); tone(1108, .1, .5, .05, 'triangle'); },
+  magic() { for (let i = 0; i < 14; i++) tone(700 * 1.09 ** i, i * .055, .5, .05); },
+  grow() { tone(260, 0, .8, .09, 'triangle', 780); },
+  win() { [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, i * .11, .8, .12)); }
+};
