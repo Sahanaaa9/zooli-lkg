@@ -1,15 +1,17 @@
 /* My world · A seed grows
-   the board draws how a seed grows → plant it → what does it need? → rain and sun make it grow → its parts → trace the plant → tell the story in order */
+   the board draws how a seed grows → plant it → what does it need? → rain and sun make it grow → its parts → trace the plant → draw its parts alone → tell the story in order */
 import { shuffle, INK } from '../stage.js';
 import { choose, dragAll, trace } from '../moves.js';
-import { thing, plant, soil, smallFlower } from '../art.js';
-import { write, takeChalk, CHALK } from '../board.js';
+import { thing, plant, soil } from '../art.js';
+import { write, takeChalk, peek, CHALK } from '../board.js';
+import { practise } from '../practise.js';
 import { LINES, PRAISE } from '../lines.js';
 
 const lines = {
   ...LINES,
   open: ['Tap the chalk!', 'Hello! Tap the chalk, and it will draw a story.'],
-  hi: 'Look at the blackboard! A tiny seed is sleeping in the soil.',
+  dust: ['Rub the soil!', 'Something is hiding in the soil. What could it be? Rub gently, and look!'],
+  hi: 'A tiny seed! It is fast asleep. What will it turn into? Let us watch!',
   t1: 'First, the roots grow down, down, down.', t2: 'Then the stem grows up, up, up!', t3: 'Then come the leaves.', t4: 'And then, a flower!',
   paint: ['Tap the flower!', 'Tap the flower, and give it colour!'], ours: "Now let's grow our own plant!",
   dig: ['Put the seed in the soil', 'Put the seed in the hole.'],
@@ -24,6 +26,7 @@ const lines = {
   t_roots: 'Roots! They drink water from the soil.', t_stem: 'The stem! It holds the plant up.', t_leaf: 'A leaf! Leaves love the sunshine.', t_flower: 'The flower! Bees love to visit it.',
   w_roots: 'Where are the roots?', w_stem: 'Where is the stem?', w_leaf: 'Where is a leaf?', w_flower: 'Where is the flower?',
   trp: ['Trace the plant', 'Now you draw the plant! Start with the roots, and go up to the flower.'], drew: 'You drew a whole plant!',
+  al_stem: ['Draw a stem', 'Now draw all by yourself! Draw a tall stem, straight up.'], al_leaf: ['Draw a leaf', 'Now draw a leaf.'], al_flower: ['Draw a round flower', 'And now, draw a big, round flower.'], mine: 'Look! Your drawing is growing!',
   order: ['What came first?', 'Tell the story! What came first? Put the pictures in order.'],
   o1: 'First, a seed.', o2: 'Then, a sprout.', o3: 'Then, leaves.', o4: 'And then, a flower!'
 };
@@ -31,7 +34,9 @@ const rainOn = (s, x, y, n = 16) => { s.sfx.rain(); for (let i = 0; i < n; i++) 
 
 /* 1 · on the board: the chalk draws how a seed grows, one part at a time */
 async function lesson(s) {
-  await takeChalk(s); const o = { box: [0, 0, 200, 200], w: 74, at: [50, 57, 50, 50] }; s.say('hi');
+  await takeChalk(s);
+  const find = s.put(thing.seed(), { at: [50, 58, 50, 50], w: 30, from: 'none', idle: 'sway' }); s.ask('dust'); await peek(s, { at: [50, 58, 50, 50], w: 84, h: 56, dust: '#8a5a34' }); s.ui.caption(''); s.act(find, 'cheer', 800); await s.wait(700); s.leave(find);
+  const o = { box: [0, 0, 200, 200], w: 74, at: [50, 57, 50, 50] }; s.say('hi');
   const soilLine = await write(s, { ...o, d: ['M8 128Q56 118 100 128T192 126'], line: 6, colour: CHALK.orange, ms: 900 }), seed = await write(s, { ...o, d: ['M100 134C113 146 114 160 100 166C86 160 87 146 100 134'], line: 5, colour: CHALK.orange, ms: 700 }); await s.wait(1300);
   const part = (d, colour, line, ms, id) => write(s, { ...o, d, colour, line, ms, before: i => i ? 0 : s.say(id) });
   const roots = await part(['M100 166V194', 'M96 164Q82 174 74 190', 'M104 164Q118 174 126 190'], CHALK.white, 4.500, 700, 't1');
@@ -99,7 +104,17 @@ async function drawPlant(s) {
   s.ask('trp'); const t = await trace(s, { d: ['M50 66V94', 'M48 68Q38 74 32 88', 'M52 68Q62 74 68 88', 'M50 64Q46 48 50 30', 'M48 54C38 40 22 42 16 48C26 60 40 60 48 54', 'M52 48C62 36 78 38 84 44C74 56 60 54 52 48', 'M50 4A12 12 0 1 1 49.900 4'], box: '-14 -10 128 116', w: 7, size: 74, at: [50, 56, 50, 50], tol: 10, ink: [INK.orange, INK.orange, INK.orange, INK.green, INK.green, INK.green, INK.yellow] });
   const e = s.put(plant(4, { roots: true }), { at: [50, 55, 50, 49], w: 58, h: 75, z: 4 }); s.leave(t, 250); s.sfx.magic(); s.sparkle(e, { n: 40 }); s.act(e, 'cheer', 800); await s.say('drew'); await s.praise(); await s.clear();
 }
-/* 7 */
+/* 7 · a stem, a leaf and a flower, with nothing to trace */
+async function alone(s) {
+  const D = { stem: [['M50 96V4']], leaf: [['M6 50C26 16 74 16 94 50C74 84 26 84 6 50'], ['M14 86C10 40 40 14 86 14C90 60 60 86 14 86'], ['M86 86C90 40 60 14 14 14C10 60 40 86 86 86'], ['M50 6C84 26 84 74 50 94C16 74 16 26 50 6']], flower: [['M50 6A44 44 0 1 1 49.900 6']] };
+  for (const [k, c] of [['stem', INK.green], ['leaf', INK.green], ['flower', INK.yellow]]) {
+    s.ask('al_' + k); const t = await practise(s, { d: D[k][0], also: D[k].slice(1), colour: c, ms: 1200 }); s.right(t, true); await s.praise(); await s.clear();
+  }
+  const p = s.put(plant(1), { at: [50, 54, 50, 49], w: 58, h: 75 }); await s.say('mine');
+  for (const age of [2, 3, 4]) { p.querySelector('.in').innerHTML = plant(age); s.sfx.grow(); s.act(p, 'grow', 500); s.sparkle(p, { n: 14 }); await s.wait(650); }
+  s.act(p, 'cheer', 800); await s.wait(700); await s.clear();
+}
+/* 8 */
 async function story(s) {
   const near = { 1: '40 96 120 104', 2: '25 74 150 126', 4: '15 0 170 200' }, pic = a => a ? plant(a).replace('0 0 200 260', near[a]) : thing.seed(), ages = [0, 1, 2, 4], X = [[14, 42, 26, 32], [38, 42, 74, 32], [62, 42, 26, 52], [86, 42, 74, 52]];
   const places = ages.map((_, i) => s.put(`<b class="glyph" style="--c:#fffdf2">${i + 1}</b>`, { at: X[i], w: 27, h: 30, cls: 'slot step', delay: i * 100, button: true, label: 'place ' + (i + 1) }));
@@ -111,6 +126,6 @@ async function story(s) {
 }
 export default {
   id: 'seed', title: 'A seed grows', subject: 'My world', lang: 'en', packs: ['seed', 'shared'],
-  lines, praise: PRAISE, party: [plant(4), smallFlower('red'), smallFlower('purple'), smallFlower('orange'), 'bee', 'butterfly', 'sun', thing.seed()],
-  steps: [lesson, planting, needs, growing, parts, drawPlant, story]
+  lines, praise: PRAISE, sticker: 'bee',
+  steps: [lesson, planting, needs, growing, parts, drawPlant, alone, story]
 };

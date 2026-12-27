@@ -11,8 +11,8 @@ const FIRST = { ball: 'B', cat: 'C', dog: 'D', sun: 'S', bus: 'B' };
 const lines = {
   ...LINES,
   open: ['Tap the chalk!', 'Hello! Tap the chalk, and it will write a letter.'],
-  look: 'Look at the blackboard! Watch how we write this letter.',
-  s1: 'Down one side.', s2: 'Down the other side.', s3: 'And a little line across.',
+  look: 'The chalk has a secret letter. Watch closely. Can you guess it?',
+  s1: 'Down one side. Is it a slide?', s2: 'Down the other side. Is it a mountain?', s3: 'And a little line across. Now what is it?',
   col: ['Tap each picture', 'Now tap each picture, and give it colour!'],
   hi: ['', 'It is the letter A!'],
   hi2: ['', 'Apple, ant and arrow all begin with A.'],
@@ -107,6 +107,6 @@ async function yesNo(s) {
 
 export default {
   id: 'letter-a', title: 'Letter A', subject: 'English', lang: 'en', packs: ['letter-a', 'shared'],
-  lines, praise: PRAISE, party: ['apple', 'ant', 'k_arrow', glyph('A', INK.red), glyph('A', INK.blue), glyph('A', INK.green), 'butterfly', 'kite'],
+  lines, praise: PRAISE, sticker: 'kite',
   steps: [lesson, write, alone, find, missing, yesNo]
 };

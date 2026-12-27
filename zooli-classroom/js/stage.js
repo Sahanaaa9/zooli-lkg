@@ -41,7 +41,7 @@ const ENTER = {
 
 export class Stage {
   constructor(root, lesson, ui) {
-    Object.assign(this, { root, lesson, ui, alive: true, tries: 0, sfx });
+    Object.assign(this, { root, lesson, ui, alive: true, tries: 0, praised: 0, miss: 0, sfx });
     this.el = node('div', 'stage'); root.append(this.el);
     this.praiseAt = Math.random() * 5 | 0;
     this.lastTouch = performance.now(); this.hints = 0;
@@ -57,10 +57,14 @@ export class Stage {
 
   /* ── time and voice ── */
   wait(ms) { return new Promise(r => setTimeout(r, ms)).then(() => this.alive ? 0 : never); }
-  say(id) { if (!this.alive) return never; return speak(id, shown(this.lesson.lines[id]), this.lesson.packs).then(v => this.alive ? v : never); }
+  say(id) { if (!this.alive) return never; if (id === 'again') id = ['again', 'again2', 'again3'][this.miss++ % 3]; return speak(id, shown(this.lesson.lines[id]), this.lesson.packs).then(v => this.alive ? v : never); }
   /** An instruction: spoken, shown as a few words, and repeated by the speaker button. */
   ask(id) { if (!this.alive) return never; this.asked = id; this.ui.caption(shown(this.lesson.lines[id])); return this.say(id); }
-  praise() { const p = this.lesson.praise; return this.say(p[this.praiseAt++ % p.length]); }
+  /** after a miss the praise is for not giving up */
+  praise() {
+    const p = this.tries > this.praised && this.lesson.lines.try1 ? ['try1', 'try2', 'try3'] : this.lesson.praise; this.praised = this.tries;
+    return this.say(p[this.praiseAt++ % p.length]);
+  }
 
   /* ── things on the stage ── */
   /** what: picture name or html. o: at [x, y, portraitX, portraitY] in %, w (size in stage units), h,

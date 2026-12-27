@@ -3,7 +3,7 @@
    All lines are recordings made earlier for the main app; only the voice is used, no character appears. */
 import { glyph, INK, shuffle } from '../stage.js';
 import { dragAll, trace, rub } from '../moves.js';
-import { write as chalk, writeWord, sketch, colour, takeChalk, CHALK } from '../board.js';
+import { write as chalk, writeWord, drawn, colour, takeChalk, peek, CHALK } from '../board.js';
 import { practise } from '../practise.js';
 import { LINES_KN, PRAISE_KN } from '../lines.js';
 import { A_STROKES } from './kannada-strokes.js';
@@ -22,7 +22,7 @@ async function lesson(s) {
   const said = s.say('q9b59c9d'), a = await chalk(s, { d: A_STROKES, box: [-6, 4, 110, 92], line: 9, w: 78, at: [50, 52, 50, 44], colour: CHALK.yellow, ms: 4200, button: true, label: 'ಅ', tap: () => { s.act(a, 'jump'); s.say(SAY.ಅ); } }); await said;
   s.sfx.magic(); s.sparkle(a, { n: 30 }); s.act(a, 'cheer', 800); await s.say(SAY.ಅ); await s.wait(500); await s.say(SAY.ಅ); await s.wait(300);
   a.style.setProperty('--w', 58); a.style.setProperty('--h', 48.500); await s.glide(a, [26, 50, 50, 27], 700);
-  const k = await sketch(s, 'k_king', { at: [73, 42, 50, 57], w: 42, ms: 1300, button: true, label: 'ಅರಸ' }); await writeWord(s, 'ಅರಸ', { at: [73, 78, 50, 79], h: 14, first: CHALK.yellow, ms: 1200 }); await s.say('qb580fa1');
+  const k = drawn(s, 'k_king', { at: [73, 42, 50, 57], w: 42, from: 'none', button: true, label: 'ಅರಸ' }); s.ui.caption('ಇಲ್ಲಿ ಯಾರಿದ್ದಾರೆ? ಉಜ್ಜಿ ನೋಡು!'); await peek(s, { at: [73, 42, 50, 57], w: 60, h: 54 }); s.ui.caption(''); await writeWord(s, 'ಅರಸ', { at: [73, 78, 50, 79], h: 14, first: CHALK.yellow, ms: 1200 }); await s.say('qb580fa1');
   s.help(() => k); k.classList.add('beat'); await new Promise(go => k.onclick = () => { k.onclick = null; go(); }); s.help(null); k.classList.remove('beat');
   colour(s, k); s.sfx.magic(); s.act(k, 'cheer', 800); await s.say('qb580fa1'); s.act(a, 'jump'); await s.say(SAY.ಅ); await s.praise();
 }
@@ -56,6 +56,6 @@ async function build(s) {
 }
 export default {
   id: 'kannada-a', title: 'ಅ', subject: 'Kannada', lang: 'kn', packs: ['kannada-a'],
-  lines, praise: PRAISE_KN, party: ['k_king', 'k_dasara', 'k_necklace', 'k_bell', glyph('ಅ', INK.red), glyph('ಅ', INK.blue), 'k_palace', 'kite'],
+  lines, praise: PRAISE_KN, sticker: 'k_dasara',
   steps: [lesson, write, alone, beads, build]
 };

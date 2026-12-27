@@ -1,9 +1,9 @@
 /* Maths · Counting 1 to 5
-   the board teaches each number → trace it → count along → count and write alone → give exactly that many */
+   the board teaches each number → trace it → hatch and count the ducklings → count and write alone → give exactly that many */
 import { glyph, INK, onBoard } from '../stage.js';
 import { draggable, tick, trace } from '../moves.js';
 import { tray } from '../art.js';
-import { write, sketch, drawn, colour, takeChalk, DIGIT } from '../board.js';
+import { write, sketch, drawn, colour, takeChalk, peek, DIGIT } from '../board.js';
 import { practise } from '../practise.js';
 import { LINES, PRAISE } from '../lines.js';
 
@@ -14,13 +14,12 @@ const THINGS = ['', ['sun', 'sun'], ['bluebird', 'birds'], ['flower', 'flowers']
 const lines = {
   ...LINES,
   open: ['Tap the chalk!', 'Hello! Tap the chalk, and it will write for you.'],
-  hi: 'Look at the blackboard! Today we will count to five.',
+  dust: ['Rub to find out!', 'Look! Something is hiding under the chalk dust. Rub it away, and find out!'],
+  hi: 'Numbers! They were hiding! Shall we see what each one can do?',
   ...Object.fromEntries([1, 2, 3, 4, 5].flatMap(n => [[`b${n}`, `This is number ${WORD[n]}.`], [`c${n}`, n === 1 ? ['Tap the sun!', 'Here is one sun. Tap it!'] : [`Count the ${THINGS[n][1]}`, `Now you count the ${THINGS[n][1]}. Tap each one.`]], [`e${n}`, `${WORD[n][0].toUpperCase() + WORD[n].slice(1)} ${THINGS[n][1]}!`], [`w${n}`, [`Write number ${n}`, n === 1 ? 'Your turn to write! Start at the green dot. Write one.' : `Now write ${WORD[n]}.`]]])),
   all: 'One, two, three, four, five! You know them all.',
-  come: 'Look! The ducklings are coming to play.',
-  five: 'Five! Five little ducklings.',
-  you: ['Tap every duckling!', 'Now you count! Tap every duckling.'],
-  youdid: 'You counted five ducklings!',
+  eggs: ['Tap an egg!', 'Look! Five eggs. Who could be inside? Tap an egg, and see!'],
+  five: 'Quack, quack! Five little ducklings!',
   f2: ['Give the rabbit 2 carrots', 'The rabbit is hungry. Give the rabbit two carrots. Then tap the green tick.'],
   f3: ['Give the monkey 3 bananas', 'Now give the monkey three bananas. Then tap the green tick.'],
   f4: ['Give the panda 4 apples', 'The panda wants four apples. Then tap the green tick.'],
@@ -33,7 +32,10 @@ const lines = {
 /* 1 · on the board: the chalk writes a number and draws that many things; the child counts them into colour */
 const SPOT = { 1: [[68, 50, 50, 62]], 2: [[58, 50, 28, 62], [82, 50, 72, 62]], 3: [[56, 38, 24, 56], [82, 38, 76, 56], [69, 66, 50, 73]], 4: [[57, 36, 27, 55], [81, 36, 73, 55], [57, 67, 27, 75], [81, 67, 73, 75]], 5: [[52, 36, 18, 55], [70, 36, 50, 55], [88, 36, 82, 55], [60, 67, 33, 74], [79, 67, 67, 74]] };
 async function lesson(s) {
-  await takeChalk(s); await s.say('hi'); const row = [];
+  await takeChalk(s);
+  const hidden = [1, 2, 3, 4, 5].map((n, i) => s.put(num(n), { at: [[32, 42], [50, 38], [68, 44], [41, 68], [60, 69]][i].concat([[26, 40], [50, 37], [74, 41], [36, 56], [64, 57]][i]), w: 21, from: 'none', idle: 'bob' }));
+  s.ask('dust'); await peek(s, { at: [50, 54, 50, 47], w: 84, h: 62 }); s.ui.caption(''); hidden.forEach((e, i) => setTimeout(() => { s.act(e, 'jump'); s.sfx.count(i); }, i * 160)); await s.say('hi'); await s.clear();
+  const row = [];
   for (let n = 1; n <= 5; n++) {
     const said = s.say('b' + n), big = await write(s, { d: DIGIT[n], box: [0, -6, 100, 112], line: 13, w: 40, at: [22, 48, 50, 30], colour: onBoard(C[n]), ms: n > 3 ? 650 : 1100 }); await said;
     const pics = []; for (const at of SPOT[n]) { s.sfx.count(pics.length); const e = await sketch(s, THINGS[n][0], { at, w: n > 3 ? 25 : 30, ms: 620, button: true, label: THINGS[n][0] }); pics.push(e); }
@@ -55,36 +57,31 @@ async function writing(s) {
   await s.praise();
 }
 
-/* 3 · ducklings walk in one by one, then the child counts them */
-const DUCKS = [[13, 74, 18, 80], [31, 80, 50, 84], [49, 74, 82, 80], [67, 80, 33, 66], [85, 74, 67, 66]];
+/* 3 · five eggs: each tap counts one, and shows who was inside */
+const DUCKS = [[13, 64, 18, 66], [31, 72, 50, 72], [49, 64, 82, 66], [67, 72, 33, 48], [85, 64, 67, 48]];
+const EGG = '<svg viewBox="0 0 100 120"><path d="M50 6C78 6 92 48 92 74A42 40 0 0 1 8 74C8 48 22 6 50 6z" fill="#fff6dc" stroke="#d9b277" stroke-width="4"/><g fill="#ffc9a0"><circle cx="34" cy="50" r="7"/><circle cx="64" cy="38" r="5"/><circle cx="68" cy="78" r="8"/><circle cx="36" cy="88" r="5"/></g><path class="crack" d="M8 66L26 56L40 72L54 54L68 72L80 58L92 68" fill="none" stroke="#8a5426" stroke-width="4" stroke-linejoin="round" opacity="0"/></svg>';
 async function ducklings(s) {
-  s.say('come').then(() => 0); await s.wait(1500);
-  let big; const ducks = [];
-  for (let n = 1; n <= 5; n++) {
-    ducks.push(drawn(s, 'duckling', { at: DUCKS[n - 1], w: 25, from: 'left', ms: 1000, idle: 'bob', button: true, label: 'duckling' }));
-    await s.wait(950); if (big) s.leave(big, 200);
-    big = s.put(num(n), { at: [50, 40, 50, 38], w: 34 }); s.sfx.count(n - 1); s.act(ducks[n - 1], 'jump'); await s.say('n' + n);
-  }
-  await s.say('five'); await s.wait(250); s.leave(big);
-  let n = 0, done; const all = new Promise(r => done = r);
-  s.help(() => ducks.find(d => !d.dataset.on));
-  for (const d of ducks) d.onclick = async () => {
-    s.act(d, 'jump'); if (d.dataset.on) return s.sfx.boing();
-    d.dataset.on = 1; const k = ++n; colour(s, d); s.tag(d, k); s.sfx.count(k - 1); s.sparkle(d, { n: 12 });
-    const ok = s.say('n' + k); if (k === 5) { s.help(null); await ok; done(); }
-  };
-  s.ask('you'); await all;
-  s.put(num(5), { at: [50, 40, 50, 38], w: 34 }); ducks.forEach((d, i) => setTimeout(() => s.act(d, 'jump'), i * 90));
-  await s.right(ducks[2], true); await s.say('youdid');
+  const eggs = DUCKS.map((at, i) => s.put(EGG, { at, w: 21, h: 25, from: 'top', delay: i * 160, idle: 'sway', button: true, label: 'egg' })); let n = 0, done; const all = new Promise(r => done = r), ducks = [];
+  s.help(() => eggs.find(e => !e.dataset.on));
+  eggs.forEach((e, i) => e.onclick = async () => {
+    if (e.dataset.on) return; e.dataset.on = 1; const k = ++n; s.sfx.tap(); e.querySelector('.crack').setAttribute('opacity', 1); s.act(e, 'no', 420); await s.wait(430);
+    s.sfx.pop(); s.sparkle(e, { n: 20, colours: ['#fff6dc', '#ffe46b', '#fff'] }); s.leave(e, 200);
+    const d = s.put('duckling', { at: DUCKS[i], w: 25, idle: 'bob', button: true, label: 'duckling', tap: () => { s.act(d, 'jump'); s.sfx.boing(); } }); ducks.push(d); s.tag(d, k); s.sfx.count(k - 1);
+    const h = s.say('n' + k); if (k === 5) { s.help(null); await h; done(); }
+  });
+  s.ask('eggs'); await all; s.put(num(5), { at: [50, 36, 50, 26], w: 32 }); ducks.forEach((d, i) => setTimeout(() => s.act(d, 'jump'), i * 90));
+  await s.say('five'); await s.praise();
 }
 
+/* a 3 is open on the left, a 5 is open on the right */
+const EMPTY = { 3: [[0, .22, .32, .42]], 5: [[.68, .17, 1, .31]] };
 /* 4 · count the pictures and write how many, with nothing to trace */
 async function countAndWrite(s) {
   const spots = { 1: [[25, 52, 50, 24]], 2: [[14, 50, 30, 24], [36, 50, 70, 24]], 3: [[14, 40, 20, 22], [36, 40, 50, 27], [25, 70, 80, 22]], 4: [[14, 38, 14, 22], [36, 38, 38, 27], [14, 70, 62, 22], [36, 70, 86, 27]], 5: [[12, 36, 14, 19], [36, 36, 50, 19], [24, 54, 86, 19], [12, 73, 32, 32], [36, 73, 68, 32]] };
   for (const [n, who] of [[2, 'frog'], [1, 'duckling'], [3, 'butterfly'], [5, 'k_ladybird'], [4, 'apple']]) {
     const pals = spots[n].map((at, i) => drawn(s, who, { at, w: n > 3 ? 20 : 24, delay: i * 140, button: true, label: who.replace('k_', '') }));
     let c = 0; pals.forEach(p => p.onclick = () => { if (!p.dataset.on) { p.dataset.on = 1; colour(s, p); s.tag(p, ++c); s.sfx.count(c - 1); s.say('n' + c); } s.act(p, 'jump'); });
-    s.ask('m' + n); const e = await practise(s, { d: DIGIT[n], also: n === 1 ? [['M50 4V96']] : n === 4 ? [['M40 6L14 60H88', 'M64 10V96']] : [], not: Object.keys(DIGIT).filter(k => +k !== n).map(k => DIGIT[k]), at: [72, 55, 50, 66], size: 60, colour: C[n] });
+    s.ask('m' + n); const e = await practise(s, { d: DIGIT[n], also: n === 1 ? [['M50 4V96']] : n === 4 ? [['M40 6L14 60H88', 'M64 10V96']] : [], not: Object.keys(DIGIT).filter(k => +k !== n).map(k => DIGIT[k]), empty: EMPTY[n], at: [72, 55, 50, 66], size: 60, colour: C[n] });
     pals.forEach((p, i) => { colour(s, p); setTimeout(() => s.act(p, 'jump'), i * 100); }); s.right(e, true); await s.say('n' + n); await s.praise(); await s.clear();
   }
 }
@@ -132,6 +129,6 @@ async function feed(s) {
 
 export default {
   id: 'counting', title: 'Counting 1 to 5', subject: 'Maths', lang: 'en', packs: ['counting', 'shared'],
-  lines, praise: PRAISE, party: ['duckling', 'rabbit', 'monkey', 'panda', 'frog', 'k_ladybird', 'butterfly', 'carrot'],
+  lines, praise: PRAISE, sticker: 'panda',
   steps: [lesson, writing, ducklings, countAndWrite, feed]
 };

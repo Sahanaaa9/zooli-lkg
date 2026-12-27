@@ -1,5 +1,5 @@
 /* Runs one lesson from its opening to its ending: the classroom blackboard, activities, progress dots, voice buttons, celebration. */
-import { Stage, node, shuffle } from './stage.js';
+import { Stage, node } from './stage.js';
 import { wake, hush, sfx, setMusic, loadPack } from './audio.js';
 import { mountFx, confetti, burstAt, calm } from './fx.js';
 import { read, write, settings } from './progress.js';
@@ -13,7 +13,7 @@ const ICON = {
 };
 
 export class Player {
-  /** opts: onProgress(p), onComplete(p), nextLesson (id or null), openLesson(id) */
+  /** opts: all (every lesson, for the stickers), onProgress(p), onComplete(p), nextLesson (id or null), openLesson(id) */
   constructor(host, lesson, opts = {}) {
     Object.assign(this, { host, lesson, opts, at: 0, open: true });
     host.innerHTML = ''; host.className = `lesson ${lesson.id}`; host.lang = lesson.lang || 'en';
@@ -87,13 +87,24 @@ export class Player {
     this.opts.onComplete?.(saved);
     const s = this.stage = new Stage(this.play, this.lesson, this), L = this.lesson;
     sfx.win(); confetti(); setTimeout(() => s.alive && confetti(70), 1500);
-    /* everything from the lesson comes back for a party; each one hops and sings when tapped */
-    const spots = [[9, 66, 14, 62], [22, 78, 32, 71], [78, 78, 50, 61], [91, 66, 68, 71], [20, 46, 86, 61], [80, 46, 14, 79], [34, 60, 86, 79], [66, 60, 50, 78]];
-    shuffle(L.party).slice(0, 8).forEach((x, i) => {
-      const e = s.put(x, { at: spots[i], w: 19, delay: 300 + i * 130, idle: 'bob', label: 'Dance', tap: () => { sfx.count(i); s.act(e, i % 2 ? 'spin' : 'jump', 800); s.sparkle(e, { n: 12 }); } });
+    /* six places for stickers, one for each lesson. The ones still to win are a chalk question mark */
+    const spots = [[10, 42, 20, 60], [25, 60, 50, 60], [10, 77, 80, 60], [90, 42, 20, 75], [75, 60, 50, 75], [90, 77, 80, 75]], all = Object.values(this.opts.all || { [L.id]: L });
+    const places = all.slice(0, 6).map((l, i) => {
+      const won = read(l.id).done && (l !== L || p.done), e = s.put(won ? l.sticker : '<b class="glyph pale" style="--c:#fffdf2">?</b>', { at: spots[i], w: 19, delay: 300 + i * 110, idle: won ? 'bob' : '', cls: won ? '' : 'slot', label: won ? 'Sticker' : 'A surprise', tap: () => { won ? sfx.count(i) : sfx.boing(); s.act(e, won ? 'jump' : 'no', 700); won && s.sparkle(e, { n: 12 }); } });
+      return e;
     });
     const star = s.put('star', { at: [50, 45, 50, 37], w: 42, idle: 'sway', label: 'Star', tap: () => { sfx.win(); confetti(50); s.act(star, 'spin', 900); } });
-    s.asked = L.lang === 'kn' ? 'K_yay1' : 'fin'; await s.ask(s.asked); await s.wait(300);
+    const kn = L.lang === 'kn'; s.asked = kn ? 'K_yay1' : 'fin'; await s.ask(s.asked); await s.wait(200);
+    const mine = places[all.indexOf(L)];
+    if (mine && !p.done) {                                   /* the first time a lesson is finished there is a sticker to unwrap */
+      s.leave(star); const box = s.put('gift', { at: [50, 48, 50, 38], w: 40, z: 8, cls: 'beat', button: true, label: 'Surprise' }); s.help(() => box);
+      if (kn) this.caption('ಮುಟ್ಟು!'); else s.ask('gift');
+      await new Promise(go => box.onclick = () => { box.onclick = null; go(); }); s.help(null); this.caption('');
+      sfx.pop(); s.act(box, 'jump', 700); await s.wait(420); sfx.win(); confetti(80); s.sparkle(box, { n: 60, power: 1.6 }); s.leave(box);
+      const e = s.put(L.sticker, { at: [50, 48, 50, 38], w: 44, z: 9, idle: 'bob', label: 'Sticker', tap: () => { s.act(e, 'jump'); sfx.boing(); s.sparkle(e, { n: 12 }); } }); await s.say(kn ? 'K_yes2' : 'got'); await s.wait(300);
+      s.leave(mine); e.style.setProperty('--w', 22); await s.glide(e, spots[all.indexOf(L)], 800); sfx.magic(); s.sparkle(e);
+      s.put('star', { at: [50, 45, 50, 37], w: 36, idle: 'sway' });
+    }
     const next = this.opts.nextLesson, go = (icon, label, at, f) => s.put(ICON[icon], { at, w: 17, cls: 'round ' + (icon === 'next' ? 'go beat' : 'blue'), label, tap: () => { sfx.tap(); f(); } });
     go('again', 'Play this lesson again', next ? [41, 86, 36, 91] : [50, 86, 50, 91], () => { this.woken = true; this.start(true); });
     if (next) go('next', 'Next lesson', [59, 86, 64, 91], () => this.opts.openLesson(next));

@@ -106,6 +106,30 @@ export function colour(s, e) {
   s.sparkle(e, { n: 14, kind: 'dot' });
 }
 
+/** Something hides under a cloud of chalk dust, and a finger rubs it away. The hidden things are already on the board.
+    o: at, w, h (stage units), dust (colour) */
+export async function peek(s, o) {
+  const e = s.put('<canvas class="rub"></canvas>', { at: o.at, w: o.w, h: o.h, z: 20, from: 'none' }), cv = e.querySelector('canvas'), g = cv.getContext('2d'), W = cv.width = 640, H = cv.height = Math.round(640 * o.h / o.w);
+  e.removeAttribute('aria-hidden'); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', '?');
+  for (let i = 0; i < 230; i++) { const a = Math.random() * 6.3, q = Math.sqrt(Math.random()), x = W / 2 + Math.cos(a) * q * W * .4, y = H / 2 + Math.sin(a) * q * H * .4, r = 50 + Math.random() * 28, c = g.createRadialGradient(x, y, 0, x, y, r); c.addColorStop(0, o.dust || '#f3f1e6'); c.addColorStop(.62, (o.dust || '#f3f1e6') + 'd0'); c.addColorStop(1, (o.dust || '#f3f1e6') + '00'); g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  g.font = `800 ${H * .42}px "Baloo 2"`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#0002'; g.fillText('?', W / 2, H * .54);
+  const cells = []; for (let x = 30; x < W; x += 36) for (let y = 30; y < H; y += 36) if (Math.hypot((x - W / 2) / W, (y - H / 2) / H) < .4) cells.push([x, y, 0]);
+  s.help(() => e);
+  await new Promise(done => {
+    let last = null, n = 0; const R = 62;
+    const rubAt = ev => {
+      const r = cv.getBoundingClientRect(), x = (ev.clientX - r.left) * W / r.width, y = (ev.clientY - r.top) * H / r.height, p = last || [x, y], k = Math.max(1, Math.hypot(x - p[0], y - p[1]) / 20 | 0);
+      g.globalCompositeOperation = 'destination-out'; g.lineCap = 'round'; g.lineWidth = R * 1.7; g.beginPath(); g.moveTo(...p); g.lineTo(x + .1, y); g.stroke();
+      for (let i = 0; i <= k; i++) for (const c of cells) if (!c[2] && Math.hypot(c[0] - p[0] - (x - p[0]) * i / k, c[1] - p[1] - (y - p[1]) * i / k) < R) c[2] = 1;
+      last = [x, y]; if (++n % 5 === 0) sfx.scratch();
+      if (cells.filter(c => c[2]).length > cells.length * .62) { cv.onpointerdown = cv.onpointermove = null; done(); }
+    };
+    cv.onpointerdown = ev => { last = null; try { cv.setPointerCapture(ev.pointerId); } catch { /* fine */ } rubAt(ev); };
+    cv.onpointermove = ev => last && rubAt(ev); cv.onpointerup = cv.onpointercancel = () => { last = null; };
+  });
+  s.help(null); sfx.magic(); s.sparkle(e, { n: 50, power: 1.4 }); e.style.transition = 'opacity .5s'; e.style.opacity = 0; e.style.pointerEvents = 'none'; setTimeout(() => e.remove(), 500);
+}
+
 /** A lesson opens with the chalk waiting on the board */
 export async function takeChalk(s, caption = 'Tap the chalk!') {
   const c = s.put(chalkStick(CHALK.white), { at: [50, 56], w: 34, idle: 'sway', button: true, label: 'Chalk', cls: 'beat' });

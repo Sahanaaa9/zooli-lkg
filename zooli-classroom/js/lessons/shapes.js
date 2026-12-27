@@ -11,8 +11,10 @@ const COL = { circle: 'red', square: 'blue', triangle: 'yellow' }, KINDS = Objec
 const lines = {
   ...LINES,
   open: ['Tap the chalk!', 'Hello! Tap the chalk, and it will draw for you.'],
-  hi: 'Look at the blackboard! We are going to draw shapes.',
+  hi: 'The chalk is going to draw some shapes. Each one has a secret!',
   t_circle: 'Round and round it goes. A circle!', t_square: 'One, two, three, four sides. A square!', t_triangle: 'One, two, three sides. A triangle!',
+  w_circle: ['Tap the circle!', 'What could this circle turn into? Tap it, and see!'], w_square: ['Tap the square!', 'What is hiding in the square? Tap it!'], w_triangle: ['Tap the triangle!', 'And what could the triangle be?'],
+  i_circle: 'Surprise! It is a football!', i_square: 'Look! It is a window!', i_triangle: 'Wow! It is a tent!',
   q_circle: ['Where is the circle?', 'Where is the circle? Tap it!'], q_square: ['Where is the square?', 'Where is the square? Tap it!'], q_triangle: ['Where is the triangle?', 'Where is the triangle? Tap it!'],
   circle: 'Circle!', square: 'Square!', triangle: 'Triangle!',
   m_circle: ['Tap the circle!', 'This is a circle. It is round, like a ball. Tap it, and watch it roll!'], r_circle: 'Wheee! Circles can roll.',
@@ -30,7 +32,10 @@ const P = { circle: 'M50 6A44 44 0 1 1 49.900 6', square: 'M10 10H90V90H10V10', 
 /* 1 · on the board: the chalk draws each shape, then the child finds them */
 async function lesson(s) {
   await takeChalk(s); await s.say('hi'); const at = [[20, 50, 28, 32], [50, 50, 72, 32], [80, 50, 50, 62]], es = [];
-  for (const [i, k] of KINDS.entries()) { const said = s.say('t_' + k), e = await write(s, { d: [P[k]], box: [-6, -6, 112, 112], line: 9, w: 40, at: at[i], colour: onBoard(INK[COL[k]]), ms: 2300, button: true, label: k }); es.push(e); await said; s.act(e, 'grow'); await s.wait(250); }
+  for (const [i, k] of KINDS.entries()) { const said = s.say('t_' + k), e = await write(s, { d: [P[k]], box: [-6, -6, 112, 112], line: 9, w: 40, at: at[i], colour: onBoard(INK[COL[k]]), ms: 2300, button: true, label: k }); es.push(e); await said; s.act(e, 'grow');
+    /* it turns into something real, and back again */
+    s.help(() => e); s.ask('w_' + k); await new Promise(go => e.onclick = () => { e.onclick = null; go(); }); s.help(null); s.ui.caption(''); s.sfx.magic(); s.sparkle(e, { n: 34 }); s.act(e, 'spin', 500);
+    const real = s.put({ circle: 'football', square: thing.window(), triangle: thing.tent() }[k], { at: at[i], w: 38, z: 4, delay: 250 }); await s.say('i_' + k); await s.wait(400); s.leave(real); await s.wait(250); }
   for (const k of ['square', 'circle', 'triangle']) {
     s.ask('q_' + k); await choose(s, es.map((el, i) => ({ el, k: KINDS[i], ok: KINDS[i] === k })), { onWrong: o => s.say(o.k), onRight: async o => { const i = KINDS.indexOf(k), e = s.put(shape(k, COL[k]), { at: at[i], w: 36, z: 4 }); e.style.pointerEvents = 'none'; s.act(o.el, k === 'circle' ? 'spin' : 'cheer', 700); await s.say(k); } });
     es.forEach(e => e.classList.remove('dim', 'glow'));
@@ -116,6 +121,6 @@ async function build(s) {
 
 export default {
   id: 'shapes', title: 'Shapes', subject: 'Colours and shapes', lang: 'en', packs: ['shapes', 'shared'],
-  lines, praise: PRAISE, party: [shape('circle', 'red'), shape('square', 'blue'), shape('triangle', 'yellow'), shape('circle', 'green'), shape('square', 'purple'), shape('triangle', 'orange'), 'football', 'kite'],
+  lines, praise: PRAISE, sticker: 'football',
   steps: [lesson, meet, draw, alone, spot, build]
 };

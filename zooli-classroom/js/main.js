@@ -13,7 +13,7 @@ export function openClassroom(host, { lesson = ORDER[0], step = null, fresh = fa
   player?.close();
   const L = LESSONS[lesson] || LESSONS[ORDER[0]], at = ORDER.indexOf(L.id);
   player = new Player(host, L, {
-    onProgress, onComplete,
+    all: LESSONS, onProgress, onComplete,
     nextLesson: chain ? ORDER[at + 1] || ORDER[0] : null,
     openLesson: (id, i = null) => openClassroom(host, { lesson: id, step: i, fresh: true, onProgress, onComplete, chain, woken: true })
   });
