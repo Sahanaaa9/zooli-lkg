@@ -27,7 +27,7 @@ It has to be opened through one of these, not by double-clicking `index.html`, b
 | Lesson | Activities |
 |---|---|
 | Counting 1 to 5 | rub the dust away, board lesson, five snapshots, five eggs to hatch and count, feed the animals, trace 1 to 5, count and write the number alone |
-| Letter A | meet A and tickle it, feed the hungry boy apples, run the ant round the garden and home, shoot arrows at every A, trace A, write the missing A into words |
+| Letter A | meet A and tickle it; build a bridge, a longer bridge and a castle from A blocks that really balance, for the ant to cross; make a film: pick a place, move the cast, watch it with a curtain and narrator; trace A; write the missing A into words |
 | Colours | board lesson, snapshots, rub to paint, guess and mix two paints, trace pictures in coloured chalk, choose a chalk and draw alone, what colour is it? |
 | Shapes | board lesson, snapshots, count the sides, spot them in real things, trace, draw alone (each turns into something), build a house and rocket |
 | A seed grows | board lesson, plant it, what does it need?, water and sun, parts of a plant, trace the plant, draw it alone, put the story in order |
@@ -63,7 +63,8 @@ js/moves.js             shared interactions: choose, drag, trace, rub
 js/practise.js          writing alone, and deciding if it looks right
 js/extras.js, props.js  for the seven later lessons: demonstrations, filling places, cutting pictures; drawn props and scenery
 js/snapshots.js         photos that come alive after the teaching; their movement is in css/snapshots.css
-js/play-a.js, backdrops.js  the Letter A games, and the full-colour places behind them (css/play-a.css)
+js/play-build.js        building with blocks; js/physics.js makes them fall, balance and lean
+js/play-story.js        the film maker; js/backdrops.js holds the full-colour places, css/create.css the look of both
 js/cheers.js            claps, balloons, fireworks, rainbow and stars after every right answer
 js/lessons/             one file per lesson; index.js lists them
 js/art.js, fx.js        drawn shapes and plants; sparkles and confetti

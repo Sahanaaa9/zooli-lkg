@@ -1,10 +1,11 @@
 /* English · Letter A
-   meet A → feed the boy apples → run the ant home → shoot arrows at the A → trace it → write it into words */
+   meet A → build bridges and a castle with A blocks → make a film → trace it → write it into words */
 import { INK } from '../stage.js';
 import { trace } from '../moves.js';
 import { write as chalk, writeWord, sketch, colour, takeChalk, CHALK } from '../board.js';
 import { practise } from '../practise.js';
-import { feed, walkHome, archery } from '../play-a.js';
+import { build } from '../play-build.js';
+import { story } from '../play-story.js';
 import { LINES, PRAISE } from '../lines.js';
 
 const lines = {
@@ -12,12 +13,15 @@ const lines = {
   open: ['Tap the chalk!', 'Hello! Tap the chalk, and it will write a letter.'],
   hi: 'This is the letter A!', tickle: ['Tickle the A!', 'Tickle the A! Tap, tap, tap!'],
   apple: 'Apple!', ant: 'Ant!', arrow: 'Arrow!',
-  feed: ['Feed the boy!', 'He is so hungry! Give him an apple!'], eat1: 'Crunch! More, more!', eat2: 'Yum! One more apple!', eat3: 'All gone! A is for apple!', no_shoes: 'Ha ha! Not a shoe! He wants an apple!', no_ball: 'Oh no! You can not eat a ball!',
-  walk: ['Take the ant to the food', 'Touch the board, and the ant will run to you! Pick up all the food!'], load: 'Wow! Ants are so strong!', home: ['Take the ant home!', 'What a big pile! Now run home, little ant!'], party: 'Hooray! Food for everyone! A is for ant!',
-  shoot: ['Hit the A!', 'Now you have a bow and an arrow! Point at the letter A, and let go!'], more1: 'Two of them! Get every A!', more2: 'Uh oh! Now they are fast!', hitA: 'Got it!', bull: 'Bullseye! A is for arrow!',
+  b1: ['Build a bridge!', 'Oh no, a river! The ant wants the apple. Can you build a bridge?'], turn: 'Tap a block, and it turns!', go: 'Go, little ant!', splash: 'Splash! Ha ha! Build a little more!', cross1: 'Hooray! Your bridge works!',
+  b2: ['A longer bridge!', 'Wow, this river is so wide! What will you build now?'], cross2: 'You did it! What a clever builder!',
+  b3: ['Build anything!', 'Now build anything you like! A castle, a tower, or a house for the ant!'], top: 'Look how high! You built a castle!',
+  place: ['Pick a place!', "Let's make a film! Where does your story happen?"], cast: ['Who is in your story?', 'Who is in your story? Drag them in, and move them about!'], cast2: ['Add some more!', 'What happens next? Move them about!'],
+  ready: 'When your story is ready, press the green button!', once: 'Once upon a time,', pl_garden: 'in a green garden,', pl_sea: 'under the deep blue sea,', pl_space: 'far away in space,', pl_palace: 'in a big, beautiful palace,',
+  w_ant: 'An ant!', w_apple: 'An apple!', w_arrow: 'An arrow!', w_A: 'The letter A!', w_girl: 'A girl!', w_monkey: 'A monkey!', w_elephant: 'An elephant!', w_butterfly: 'A butterfly!',
+  end: 'The end! What a wonderful story!', again_: ['', 'Do you want to add some more?'],
   tr: ['Take the ant to the apple', 'The ant wants the apple! Collect the stars on the way. Put your finger on the green dot, and take the ant along the line.'],
-  x_ant: ['Write the missing A', 'Oh! The word ant has lost its first letter. Write the A!'], x_apple: ['Write the missing A', 'Apple needs its A. Write it!'], x_arrow: ['Write the missing A', 'And arrow needs its A too.'],
-  ...Object.fromEntries('MHVO'.split('').map(l => ['is' + l, `Boing! That is ${l}. Find the A!`]))
+  x_ant: ['Write the missing A', 'Oh! The word ant has lost its first letter. Write the A!'], x_apple: ['Write the missing A', 'Apple needs its A. Write it!'], x_arrow: ['Write the missing A', 'And arrow needs its A too.']
 };
 const A_THINGS = { apple: 'apple', ant: 'ant', k_arrow: 'arrow' };
 
@@ -50,5 +54,5 @@ async function missing(s) {
 export default {
   id: 'letter-a', title: 'Letter A', subject: 'English', lang: 'en', packs: ['letter-a', 'shared'],
   lines, praise: PRAISE, sticker: 'kite',
-  steps: [lesson, feed, walkHome, archery, write, missing]
+  steps: [lesson, build, story, write, missing]
 };
