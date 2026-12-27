@@ -1,4 +1,4 @@
-/* Runs one lesson from its opening to its ending: scenery, activities, progress dots, voice buttons, celebration. */
+/* Runs one lesson from its opening to its ending: the classroom blackboard, activities, progress dots, voice buttons, celebration. */
 import { Stage, node, shuffle } from './stage.js';
 import { wake, hush, sfx, setMusic, loadPack } from './audio.js';
 import { mountFx, confetti, burstAt, calm } from './fx.js';
@@ -17,14 +17,16 @@ export class Player {
   constructor(host, lesson, opts = {}) {
     Object.assign(this, { host, lesson, opts, at: 0, open: true });
     host.innerHTML = ''; host.className = `lesson ${lesson.id}`; host.lang = lesson.lang || 'en';
-    this.sky = node('div', 'sky'); this.sky.style.backgroundImage = `url(assets/bg/${lesson.bg.src}.jpg)`; this.sky.style.backgroundPosition = lesson.bg.at || '50% 40%';
+    this.board = node('div', 'board');
+    /* the wooden frame and the wall lie over the board, so nothing drawn can spill out of it */
+    this.frame = node('div', 'frame', '<div class="ledge"><i></i><i></i><i></i><i></i><b></b></div>');
     this.dots = node('div', 'dots'); this.dots.setAttribute('role', 'progressbar'); this.dots.setAttribute('aria-label', 'Lesson progress');
     this.cap = node('p', 'cap'); this.cap.setAttribute('aria-live', 'polite');
     this.hear = this.button('hear', 'Hear it again', () => { sfx.tap(); this.stage?.asked && this.stage.say(this.stage.asked); });
     this.tune = this.button('music', 'Music', () => { settings.music = !settings.music; setMusic(settings.music); this.tune.classList.toggle('off', !settings.music); });
     this.tune.classList.toggle('off', !settings.music); this.hear.hidden = true;
     this.play = node('div', 'play');
-    host.append(this.sky, this.play, this.cap, this.dots, this.hear, this.tune); mountFx(host);
+    host.append(this.board, this.play, this.frame, this.cap, this.dots, this.hear, this.tune); mountFx(host);
     this.dots.append(...lesson.steps.map(() => node('i')));
     grownUps(this);
     const first = () => { wake(); setMusic(settings.music); };
@@ -38,8 +40,6 @@ export class Player {
     [...this.dots.children].forEach((d, i) => d.className = i < this.at ? 'done' : i === this.at ? 'now' : '');
     this.dots.setAttribute('aria-valuemax', n); this.dots.setAttribute('aria-valuenow', this.at);
   }
-  /* the scenery drifts a little with every activity, like walking on through the same place */
-  drift() { if (!calm) this.sky.style.transform = `scale(1.12) translate(${[0, -3, 3, -4, 2, -2, 4][this.at % 7]}%, ${[0, 1.5, -1.5, 0, 2, -2, 0][this.at % 7]}%)`; }
 
   /** Opens the lesson. An unfinished lesson carries on where the child stopped. */
   start(fresh) {
@@ -52,7 +52,7 @@ export class Player {
   async run() {
     const me = this.runId = {};
     while (this.open && me === this.runId && this.at < this.lesson.steps.length) {
-      this.stage?.end(); this.stage?.el.remove(); this.caption(''); this.showDots(); this.drift();
+      this.stage?.end(); this.stage?.el.remove(); this.caption(''); this.showDots();
       const s = this.stage = new Stage(this.play, this.lesson, this);
       /* when a lesson reopens in the middle, one tap wakes the sound first */
       if (this.at > 0 && !this.woken) await this.carryOn(s);
@@ -81,7 +81,7 @@ export class Player {
     d.classList.add('new'); sfx.magic(); burstAt(d, { n: 14, power: .6 });
   }
   async finish() {
-    this.stage?.end(); this.stage?.el.remove(); this.drift();
+    this.stage?.end(); this.stage?.el.remove();
     const p = read(this.lesson.id);
     const saved = write(this.lesson.id, { step: this.lesson.steps.length, done: true, times: p.times + 1 });
     this.opts.onComplete?.(saved);

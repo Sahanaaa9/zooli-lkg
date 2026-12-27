@@ -4,8 +4,8 @@
   pip install playwright
   python tests/play.py [lesson ...] [--size 1280x720] [--touch] [--wrong] [--shots folder] [--chrome path]
 
-The player looks only at what the activity itself offers as its next hint, then really taps, drags, traces or rubs there.
---wrong also gives wrong answers on purpose first. Exit code 1 if a lesson does not finish or the page reports an error.
+The player looks only at what the activity itself offers as its next hint, then really taps, drags, traces, writes or rubs there.
+--wrong also gives wrong answers, and scribbles, on purpose first. Exit code 1 if a lesson does not finish or the page reports an error.
 """
 import argparse, asyncio, math, pathlib, sys, time
 from playwright.async_api import async_playwright
@@ -20,6 +20,9 @@ LOOK = """() => {
   if (rub && rub.onpointerdown) return { ...out, kind: 'rub', at: mid(rub) };
   if (tr && tr.onpointerdown) { const g = tr.querySelectorAll('path[stroke-dashoffset]'), q = g[g.length - 1], n = q.getTotalLength(), m = tr.getScreenCTM(), pts = [];
     for (let i = 0; i <= 60; i++) { const a = q.getPointAtLength(n * i / 60), b = new DOMPoint(a.x, a.y).matrixTransform(m); pts.push([b.x, b.y]); } return { ...out, kind: 'trace', pts }; }
+  const sl = s.el.querySelector('.it:not(.gone).slate');
+  if (sl && sl.querySelector('canvas').onpointerdown) { const h = s.helper && s.helper(); if (!h) return { ...out, kind: 'wait' }; const r = sl.querySelector('canvas').getBoundingClientRect();
+    return { ...out, kind: 'write', strokes: sl.pattern.d.map(d => { const q = document.createElementNS('http://www.w3.org/2000/svg', 'path'); q.setAttribute('d', d); const n = q.getTotalLength(); return Array.from({ length: 41 }, (_, i) => { const a = q.getPointAtLength(n * i / 40); return [r.left + r.width * (.16 + a.x * .0065 + Math.sin(i / 4) * .008), r.top + r.height * (.14 + a.y * .0072)]; }); }) }; }
   const h = s.helper && s.helper(); if (!h) return { ...out, kind: 'wait' };
   const [a, b] = [].concat(h); if (!ok(a)) return { ...out, kind: 'wait' };
   const hit = document.elementFromPoint(...mid(a).slice(0, 2)), free = !!hit && (a === hit || a.contains(hit) || hit.closest('.it') === a || a.tagName === 'line');
@@ -76,6 +79,11 @@ async def play(b, lesson, o):
         if k == 'tap': await tap(*s['at'][:2])
         elif k == 'drag':
             (x, y), (u, v) = s['at'][:2], s['to'][:2]; await finger([(x + (u - x) * i / 12, y + (v - y) * i / 12) for i in range(13)], 14)
+        elif k == 'write':
+            if o.wrong and (step, s['asked']) not in missed:          # a scribble first
+                missed.add((step, s['asked'])); p = s['strokes'][0]; x, y = p[0]; await finger([(x + i * 4, y + (i % 2) * 14) for i in range(30)], 8); await pg.wait_for_timeout(3600)
+            else:
+                for p in s['strokes']: await finger(p, 8); await pg.wait_for_timeout(200)
         elif k == 'trace': await finger(s['pts'], 10)
         elif k == 'stir':
             x, y, w, h = s['at']; await finger([(x + math.cos(i / 4) * w * .3, y + math.sin(i / 4) * h * .2) for i in range(90)], 6)

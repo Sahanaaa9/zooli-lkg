@@ -1,5 +1,5 @@
 /* The things a child can do with a finger: choose, drag, trace, rub. Lessons combine these in their own way. */
-import { node } from './stage.js';
+import { node, onBoard } from './stage.js';
 import { sfx } from './audio.js';
 import { burst } from './fx.js';
 
@@ -113,13 +113,13 @@ export function trace(s, o) {
     svg.setAttribute('viewBox', o.box); svg.setAttribute('class', 'trace');
     const mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); svg.append(e); return e; };
     const line = { fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
-    const bed = o.d.map(d => [mk('path', { d, ...line, stroke: '#fff', 'stroke-width': W + 7 })]);
-    o.d.forEach((d, i) => bed[i].push(mk('path', { d, ...line, stroke: o.faint ? '#f3e7cf' : '#ffe3a6', 'stroke-width': W }), mk('path', { d, ...line, stroke: '#d99b3a', 'stroke-width': 1.6, 'stroke-dasharray': '1 7', opacity: o.faint ? .5 : 1 })));
+    const bed = o.d.map(d => [mk('path', { d, ...line, stroke: '#fff', opacity: .16, 'stroke-width': W + 7 })]);
+    o.d.forEach((d, i) => bed[i].push(mk('path', { d, ...line, stroke: '#fff', opacity: o.faint ? .04 : .14, 'stroke-width': W }), mk('path', { d, ...line, stroke: '#fffdf2', 'stroke-width': 1.8, 'stroke-dasharray': '1 7', opacity: o.faint ? .45 : .95 })));
     const host = s.put('<i></i>', { at: o.at || [50, 58], w: o.size || 64, h: o.size || 64, cls: 'tracebox', from: 'fade' });
     host.querySelector('.in').append(svg); host.removeAttribute('aria-hidden');
     let i = 0;
     const stroke = () => {
-      const ink = mk('path', { d: o.d[i], ...line, stroke: [].concat(o.ink || '#ff6b57')[i % [].concat(o.ink || 1).length], 'stroke-width': W });
+      const ink = mk('path', { d: o.d[i], ...line, stroke: onBoard([].concat(o.ink || '#f04438')[i % [].concat(o.ink || 1).length]), 'stroke-width': W, class: 'chalkline' });
       const len = ink.getTotalLength(), N = Math.max(12, Math.round(len / 2.5)), pts = Array.from({ length: N + 1 }, (_, k) => ink.getPointAtLength(len * k / N));
       ink.setAttribute('stroke-dasharray', `${len} ${len + 60}`); ink.setAttribute('stroke-dashoffset', len);
       const start = pts[0], stop = pts[N], tol = o.tol || W * 1.6;

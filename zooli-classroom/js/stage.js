@@ -4,6 +4,7 @@
 import { speak, hush, sfx, onTalk } from './audio.js';
 import { burstAt, calm } from './fx.js';
 import { shown } from './lines.js';
+import { wipe } from './board.js';
 
 const never = new Promise(() => {});
 export const node = (tag, cls, html) => {
@@ -15,9 +16,13 @@ export const node = (tag, cls, html) => {
 };
 export const shuffle = a => a.map(v => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
 export const picture = name => `<img src="assets/img/${name}.webp" alt="" draggable="false">`;
-/** a big, rounded, colourful letter or number */
-export const glyph = (t, colour = '#ff5a4d') => `<b class="glyph" style="--c:${colour}">${t}</b>`;
 export const INK = { red: '#f04438', blue: '#2f8fe8', yellow: '#ffc21a', green: '#4fb340', orange: '#ff8a1f', purple: '#9a5bd8', pink: '#f064a4' };
+/* the same colours in chalk, bright enough to read on the green board */
+const ON_BOARD = { [INK.red]: '#ff8d7f', [INK.blue]: '#8fd2ff', [INK.yellow]: '#ffe46b', [INK.green]: '#a8ee8a', [INK.orange]: '#ffb964', [INK.purple]: '#d6b1ff', [INK.pink]: '#ffa6d0' };
+export const onBoard = c => ON_BOARD[c] || c;
+/** a big letter or number in coloured chalk */
+export const glyph = (t, colour = INK.red) => `<b class="glyph" style="--c:${onBoard(colour)}">${t}</b>`;
+
 
 const ACTS = {
   jump: [{ transform: 'none' }, { transform: 'translateY(6%) scale(1.08,.9)', offset: .15 }, { transform: 'translateY(-34%) scale(.95,1.07)', offset: .5 }, { transform: 'translateY(3%) scale(1.07,.93)', offset: .82 }, { transform: 'none' }],
@@ -89,7 +94,8 @@ export class Stage {
   sparkle(e, o) { burstAt(e, o); }
   /** a small number tag on a thing that has been counted */
   tag(e, text) { e.querySelector('.tag')?.remove(); e.append(node('i', 'tag', text)); }
-  clear() { [...this.el.children].forEach((e, i) => { e.style.transitionDelay = Math.min(i * 25, 200) + 'ms'; this.leave(e, 600); }); return this.wait(420); }
+/** the duster cleans the board */
+  clear() { return wipe(this); }
 
   /* ── answers ── */
   /** right: chime, sparkles, and the thing itself is happy */
@@ -112,7 +118,7 @@ export class Stage {
   showHand(a, b) {
     this.hideHand();
     const mid = e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, [x, y] = mid(a), h = this.hand = node('div', 'hand', HAND);
-    h.style.left = x + 'px'; h.style.top = y + 'px'; this.root.append(h);
+    const b0 = this.root.getBoundingClientRect(); h.style.left = x - b0.left + 'px'; h.style.top = y - b0.top + 'px'; this.root.append(h);
     if (b) { const [u, v] = mid(b); h.animate([{ transform: 'translate(0,0) scale(1.2)', opacity: 0 }, { transform: 'translate(0,0) scale(1)', opacity: 1, offset: .2 }, { transform: `translate(${u - x}px,${v - y}px)`, opacity: 1, offset: .8 }, { transform: `translate(${u - x}px,${v - y}px) scale(1.2)`, opacity: 0 }], { duration: 2000, easing: 'ease-in-out' }).onfinish = () => h.remove(); }
     else h.animate([{ transform: 'scale(1.4)', opacity: 0 }, { transform: 'scale(1)', opacity: 1, offset: .25 }, { transform: 'scale(.82)', offset: .4 }, { transform: 'scale(1)', offset: .55 }, { transform: 'scale(.82)', offset: .7 }, { transform: 'scale(1)', opacity: 1, offset: .85 }, { transform: 'scale(1.3)', opacity: 0 }], { duration: 2000 }).onfinish = () => h.remove();
   }

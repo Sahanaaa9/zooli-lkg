@@ -1,14 +1,17 @@
 /* My world · A seed grows
-   meet the seed → plant it → what does it need? → rain and sun make it grow → its parts → tell the story in order → a garden of your own */
-import { shuffle } from '../stage.js';
-import { choose, dragAll } from '../moves.js';
+   the board draws how a seed grows → plant it → what does it need? → rain and sun make it grow → its parts → trace the plant → tell the story in order */
+import { shuffle, INK } from '../stage.js';
+import { choose, dragAll, trace } from '../moves.js';
 import { thing, plant, soil, smallFlower } from '../art.js';
+import { write, takeChalk, CHALK } from '../board.js';
 import { LINES, PRAISE } from '../lines.js';
 
 const lines = {
   ...LINES,
-  open: ['Tap the seed!', 'Hello! Look, a tiny seed! Tap it to wake it up.'],
-  hi: 'Something is sleeping inside this seed. Shall we help it grow?',
+  open: ['Tap the chalk!', 'Hello! Tap the chalk, and it will draw a story.'],
+  hi: 'Look at the blackboard! A tiny seed is sleeping in the soil.',
+  t1: 'First, the roots grow down, down, down.', t2: 'Then the stem grows up, up, up!', t3: 'Then come the leaves.', t4: 'And then, a flower!',
+  paint: ['Tap the flower!', 'Tap the flower, and give it colour!'], ours: "Now let's grow our own plant!",
   dig: ['Put the seed in the soil', 'Put the seed in the hole.'],
   cover: ['Tap the soil 3 times', 'Now cover it with soil. Tap, tap, tap!'],
   night: 'Good night, little seed!',
@@ -20,18 +23,26 @@ const lines = {
   parts: ['Tap each part', 'Every plant has parts. Tap a glowing part.'],
   t_roots: 'Roots! They drink water from the soil.', t_stem: 'The stem! It holds the plant up.', t_leaf: 'A leaf! Leaves love the sunshine.', t_flower: 'The flower! Bees love to visit it.',
   w_roots: 'Where are the roots?', w_stem: 'Where is the stem?', w_leaf: 'Where is a leaf?', w_flower: 'Where is the flower?',
+  trp: ['Trace the plant', 'Now you draw the plant! Start with the roots, and go up to the flower.'], drew: 'You drew a whole plant!',
   order: ['What came first?', 'Tell the story! What came first? Put the pictures in order.'],
-  o1: 'First, a seed.', o2: 'Then, a sprout.', o3: 'Then, leaves.', o4: 'And then, a flower!',
-  gard: ['Tap the grass!', 'Now make your own garden! Tap the grass, and flowers will grow.'],
-  bees: 'What a beautiful garden! The bees and butterflies love it.'
+  o1: 'First, a seed.', o2: 'Then, a sprout.', o3: 'Then, leaves.', o4: 'And then, a flower!'
 };
 const rainOn = (s, x, y, n = 16) => { s.sfx.rain(); for (let i = 0; i < n; i++) { const d = s.put('<svg viewBox="0 0 20 30"><path d="M10 2C15 12 18 16 18 21A8 8 0 0 1 2 21C2 16 5 12 10 2z" fill="#4fb2f7" stroke="#2376be" stroke-width="1.500"/></svg>', { at: [x[0] + (Math.random() - .5) * 14, y[0], x[1] + (Math.random() - .5) * 26, y[1]], w: 3.4, from: 'none', z: 2 }); d.animate([{ translate: '0 0', opacity: 1 }, { translate: `0 ${innerHeight * .4}px`, opacity: .9 }], { duration: 620 + Math.random() * 260, delay: i * 45, easing: 'ease-in', fill: 'both' }).onfinish = () => d.remove(); } };
 
-/* 1 */
-async function wakeUp(s) {
-  const e = s.put(thing.seed(), { at: [50, 56], w: 44, idle: 'sway', button: true, label: 'Seed' }); s.ui.caption('Tap the seed!'); s.asked = 'open'; s.help(() => e);
-  await new Promise(go => e.onclick = () => { e.onclick = null; go(); }); s.help(null); s.ui.caption('');
-  s.sfx.boing(); s.act(e, 'jump', 800); s.sparkle(e, { n: 40, power: 1.4 }); await s.say('hi');
+/* 1 · on the board: the chalk draws how a seed grows, one part at a time */
+async function lesson(s) {
+  await takeChalk(s); const o = { box: [0, 0, 200, 200], w: 74, at: [50, 57, 50, 50] }; s.say('hi');
+  const soilLine = await write(s, { ...o, d: ['M8 128Q56 118 100 128T192 126'], line: 6, colour: CHALK.orange, ms: 900 }), seed = await write(s, { ...o, d: ['M100 134C113 146 114 160 100 166C86 160 87 146 100 134'], line: 5, colour: CHALK.orange, ms: 700 }); await s.wait(1300);
+  const part = (d, colour, line, ms, id) => write(s, { ...o, d, colour, line, ms, before: i => i ? 0 : s.say(id) });
+  const roots = await part(['M100 166V194', 'M96 164Q82 174 74 190', 'M104 164Q118 174 126 190'], CHALK.white, 4.500, 700, 't1');
+  const stem = await part(['M100 134Q94 96 100 62'], CHALK.green, 6, 1500, 't2');
+  const leaves = await part(['M98 108C84 88 62 88 52 98C64 114 84 116 98 108', 'M98 92C112 72 134 72 146 82C134 98 112 100 98 92'], CHALK.green, 5, 950, 't3');
+  const petals = Array.from({ length: 7 }, (_, i) => { const a = i / 7 * 6.283, p = (r, t) => `${(100 + Math.cos(a + t) * r).toFixed(1)} ${(40 + Math.sin(a + t) * r).toFixed(1)}`; return `M${p(11, -.4)}C${p(36, -.5)} ${p(36, .5)} ${p(11, .4)}`; });
+  const flower = await part(['M100 29A11 11 0 1 1 99.900 29', ...petals], [CHALK.orange, ...petals.map(() => CHALK.yellow)], 5, 300, 't4');
+  const hot = s.put('<i></i>', { at: [50, 47, 50, 45], w: 44, h: 50, button: true, label: 'Flower', from: 'none', z: 5 }); s.help(() => hot); s.ask('paint');
+  await new Promise(go => hot.onclick = () => { hot.onclick = null; go(); }); s.help(null); s.sfx.magic();
+  const real = s.put(plant(4, { roots: true }), { at: [50, 56, 50, 49], w: 57, h: 74, z: 4 }); [seed, roots, stem, leaves, flower, hot].forEach(e => s.leave(e)); void soilLine; s.sparkle(real, { n: 40, power: 1.3 }); await s.wait(500); s.act(real, 'cheer', 800);
+  await s.praise(); await s.say('ours');
 }
 /* 2 */
 async function planting(s) {
@@ -73,41 +84,33 @@ async function growing(s) {
 }
 /* 5 · the parts, first to discover, then to find */
 async function parts(s) {
-  const at = [50, 86, 50, 73]; s.put(soil('cut'), { at, w: 104, h: 41 });
-  const p = s.put(plant(4, { roots: true }), { at, w: 54, h: 70, z: 3 }); p.style.marginTop = 'calc(var(--u) * -29)'; p.style.pointerEvents = 'none';
+  const at = [50, 83, 50, 73]; s.put(soil('cut'), { at, w: 104, h: 36 });
+  const p = s.put(plant(4, { roots: true }), { at, w: 50, h: 65, z: 3 }); p.style.marginTop = 'calc(var(--u) * -25)'; p.style.pointerEvents = 'none';
   /* one generous touch area for each part; a ring of light shows it */
-  const Z = { flower: [0, -18, 30, 30], leaf: [0, 7, 40, 15], stem: [0, -3, 11, 13], roots: [0, 24, 26, 20] }, spots = {};
-  for (const [k, [x, y, w, h]] of Object.entries(Z)) { const e = spots[k] = s.put('<i></i>', { at, w, h, cls: 'spot', z: k === 'stem' ? 7 : 5, button: true, label: k, delay: 500 }); e.style.marginLeft = `calc(var(--u) * ${x})`; e.style.marginTop = `calc(var(--u) * ${y - 29})`; }
+  const Z = { flower: [0, -17, 28, 28], leaf: [0, 6, 37, 14], stem: [0, -3, 11, 12], roots: [0, 22, 24, 18] }, spots = {};
+  for (const [k, [x, y, w, h]] of Object.entries(Z)) { const e = spots[k] = s.put('<i></i>', { at, w, h, cls: 'spot', z: k === 'stem' ? 7 : 5, button: true, label: k, delay: 500 }); e.style.marginLeft = `calc(var(--u) * ${x})`; e.style.marginTop = `calc(var(--u) * ${y - 25})`; }
   const keys = shuffle(Object.keys(Z)); let seen = 0; s.help(() => Object.values(spots).find(e => !e.dataset.on)); s.ask('parts');
   await new Promise(done => keys.forEach(k => spots[k].onclick = async () => { const e = spots[k], first = !e.dataset.on; e.dataset.on = 1; s.sfx.pop(); s.sparkle(e, { n: 18 }); s.act(e, 'grow', 500); if (first) seen++; const last = first && seen === 4, whole = await s.say('t_' + k); if (seen === 4 && (last || whole) && !s.known) { s.known = 1; done(); } }));
   Object.values(spots).forEach(e => { e.classList.add('quiet'); });
   for (const k of keys) { s.ask('w_' + k); await choose(s, Object.keys(Z).map(q => ({ q, el: spots[q], ok: q === k })), { onWrong: o => s.say('t_' + o.q) }); Object.values(spots).forEach(e => e.classList.remove('dim', 'glow')); }
 }
-/* 6 */
+/* 6 · trace the whole plant, from the roots up */
+async function drawPlant(s) {
+  s.ask('trp'); const t = await trace(s, { d: ['M50 66V94', 'M48 68Q38 74 32 88', 'M52 68Q62 74 68 88', 'M50 64Q46 48 50 30', 'M48 54C38 40 22 42 16 48C26 60 40 60 48 54', 'M52 48C62 36 78 38 84 44C74 56 60 54 52 48', 'M50 4A12 12 0 1 1 49.900 4'], box: '-14 -10 128 116', w: 7, size: 74, at: [50, 56, 50, 50], tol: 10, ink: [INK.orange, INK.orange, INK.orange, INK.green, INK.green, INK.green, INK.yellow] });
+  const e = s.put(plant(4, { roots: true }), { at: [50, 55, 50, 49], w: 58, h: 75, z: 4 }); s.leave(t, 250); s.sfx.magic(); s.sparkle(e, { n: 40 }); s.act(e, 'cheer', 800); await s.say('drew'); await s.praise(); await s.clear();
+}
+/* 7 */
 async function story(s) {
   const near = { 1: '40 96 120 104', 2: '25 74 150 126', 4: '15 0 170 200' }, pic = a => a ? plant(a).replace('0 0 200 260', near[a]) : thing.seed(), ages = [0, 1, 2, 4], X = [[14, 42, 26, 32], [38, 42, 74, 32], [62, 42, 26, 52], [86, 42, 74, 52]];
-  const places = ages.map((_, i) => s.put(`<b class="glyph" style="--c:#d9ab6c">${i + 1}</b>`, { at: X[i], w: 27, h: 30, cls: 'slot step', delay: i * 100, button: true, label: 'place ' + (i + 1) }));
+  const places = ages.map((_, i) => s.put(`<b class="glyph" style="--c:#fffdf2">${i + 1}</b>`, { at: X[i], w: 27, h: 30, cls: 'slot step', delay: i * 100, button: true, label: 'place ' + (i + 1) }));
   let o = [0, 1, 2, 3]; do o = shuffle(o); while (o.every((v, i) => v === i));
   const items = o.map((k, i) => ({ k, to: places[k], el: s.put(pic(ages[k]), { at: [14 + i * 24, 80, 14 + i * 24, 80], w: [16, 20, 24, 27][k], h: [16, 18, 21, 31][k], delay: 400 + i * 100, button: true, label: ['seed', 'sprout', 'leaves', 'flower'][k] }) }));
   s.ask('order');
   await dragAll(s, items, places, { onPlace: async (it, p) => { p.dataset.full = 1; p.classList.add('full'); p.querySelector('.glyph').remove(); await s.say('o' + (it.k + 1)); } });
   items.sort((a, b) => a.k - b.k); for (const it of items) { s.act(it.el, 'jump'); s.sfx.count(it.k * 2); await s.wait(300); } await s.praise();
 }
-/* 7 · free play to end with */
-async function garden(s) {
-  const area = s.put('<i></i>', { at: [50, 68, 50, 62], w: 10, cls: 'meadow', from: 'none', button: true, label: 'Grass' }); let n = 0, done; const all = new Promise(r => done = r), cs = shuffle(['red', 'yellow', 'purple', 'orange', 'blue']);
-  s.ask('gard'); s.help(() => area);
-  area.onclick = e => {
-    const r = s.el.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100; if (!e.clientX) { x = 10 + Math.random() * 80; y = 55 + Math.random() * 35; }
-    if (n >= 30) return; const k = n++; s.sfx.count(k % 10); const w = 11 + (y - 40) * .16, f = s.put(smallFlower(cs[k % 5]), { at: [x, y], w, h: w * 1.5, from: 'none', idle: 'sway', z: y | 0 }); f.style.pointerEvents = 'none'; f.style.marginTop = `calc(var(--u) * ${-w * .7})`; const a = f.querySelector('.act'); a.style.transformOrigin = '50% 100%'; a.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.18)', offset: .7 }, { transform: 'none' }], { duration: 650, easing: 'ease-out' }); s.sparkle(f, { n: 8, power: .6 });
-    if (n === 4) s.put('butterfly', { at: [22, 42, 24, 34], w: 17, idle: 'float', from: 'left', z: 200 }); if (n === 6) s.put('bee', { at: [76, 44, 76, 38], w: 16, idle: 'float', from: 'right', z: 200 });
-    if (n === 8) done();
-  };
-  await all; s.help(null); await s.wait(1200); s.sfx.win(); await s.say('bees'); await s.wait(1500);
-}
-
 export default {
-  id: 'seed', title: 'A seed grows', subject: 'My world', lang: 'en', bg: { src: 'farm', at: '45% 34%' }, packs: ['seed', 'shared'],
+  id: 'seed', title: 'A seed grows', subject: 'My world', lang: 'en', packs: ['seed', 'shared'],
   lines, praise: PRAISE, party: [plant(4), smallFlower('red'), smallFlower('purple'), smallFlower('orange'), 'bee', 'butterfly', 'sun', thing.seed()],
-  steps: [wakeUp, planting, needs, growing, parts, story, garden]
+  steps: [lesson, planting, needs, growing, parts, drawPlant, story]
 };
