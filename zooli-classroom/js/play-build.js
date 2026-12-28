@@ -2,6 +2,7 @@
    The blocks are real: they balance, lean and fall (js/physics.js). Then the ant tries out whatever was built. */
 import { World, body, shape, touch } from './physics.js';
 import { burst } from './fx.js';
+import { playButton } from './art.js';
 
 const NS = 'http://www.w3.org/2000/svg', H = 600, GROUND = 480, BED = 570;
 const el = (html, cls = '') => { const g = document.createElementNS(NS, 'g'); if (cls) g.setAttribute('class', cls); g.innerHTML = html; return g; };
@@ -81,7 +82,7 @@ async function level(s, { ask, gap, plan }) {
     if (castle) return things().length < 3 ? [shelf[plan[things().length][0]], marks[things().length]] : goBtn;
     if (crosses()) return goBtn; const i = plan.findIndex(([k, dx]) => k === 'A' ? surface(mid + dx) > GROUND + 24 : [-70, 0, 70].some(d => Math.abs(mid + dx + d - mid) < gap / 2 && surface(mid + dx + d) > GROUND + 24)); return i < 0 ? goBtn : [shelf[plan[i][0]], marks[i]];
   };
-  const goBtn = s.put('<svg viewBox="0 0 24 24"><path d="M6 3.500v17L21 12z" fill="#fff"/></svg>', { at: [92, 89, 80, 91], w: 16, z: 12, cls: 'round go', button: true, label: 'Go, ant!' });
+  const goBtn = s.put(playButton(), { at: [91, 87, 80, 91], w: 19, z: 12, cls: 'playbtn', button: true, label: 'Go, ant!' });
   goBtn.onclick = () => { if (going || held) return; going = true; s.act(goBtn, 'jump'); s.sfx.pop(); svg.classList.add('off'); ant.walking = true; ant.target = castle ? summit() : Math.max(R + 34, W - 165); s.say('go'); };
   const summit = () => { let best = [mid, GROUND]; for (let x = 60; x < W - 60; x += 5) { const y = world.top(x); if (y < best[1] - 2) best = [x, y]; } return best[0]; };
   let feet = 0;

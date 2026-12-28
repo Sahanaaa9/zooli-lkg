@@ -17,7 +17,7 @@ const lines = {
   b2: ['A longer bridge!', 'Wow! This river is so wide! What will you build now?'], cross2: 'You did it! Woo hoo! What a clever builder!',
   b3: ['Build anything!', 'Now build anything you like! A castle! A tower! Or a house for the ant!'], top: 'Wow! Look how high! You built a castle!',
   place: ['Pick a place!', "Yay! Let's make a film! Where does your story happen?"], cast: ['Who is in your story?', 'Ooh! Who is in your story? Drag them in, and move them about!'], cast2: ['Add some more!', 'Ooh! And what happens next? Move them about!'],
-  ready: 'Is your story ready? Press the big green button!', once: 'Once upon a time,', pl_garden: 'in a green garden,', pl_sea: 'under the deep blue sea,', pl_space: 'far away in space,', pl_palace: 'in a big, beautiful palace,',
+  ready: 'Is your story ready? Press the big play button!', once: 'Once upon a time,', pl_garden: 'in a green garden,', pl_sea: 'under the deep blue sea,', pl_space: 'far away in space,', pl_palace: 'in a big, beautiful palace,',
   w_ant: 'An ant!', w_apple: 'An apple!', w_arrow: 'An arrow!', w_A: 'The letter A!', w_girl: 'A girl!', w_monkey: 'A monkey!', w_elephant: 'An elephant!', w_butterfly: 'A butterfly!',
   end: 'The end! Hooray! What a wonderful story!', again_: ['', 'That was so much fun! Do you want to add some more?'],
   tr: ['Take the ant to the apple', 'The ant wants the apple! Collect the stars on the way. Put your finger on the green dot, and take the ant along the line.'],

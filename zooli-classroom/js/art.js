@@ -44,3 +44,15 @@ export const soil = kind => kind === 'cut'
   : svg('0 0 300 100', `<path d="M6 78Q36 34 96 28Q150 14 204 28Q264 34 294 78Q220 96 150 94Q80 96 6 78z" fill="#8a5a34" stroke="#5c3413" stroke-width="4"/><path d="M50 58Q90 38 130 36" stroke="#b07a4a" stroke-width="7" stroke-linecap="round" fill="none"/><g fill="#6b4120"><circle cx="70" cy="74" r="5"/><circle cx="230" cy="68" r="6"/><circle cx="196" cy="82" r="4"/></g>${kind === 'open' ? '<ellipse cx="150" cy="50" rx="42" ry="17" fill="#4a2a10" stroke="#3a1f0a" stroke-width="3"/>' : ''}`);
 /** a wooden tray to lay food on */
 export const tray = () => svg('0 0 330 85', '<rect x="5" y="14" width="320" height="66" rx="26" fill="#9c6535" stroke="#683f1c" stroke-width="4"/><rect x="5" y="7" width="320" height="62" rx="26" fill="#d9a468" stroke="#683f1c" stroke-width="4"/><rect x="22" y="17" width="286" height="42" rx="18" fill="#eec48c"/><path d="M50 28H150M190 28H270M80 48H210M236 48H284" stroke="#d9a468" stroke-width="3" stroke-linecap="round"/>');
+/** the play button: a glossy sweet on a rainbow flower that turns slowly, with twinkling stars */
+let plays = 0;
+export function playButton() {
+  const id = 'pb' + ++plays, C = ['#ff5d5d', '#ff9a2e', '#ffd831', '#5fd068', '#43b8ff', '#a77bff'];   // own ids: a hidden button must not take the colours from a visible one
+  const petals = Array.from({ length: 12 }, (_, i) => `<circle cx="100" cy="28" r="21" fill="${C[i % 6]}" transform="rotate(${i * 30} 100 100)"/>`).join('');
+  const star = (x, y, r, d) => `<path class="tw" style="animation-delay:${d}s" d="M${x} ${y - r}Q${x + r * .16} ${y - r * .16} ${x + r} ${y}Q${x + r * .16} ${y + r * .16} ${x} ${y + r}Q${x - r * .16} ${y + r * .16} ${x - r} ${y}Q${x - r * .16} ${y - r * .16} ${x} ${y - r}z"/>`;
+  return svg('0 0 200 200', `<defs><radialGradient id="${id}" cx=".36" cy=".22" r=".9"><stop offset="0" stop-color="#ffd84a"/><stop offset=".48" stop-color="#ff8a3c"/><stop offset="1" stop-color="#f7407f"/></radialGradient></defs>`
+    + `<g class="petals">${petals}</g><circle cx="100" cy="100" r="74" fill="#fff"/><circle cx="100" cy="107" r="64" fill="#b8235c"/>`
+    + `<g class="face"><circle cx="100" cy="98" r="64" fill="url(#${id})"/><path d="M52 84Q62 48 100 43Q132 42 147 66Q118 55 92 63Q66 70 52 84z" fill="#fff" opacity=".5"/>`
+    + `<path d="M85 74v54L130 101z" fill="#a81f52" stroke="#a81f52" stroke-width="17" stroke-linejoin="round" opacity=".35"/><path d="M85 69v54L130 96z" fill="#fff" stroke="#fff" stroke-width="17" stroke-linejoin="round"/></g>`
+    + `<g fill="#fff">${star(26, 40, 17, 0)}${star(178, 52, 13, .5)}${star(166, 168, 17, 1)}</g>`);
+}

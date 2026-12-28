@@ -140,3 +140,13 @@ button.it:active .in { scale: .93; }
 .bow svg { display: block; width: 100%; } .bow path { stroke-dasharray: 1 1; animation: bow .8s ease-out both; }
 @keyframes bow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .clapper { animation: none; } }
+
+/* the play button (playButton in js/art.js) */
+.playbtn .in > svg { overflow: visible; filter: drop-shadow(0 calc(var(--u) * .7) calc(var(--u) * .7) rgba(50, 20, 40, .35)); }
+.playbtn .petals { transform-origin: 100px 100px; animation: petals 14s linear infinite; }
+.playbtn .tw { transform-box: fill-box; transform-origin: center; animation: twinkle 1.6s ease-in-out infinite; }
+.playbtn .face { transition: transform .08s; }
+.playbtn:active .face { transform: translateY(7px); }
+@keyframes petals { to { transform: rotate(360deg); } }
+@keyframes twinkle { 0%, 100% { transform: scale(.35) rotate(0); opacity: .4; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .playbtn .petals, .playbtn .tw { animation: none; } }

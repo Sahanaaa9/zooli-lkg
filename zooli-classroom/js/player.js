@@ -3,13 +3,13 @@ import { Stage, node } from './stage.js';
 import { wake, hush, sfx, setMusic, loadPack } from './audio.js';
 import { mountFx, confetti, burstAt, calm } from './fx.js';
 import { read, write, settings } from './progress.js';
+import { playButton } from './art.js';
 import { grownUps } from './grownups.js';
 
 const ICON = {
   hear: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zm12.500-1.500v9a5 5 0 0 0 0-9zm0-4.500v2.500a7 7 0 0 1 0 13V21a9.500 9.500 0 0 0 0-18z"/></svg>',
   music: '<svg viewBox="0 0 24 24"><path d="M9 4v10.300A4 4 0 1 0 11.500 18V8.500l7-1.700v5.500a4 4 0 1 0 2.500 3.700V1.500z"/><path class="slash" d="M3 3l18 18" stroke-width="3" stroke-linecap="round"/></svg>',
-  again: '<svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-7.700 5.800l2.900.8A5 5 0 1 0 12 7v3.500L6 5.800 12 1z"/></svg>',
-  next: '<svg viewBox="0 0 24 24"><path d="M8.500 3 18 12l-9.500 9L6 18.400 12.800 12 6 5.600z"/></svg>'
+  again: '<svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-7.700 5.800l2.900.8A5 5 0 1 0 12 7v3.500L6 5.800 12 1z"/></svg>'
 };
 
 export class Player {
@@ -71,7 +71,7 @@ export class Player {
   }
   carryOn(s) {
     return new Promise(go => {
-      const b = s.put(ICON.next, { at: [50, 55], w: 30, cls: 'round go beat', label: 'Play', tap: async () => { b.onclick = null; sfx.pop(); s.sparkle(b); s.leave(b); await s.wait(350); go(); } });
+      const b = s.put(playButton(), { at: [50, 53], w: 44, cls: 'playbtn beat', label: 'Play', tap: async () => { b.onclick = null; sfx.pop(); s.sparkle(b); s.leave(b); await s.wait(350); go(); } });
       s.help(() => b);
     });
   }
@@ -106,9 +106,9 @@ export class Player {
       s.leave(mine); e.style.setProperty('--w', 22); await s.glide(e, spots[all.indexOf(L)], 800); sfx.magic(); s.sparkle(e);
       s.put('star', { at: [50, 45, 50, 37], w: 36, idle: 'sway' });
     }
-    const next = this.opts.nextLesson, go = (icon, label, at, f) => s.put(ICON[icon], { at, w: 17, cls: 'round ' + (icon === 'next' ? 'go beat' : 'blue'), label, tap: () => { sfx.tap(); f(); } });
+    const next = this.opts.nextLesson, go = (icon, label, at, f) => s.put(icon === 'next' ? playButton() : ICON[icon], { at, w: icon === 'next' ? 20 : 17, cls: icon === 'next' ? 'playbtn beat' : 'round blue', label, tap: () => { sfx.tap(); f(); } });
     go('again', 'Play this lesson again', next ? [41, 86, 36, 91] : [50, 86, 50, 91], () => { this.woken = true; this.start(true); });
-    if (next) go('next', 'Next lesson', [59, 86, 64, 91], () => this.opts.openLesson(next));
+    if (next) go('next', 'Next lesson', [59, 85, 64, 91], () => this.opts.openLesson(next));
   }
   close() { this.open = false; this.runId = null; this.stage?.end(); hush(); this.host.innerHTML = ''; }
 }

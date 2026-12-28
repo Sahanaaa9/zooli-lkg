@@ -1,5 +1,6 @@
 /* A film of the child's own: pick a place, drag anyone in and move them about. Every movement is remembered,
    and then the curtain opens and the film plays, told by the narrator with the child's own cast. */
+import { playButton } from './art.js';
 import { backdrops } from './backdrops.js';
 import { burst, burstAt, calm } from './fx.js';
 
@@ -70,7 +71,7 @@ export async function story(s) {
   NAMES.forEach(seat); s.ask('cast');
 
   /* the play button wakes up when there is something to see */
-  const play = s.put('<svg viewBox="0 0 24 24"><path d="M6 3.500v17L21 12z" fill="#fff"/></svg>', { at: [92, 30, 84, 22], w: 20, z: 14, cls: 'round go', button: true, label: 'Play my film', from: 'pop' }); play.hidden = true; let told = false;
+  const play = s.put(playButton(), { at: [92, 30, 84, 22], w: 25, z: 14, cls: 'playbtn', button: true, label: 'Play my film', from: 'pop' }); play.hidden = true; let told = false;
   const check = () => { if (Object.keys(cast).length < 2) return; play.hidden = false; if (!told) { told = true; setTimeout(() => s.alive && !filming && s.say('ready'), 1300); } else if (Object.keys(cast).length > 2) play.classList.add('beat'); };
   const spots = [[25, 62], [70, 60], [48, 42]].map(([x, y]) => s.put('<i></i>', { at: [x, y], w: 4, from: 'none' })); spots.forEach(e => e.style.pointerEvents = 'none');
   s.help(() => { if (filming) return null; const n = Object.keys(cast).length; return n < 3 ? [seats[['ant', 'apple', 'arrow'].find(k => seats[k])] || Object.values(seats)[0], spots[n]] : play; });
