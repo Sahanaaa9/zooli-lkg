@@ -8,12 +8,12 @@ import { LINES, PRAISE } from '../lines.js';
 
 const lines = {
   ...LINES,
-  open: ['Tap the cards!', 'Let us turn over some cards! Tap one.'], tap: ['Tap another one!', 'Tap another card!'], pair: 'Look! Two the same. That is a pair!', find: ['Find the pair', 'Which two are the same? Tap them both.'], yespair: 'Yes! Two the same make a pair!',
-  show: ['Watch and remember', 'Now the cards are hiding. We turn two at a time.'], notsame: 'A star and a cat. Not the same. We turn them back, and remember where they are.', same: 'A star! And I remember where the other star was. Here! A pair!', turn: ['Find the last pair', 'Now you find the other pair!'],
-  b4: ['Find the pairs', 'Four cards, two pairs. Turn two cards. Are they the same?'], b6: ['Find 3 pairs', 'Now six cards! Can you find three pairs?'], b8: ['Find 4 pairs', 'Wow! Eight cards! Look, and remember.'],
-  peek: 'Not the same. Remember where they are!', peek2: 'Good looking! Now you know those two.', peek3: 'Not yet! Keep them in your mind.', done: 'You found all the pairs!',
+  open: ['Tap the cards!', "Hello, hello! Let's turn over some cards! Tap one!"], tap: ['Tap another one!', 'Tap another card!'], pair: 'Wow, look! Two the same! That is a pair!', find: ['Find the pair', 'Which two are the same? Tap them both.'], yespair: 'Yes! Hooray! Two the same make a pair!',
+  show: ['Watch and remember', 'Now the cards are hiding. We turn two at a time.'], notsame: 'A star and a cat. Not the same. We turn them back, and remember where they are.', same: 'A star! And I remember where the other star was. Here! A pair!', turn: ['Find the last pair', 'Yay, your turn! Find the other pair!'],
+  b4: ['Find the pairs', 'Four cards, two pairs. Turn two cards. Are they the same?'], b6: ['Find 3 pairs', 'Ooh! Now six cards! Can you find three pairs?'], b8: ['Find 4 pairs', 'Wow! Eight cards! Look, and remember.'],
+  peek: 'Not the same. Remember where they are!', peek2: 'Good looking! Now you know those two!', peek3: 'Not yet! Keep them in your mind.', done: 'Hooray! You found all the pairs!',
   go: ['Who goes with what?', 'These cards are friends! The rabbit loves the carrot. Find who goes together.'], rabbit: 'The rabbit eats the carrot!', monkey: 'The monkey eats the banana!', bee: 'The bee visits the flower!', mouse: 'The mouse loves the cheese!',
-  look: ['Look and remember', 'Look at these things. Remember them all!'], gone: ['What is gone?', 'Something is gone! Which one was here?'], here: 'This one is still here. Look again. What is gone?', never: 'That was not under the cloth. Think again!', mem: 'What a wonderful memory you have!'
+  look: ['Look and remember', 'Look at these things. Remember them all!'], gone: ['What is gone?', 'Oh no! Something is gone! Which one was here?'], here: 'This one is still here. Look again. What is gone?', never: 'That was not under the cloth. Think again!', mem: 'Wow! What a super memory you have!'
 };
 const flipCard = (s, face, o) => s.put(`<i class="card"><b class="back"></b><b class="face">${picture(face)}</b></i>`, { button: true, label: 'Card', cls: 'flip ' + (o.up ? 'up' : ''), ...o });
 const turn = (s, e, up) => { e.classList.toggle('up', up); s.sfx.flip(); };

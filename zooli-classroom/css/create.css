@@ -35,3 +35,10 @@
 .curtain i { position: absolute; inset: 0 0 auto; height: 11%; background: radial-gradient(circle at 50% 0, #ffd23f 0 62%, transparent 64%) 0 0 / calc(var(--u) * 12) 100%, linear-gradient(#a81c2e 55%, transparent 0); }
 .round.more .in { background: linear-gradient(#ffb72b, #f08a1f); }
 @media (prefers-reduced-motion: reduce) { .backdrop *, .site * { animation: none !important; } }
+
+/* the firework painter */
+.sky { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; } .night { z-index: 3; }
+.orb .in { transition: scale .2s; } .orb.on .in { scale: 1.32; } .orb.on .in > svg { filter: drop-shadow(0 0 calc(var(--u) * 1.5) #fff); } .orb, .crowd { transition: opacity .4s; } .orb.away { opacity: 0; pointer-events: none; }
+.crowd { pointer-events: none; } .crowd .in > img { filter: brightness(.92); transition: filter .3s; } .flash .crowd .in > img { filter: brightness(1.12); }
+.flash .night { background: #fff3; } .night { transition: background .25s; }
+.mirror .in { opacity: .5; transition: opacity .2s; } .mirror.on .in { opacity: 1; filter: drop-shadow(0 0 calc(var(--u) * 1.4) #fff); }

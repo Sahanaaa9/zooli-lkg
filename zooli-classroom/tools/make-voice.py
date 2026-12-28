@@ -1,10 +1,11 @@
 """Records the narration packs in assets/voice/.
 
-English: Kokoro (open model, Apache 2.0), one warm voice for every lesson.
+English: Kokoro (open model, Apache 2.0), one bright, excited voice for every lesson. It has the clear
+sound of one of the model's voices (heart) and the bouncy ups and downs of another (jessica).
 Kannada: copied from recordings already in the main app.
 
   pip install sherpa-onnx numpy
-  python tools/make-voice.py <folder of kokoro-multi-lang-v1_0> [pack ...]
+  python tools/make-voice.py <folder of kokoro-multi-lang-v1_0> [pack or pack.line ...]
 
 The model: github.com/k2-fsa/sherpa-onnx/releases, tag tts-models. Needs node and ffmpeg.
 Change a line in js/lessons/*.js, run this again, and the new sound is in place.
@@ -15,11 +16,12 @@ import numpy as np, sherpa_onnx
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'assets/voice'
 MODEL = pathlib.Path(sys.argv[1])
-ONLY = sys.argv[2:]
-VOICE, SPEED = 3, .88          # 3 = af_heart
+ONLY = {a.split('.')[0] for a in sys.argv[2:]}
+LINES = {a for a in sys.argv[2:] if '.' in a}      # e.g. shared.yes2: record this line only, keep the rest
+SOUND, BOUNCE, LIVELY, SPEED = 3, 4, 1.3, 1.0   # 3 = af_heart, 4 = af_jessica; a higher LIVELY gives bigger ups and downs, but 1.5 starts to blur word endings
 # words the model's dictionary lacks, or says wrongly. "a" is the little word; "ay" is the letter A
 SAY = {'a': 'ɐ', 'ay': 'ˈ A', "that's": 'ð ˈ æ t s', 'carrots': 'k ˈ æ ɹ ə t s', 'carrot': 'k ˈ æ ɹ ə t', 'wants': 'w ˈ ɑ n t s', 'frogs': 'f ɹ ˈ ɑ ɡ z',
-       'ladybirds': 'l ˈ A d i b ˌ ɜ ɹ d z', 'begins': 'b ə ɡ ˈ ɪ n z', 'wheee': 'w ˈ i ː',
+       'ladybirds': 'l ˈ A d i b ˌ ɜ ɹ d z', 'begins': 'b ə ɡ ˈ ɪ n z', 'wheee': 'w ˈ i ː', 'hoo': 'h ˈ u', 'hee': 'h ˈ i', 'choo': 'ʧ ˈ u', 'splish': 's p l ˈ ɪ ʃ',
        'doo': 'd ˈ u', 'makes': 'm ˌ A k s', 'remembered': 'ɹ ə m ˈ ɛ m b ə ɹ d', 'visits': 'v ˈ ɪ z ə t s', 'baskets': 'b ˈ æ s k ə t s', 'animals': 'ˈ æ n ə m ᵊ l z', 'patterns': 'p ˈ æ ɾ ə ɹ n z'}
 
 
@@ -27,6 +29,17 @@ def lexicon():
     keep = [l for l in (MODEL / 'lexicon-us-en.txt').read_text(encoding='utf8').splitlines() if l.split(' ')[0].lower() not in SAY]
     f = pathlib.Path(tempfile.mkdtemp()) / 'lexicon.txt'
     f.write_text('\n'.join([f'{w} {p}' for w, p in SAY.items()] + keep) + '\n', encoding='utf8')
+    return f
+
+
+def voice():
+    """The voices file with speaker 0 replaced. In each style, the first half is the sound and the second half is the melody."""
+    v = np.fromfile(MODEL / 'voices.bin', np.float32).reshape(-1, 510, 256)
+    mean = v[:11].mean(0)      # the American women
+    v[0, :, :128] = v[SOUND, :, :128]
+    v[0, :, 128:] = (mean + LIVELY * (v[BOUNCE] - mean))[:, 128:]
+    f = pathlib.Path(tempfile.mkdtemp()) / 'voices.bin'
+    v.tofile(f)
     return f
 
 
@@ -43,17 +56,22 @@ def mp3(x, rate):
 def english():
     m = MODEL
     tts = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(
-        kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(model=str(m / 'model.onnx'), voices=str(m / 'voices.bin'), tokens=str(m / 'tokens.txt'), data_dir=str(m / 'espeak-ng-data'),
-                                                       dict_dir=str(m / 'dict'), lexicon=f"{lexicon()},{m / 'lexicon-zh.txt'}"), num_threads=4)))
+        kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(model=str(m / 'model.onnx'), voices=str(voice()), tokens=str(m / 'tokens.txt'), data_dir=str(m / 'espeak-ng-data'),
+                                                       dict_dir=str(m / 'dict'), lexicon=f"{lexicon()},{m / 'lexicon-zh.txt'}"), num_threads=1)))
     packs = json.loads(subprocess.run(['node', str(ROOT / 'tools/dump-lines.mjs')], capture_output=True, text=True, check=True).stdout)
     for name, lines in packs.items():
         if ONLY and name not in ONLY:
             continue
-        pack = {}
+        some = {k for k in lines if f'{name}.{k}' in LINES}
+        pack = json.loads((OUT / f'{name}.json').read_text()) if some else {}
         for key, text in lines.items():
+            if some and key not in some:
+                continue
             # the letter's name, not the little word "a"
             t = re.sub(r'\bA\b(?=[.!?,]| again| is for| into| things)', 'Ay', text)
-            a = tts.generate(t, sid=VOICE, speed=.96 if len(t.split()) < 3 else SPEED)   # single words come out clearer a little faster
+            t = re.sub(r'\.(?=\s|$)', '!', t)      # an exclamation mark lifts the voice
+            short = len(t.split()) < 3      # single words: the clear voice alone, a touch slower
+            a = tts.generate(t, sid=SOUND if short else 0, speed=.94 if short else SPEED)
             pack[key] = mp3(np.array(a.samples), a.sample_rate)
         (OUT / f'{name}.json').write_text(json.dumps(pack))
         print(name, len(pack), 'lines')
@@ -74,7 +92,7 @@ def kannada():
     print('kannada-a', len(pack), 'lines')
 
 
-if not ONLY or set(ONLY) - {'kannada-a'}:
+if not ONLY or ONLY - {'kannada-a'}:
     english()
 if not ONLY or 'kannada-a' in ONLY:
     kannada()

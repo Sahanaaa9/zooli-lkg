@@ -9,15 +9,15 @@ import { LINES, PRAISE } from '../lines.js';
 const ALL = ['dog', 'cow', 'cat', 'frog', 'bird', 'rooster'], PIC = { bird: 'bluebird', rooster: rooster() }, pic = k => PIC[k] || k;
 const lines = {
   ...LINES,
-  open: ['Tap a bush!', 'Someone is hiding! Tap a bush, and listen.'], more: ['Tap another bush!', 'Who else is hiding? Tap another bush!'],
+  open: ['Tap a bush!', 'Ooh! Someone is hiding! Tap a bush, and listen!'], more: ['Tap another bush!', 'Ooh! Who else is hiding? Tap another bush!'],
   is_dog: 'A dog! The dog says woof!', is_cow: 'A cow! The cow says moo!', is_cat: 'A cat! The cat says meow!', is_frog: 'A frog! The frog says ribbit!', is_bird: 'A bird! The bird sings and tweets!', is_rooster: 'A rooster! He says cock a doodle doo!',
-  met: 'Now you know all six friends. Let us play with their sounds!',
-  show: ['Watch and listen', 'The radio plays a sound. First we listen. Then we find the animal.'], heard: 'I heard moo! That is the cow.', turn: ['Who is it? Tap!', 'Your turn! Who makes this sound?'],
-  who: ['Who makes this sound?', 'Listen! Who makes this sound?'], listen: ['Listen! Who is it?', 'Listen well!'],
+  met: "Hooray! Now you know all six friends! Let's play!",
+  show: ['Watch and listen', 'The radio plays a sound. First we listen. Then we find the animal.'], heard: 'I heard moo! That is the cow.', turn: ['Who is it? Tap!', 'Yay, your turn! Who makes this sound?'],
+  who: ['Who makes this sound?', 'Ooh, listen! Who makes this sound?'], listen: ['Listen! Who is it?', 'Listen well!'],
   b_dog: 'Yes, the dog!', b_cow: 'Yes, the cow!', b_cat: 'Yes, the cat!', b_frog: 'Yes, the frog!', b_bird: 'Yes, the bird!', b_rooster: 'Yes, the rooster!',
   n_dog: 'That is the dog. The dog sounds like this.', n_cow: 'That is the cow. The cow sounds like this.', n_cat: 'That is the cat. The cat sounds like this.', n_frog: 'That is the frog. The frog sounds like this.', n_bird: 'That is the bird. The bird sounds like this.', n_rooster: 'That is the rooster. The rooster sounds like this.',
-  boxes: ['Tap a box. Then give it to its animal!', 'The sounds are locked in boxes! Tap a box to hear it. Then carry it to its animal.'], notme: 'Not this one. Tap the box and listen again.',
-  barn: ['Who is in the barn?', 'Knock knock! Who is in the barn? Listen!'], end: 'You remembered every sound! What good ears you have!'
+  boxes: ['Tap a box. Then give it to its animal!', 'Wow, the sounds are locked in boxes! Tap a box to hear it! Then carry it to its animal!'], notme: 'Not this one. Tap the box and listen again.',
+  barn: ['Who is in the barn?', 'Knock knock! Who is in the barn? Listen!'], end: 'Wow! You remembered every sound! What super ears you have!'
 };
 /* the radio (or barn) plays, and the speaker button plays it again */
 const playing = (s, from, k) => { s.replay = () => sound(s, from, k); return s.replay(); };

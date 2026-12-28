@@ -15,14 +15,14 @@ const PART = {
 };
 const lines = {
   ...LINES,
-  open: ['Tap the butterfly!', 'What a pretty butterfly! Tap her to say hello.'], wind: 'Oh no! The wind took her wing!', back: ['Tap the wing!', 'She cannot fly with one wing. Tap the wing to bring it back!'], fly: 'Hooray! Now she is whole again, and she can fly!',
-  show: ['What is missing?', 'Look at the house. Something is missing. The roof! Watch, it fits just here.'], turn: ['Find the missing part', 'Now you try! What is missing from the flower? Drag it to its place.'],
-  f_flower: 'The flower has its petals back!', f_car: 'Vroom! Four good wheels again!', f_cat: 'Meow! There is the tail!', f_elephant: 'Now the elephant can hear you!', f_umbrella: 'Now you can hold the umbrella!', f_rabbit: 'The rabbit has two long ears!', f_bus: 'Beep beep! The bus can go!', f_mango: 'The mango has its leaf!', f_butterfly: 'The butterfly has two wings again!', f_house: 'A roof for the house!',
+  open: ['Tap the butterfly!', 'Wow! What a pretty butterfly! Tap her to say hello!'], wind: 'Oh no! The wind took her wing!', back: ['Tap the wing!', 'She cannot fly with one wing. Tap the wing to bring it back!'], fly: 'Hooray! Now she is whole again, and she can fly!',
+  show: ['What is missing?', 'Look at the house. Something is missing. The roof! Watch, it fits just here.'], turn: ['Find the missing part', 'Yay, your turn! What is missing from the flower? Drag it to its place!'],
+  f_flower: 'Hooray! The flower has its petals back!', f_car: 'Vroom! Four good wheels again!', f_cat: 'Meow! There is the tail!', f_elephant: 'Now the elephant can hear you!', f_umbrella: 'Now you can hold the umbrella!', f_rabbit: 'The rabbit has two long ears!', f_bus: 'Beep beep! The bus can go!', f_mango: 'The mango has its leaf!', f_butterfly: 'The butterfly has two wings again!', f_house: 'A roof for the house!',
   q_car: ['Which piece fits the car?', 'The car cannot go! Which piece fits?'], q_cat: ['Which piece fits the cat?', 'Something is missing from the cat. Which piece fits?'], q_umbrella: ['Which piece fits the umbrella?', 'How can we hold this umbrella? Find the missing piece.'],
-  no: 'Hmm, that does not fit. Look at the shape of the empty place.',
-  puz: ['Put the puzzle together', 'Now this picture is in four pieces! Put them all together.'], puz2: ['One more puzzle!', 'Here is one more puzzle.'], whole: 'All the pieces fit. What a lovely picture!',
+  no: 'Ooh, almost! Look at the shape of the empty place!',
+  puz: ['Put the puzzle together', 'Oh wow! This picture is in four pieces! Put them all together!'], puz2: ['One more puzzle!', 'Woo hoo! Here is one more puzzle!'], whole: 'Hooray! All the pieces fit! What a beautiful picture!',
   d_house: ['Draw the roof', 'This house has no roof! Draw a triangle on top.'], d_wheel: ['Draw the wheel', 'This wagon needs a wheel. Draw a circle.'], d_window: ['Draw the window', 'And this wall needs a window. Draw a square.'], drew_house: 'A triangle roof! Now it is a house.', drew_wheel: 'A round wheel! Now it can roll.', drew_window: 'A square window! Now the light comes in.',
-  look: ['Look carefully!', 'Look carefully at the picture. Remember it!'], gone: ['What is gone?', 'Something is gone! What was there?'], mem: 'You remembered! What sharp eyes!'
+  look: ['Look carefully!', 'Look carefully at the picture! Can you remember it?'], gone: ['What is gone?', 'Oh no! Something is gone! What was there?'], mem: 'Wow! You remembered! What super eyes!'
 };
 const SIZE = 56;
 /* a picture with holes, standing on the board */

@@ -9,14 +9,14 @@ import { LINES, PRAISE } from '../lines.js';
 const B = c => shape('circle', c), IT = { red: B('red'), blue: B('blue'), yellow: B('yellow'), green: B('green'), circle: shape('circle', 'orange'), square: shape('square', 'purple'), triangle: shape('triangle', 'green'), banana: 'banana2' }, look = k => IT[k] || k;
 const lines = {
   ...LINES,
-  open: ['Tap the balls!', 'Tap the balls, one after another. Listen to the song!'], red: 'Red', blue: 'blue', yellow: 'yellow', green: 'green', circle: 'circle', square: 'square', triangle: 'triangle', apple: 'apple', banana: 'banana', sun: 'sun', moon: 'moon', star: 'star', cat: 'cat', dog: 'dog', flower: 'flower', leaf: 'leaf',
+  open: ['Tap the balls!', 'Hello, hello! Tap the balls, one after another! Listen to the song!'], red: 'Red', blue: 'blue', yellow: 'yellow', green: 'green', circle: 'circle', square: 'square', triangle: 'triangle', apple: 'apple', banana: 'banana', sun: 'sun', moon: 'moon', star: 'star', cat: 'cat', dog: 'dog', flower: 'flower', leaf: 'leaf',
   pat: 'Red, blue, red, blue. It goes again and again. That is a pattern!',
-  show: ['What comes next?', 'Let us say it. Red, blue, red, blue, red. What comes next? Blue!'], turn: ['What comes next?', 'Now you! Say it with me, and find what comes next.'],
-  q1: ['What comes next?', 'Circle, square, circle, square. What comes next?'], q2: ['What comes next?', 'Apple, banana, apple, banana. What comes next?'], q3: ['What comes next?', 'Now there are three friends! Sun, moon, star, sun, moon. What comes next?'], q4: ['What comes next?', 'Careful, this one is tricky! Cat, cat, dog, cat, cat. What comes next?'],
+  show: ['What comes next?', 'Let us say it. Red, blue, red, blue, red. What comes next? Blue!'], turn: ['What comes next?', 'Yay, your turn! Say it with me, and find what comes next!'],
+  q1: ['What comes next?', 'Circle, square, circle, square. What comes next?'], q2: ['What comes next?', 'Apple, banana, apple, banana. What comes next?'], q3: ['What comes next?', 'Wow, now there are three friends! Sun, moon, star, sun, moon. What comes next?'], q4: ['What comes next?', 'Careful, this one is tricky! Cat, cat, dog, cat, cat. What comes next?'],
   hint: 'Hmm, let us say the pattern together.', why: 'Listen! It goes again and again.',
-  worm: ['Grow the caterpillar!', 'This caterpillar grows in a pattern. Yellow, green, yellow, green. Give it the next ball!'], worm2: ['Red, red, blue!', 'Here is another one! Red, red, blue. Red, red, blue. What comes next?'], grew: 'Look how long it is!',
-  own: ['Choose two for your own pattern', 'Now make your own pattern! Choose two pictures.'], own2: ['And one more!', 'And one more!'], mine: 'You made a pattern! It goes again and again.',
-  gap: ['Fill the empty place', 'Oh! One is missing in the middle. Which one was here?'], gap2: ['Fill the empty places', 'Now two are missing! Say the pattern, and fill them in.'], end: 'You can see patterns everywhere now!'
+  worm: ['Grow the caterpillar!', 'This caterpillar grows in a pattern. Yellow, green, yellow, green. Give it the next ball!'], worm2: ['Red, red, blue!', 'Here is another one! Red, red, blue. Red, red, blue. What comes next?'], grew: 'Wow! Look how long it is!',
+  own: ['Choose two for your own pattern', 'Now make your own pattern! Choose any two pictures!'], own2: ['Woo hoo! And one more!', 'And one more!'], mine: 'Hooray! You made a pattern! It goes again and again!',
+  gap: ['Fill the empty place', 'Oh! One is missing in the middle. Which one was here?'], gap2: ['Fill the empty places', 'Now two are missing! Say the pattern, and fill them in.'], end: 'Wow! You can see patterns everywhere now!'
 };
 const tall = () => innerHeight > innerWidth;
 const line = (n, y = 46, py = 42) => row(n, { gap: Math.min(16, 88 / n), y, pgap: 94 / n, py });

@@ -16,22 +16,22 @@ const THINGS = ['', ['sun', 'sun'], ['bluebird', 'birds'], ['flower', 'flowers']
 const RIDE = { 1: ['bee', 'This bee loves stars! Start at the green dot, and fly the bee along number one.'], 2: ['duckling', 'The duckling swims along number two. Catch every star!'], 3: ['butterfly', 'Round and round again! Fly the butterfly along number three.'], 4: ['car', 'Vroom! Drive the car along number four.'], 5: ['football', 'Roll the ball along number five. Get all the stars!'] };
 const lines = {
   ...LINES,
-  open: ['Tap the chalk!', 'Hello! Tap the chalk, and it will write for you.'],
-  dust: ['Rub to find out!', 'Look! Something is hiding under the chalk dust. Rub it away, and find out!'],
-  hi: 'Numbers! They were hiding! Shall we see what each one can do?',
+  open: ['Tap the chalk!', 'Hello, hello! Are you ready to count? Tap the chalk, and watch the magic!'],
+  dust: ['Rub to find out!', 'Ooh, look! Something is hiding! Rub, rub, rub, and find out!'],
+  hi: "Wow! Numbers! They were hiding! Let's see what they can do!",
   ...Object.fromEntries([1, 2, 3, 4, 5].flatMap(n => [[`b${n}`, `This is number ${WORD[n]}.`], [`c${n}`, n === 1 ? ['Tap the sun!', 'Here is one sun. Tap it!'] : [`Count the ${THINGS[n][1]}`, `Now you count the ${THINGS[n][1]}. Tap each one.`]], [`e${n}`, `${WORD[n][0].toUpperCase() + WORD[n].slice(1)} ${THINGS[n][1]}!`], [`w${n}`, [`Write number ${n}`, RIDE[n][1]]]])),
-  all: 'One, two, three, four, five! You know them all.',
-  photos: ['Tap a photo!', 'Look, five photos! What is happening in each one? Tap one, and see!'],
-  s1: 'One sun is coming up. Good morning!', s2: 'Two birds are flying in the sky.', s3: 'Three flowers are opening. One, two, three!', s4: 'Four balls are jumping. Up and down!', s5: 'Five stars are shining at night.',
-  eggs: ['Tap an egg!', 'Look! Five eggs. Who could be inside? Tap an egg, and see!'],
-  five: 'Quack, quack! Five little ducklings!',
-  f2: ['Give the rabbit 2 carrots', 'The rabbit is hungry. Give the rabbit two carrots. Then tap the green tick.'],
-  f3: ['Give the monkey 3 bananas', 'Now give the monkey three bananas. Then tap the green tick.'],
-  f4: ['Give the panda 4 apples', 'The panda wants four apples. Then tap the green tick.'],
+  all: 'One, two, three, four, five! Wow! You know them all!',
+  photos: ['Tap a photo!', 'Wow, look, five photos! What is happening? Tap one, and see!'],
+  s1: 'One sun is coming up! Good morning!', s2: 'Two birds are flying in the sky.', s3: 'Three flowers are opening. One, two, three!', s4: 'Four balls are jumping. Up and down!', s5: 'Five stars are shining at night.',
+  eggs: ['Tap an egg!', 'Ooh, look! Five eggs! Who could be inside? Tap an egg, and see!'],
+  five: 'Quack, quack! Wow! Five little ducklings!',
+  f2: ['Give the rabbit 2 carrots', 'The rabbit is so hungry! Give the rabbit two carrots! Then tap the green tick!'],
+  f3: ['Give the monkey 3 bananas', 'Ooh, a hungry monkey! Give the monkey three bananas! Then tap the green tick!'],
+  f4: ['Give the panda 4 apples', 'Look, a hungry panda! Give the panda four apples! Then tap the green tick!'],
   yum2: 'Yum, yum! Two carrots!', yum3: 'Yum, yum! Three bananas!', yum4: 'Yum, yum! Four apples!',
-  more: 'Still hungry! Give some more.', less: "That's too many! Take one back.",
-  m1: ['How many ducklings?', 'How many ducklings? Write the number, all by yourself!'], m2: ['How many frogs?', 'How many frogs are there? Write the number!'], m3: ['How many butterflies?', 'How many butterflies? Write the number!'],
-  m4: ['How many apples?', 'How many apples? Write the number!'], m5: ['How many ladybirds?', 'How many ladybirds? Write the number!']
+  more: 'Still hungry! More, more, more!', less: "Ha ha! That's too many! Take one back!",
+  m1: ['How many ducklings?', 'How many ducklings? Write the number, all by yourself!'], m2: ['How many frogs?', 'Ribbit, ribbit! How many frogs? Write the number!'], m3: ['How many butterflies?', 'Ooh, butterflies! How many? Write the number!'],
+  m4: ['How many apples?', 'Yummy apples! How many? Write the number!'], m5: ['How many ladybirds?', 'Look, ladybirds! How many? Write the number!']
 };
 
 /* on the board: the chalk writes a number and draws that many things; the child counts them into colour */

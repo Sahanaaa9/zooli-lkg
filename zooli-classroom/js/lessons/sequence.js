@@ -7,16 +7,16 @@ import { LINES, PRAISE } from '../lines.js';
 
 const lines = {
   ...LINES,
-  open: ['Tap the star!', 'Tap the star, and we will build some stairs!'],
+  open: ['Tap the star!', "Hello, hello! Tap the star, and let's build some stairs!"],
   s1: ['Tap for one more!', 'One block. Tap the star for one more!'], s2: 'One, two. One more!', s3: 'One, two, three. One more!', s4: 'One, two, three, four. One more!', s5: 'One, two, three, four, five!',
-  climb: 'Each step is one more. Up we go!', order: 'One, two, three, four, five. That is the number order!',
-  show: ['Watch the train', 'Oh dear! The numbers are mixed up. One goes first.'], two: ['What comes next?', 'After one comes two. Can you put it on the train?'], three: 'And after two comes three!',
-  t3: ['Put 1, 2, 3 on the train', 'Now you do it! Put one, two, three on the train.'], t5: ['Fill the train: 1 to 5', 'Here is a long train! Put the numbers in order, from one to five.'],
+  climb: 'Wow! Each step is one more! Up, up, up we go!', order: 'One, two, three, four, five. That is the number order!',
+  show: ['Watch the train', 'Oh no! The numbers are all mixed up! One goes first!'], two: ['What comes next?', 'After one comes two. Can you put it on the train?'], three: 'And after two comes three!',
+  t3: ['Put 1, 2, 3 on the train', 'Yay, your turn! Put one, two, three on the train!'], t5: ['Fill the train: 1 to 5', 'Wow, a long, long train! Put the numbers in order, from one to five!'],
   h1: 'This is the first wagon. We start with one.', h2: 'One comes before this. One, and then?', h3: 'Count with me. One, two, and then?', h4: 'Count with me. One, two, three, and then?', h5: 'Count with me. One, two, three, four, and then?',
-  go: 'All in order! Off we go!',
+  go: 'Hooray! All in order! Off we go! Choo choo!',
   g: ['From the fewest to the most', 'Now there are no numbers! Count the ladybirds. Put the smallest group on the lowest step.'],
-  gh1: 'This step is for just one ladybird.', gh2: 'This step is for two ladybirds.', gh3: 'This step is for three ladybirds.', gh4: 'This step is for four ladybirds.', gh5: 'The top step is for five ladybirds.', gd: 'One more on every step. Well done!',
-  hop: ['Hop from 1 to 5', 'The frog wants to hop from one to five. Which one comes first?'], hop2: ['Hop from 1 flower to 5', 'Now count the flowers. Hop from one flower to five!'], frog: 'Splendid! The frog is home!'
+  gh1: 'This step is for just one ladybird.', gh2: 'This step is for two ladybirds.', gh3: 'This step is for three ladybirds.', gh4: 'This step is for four ladybirds.', gh5: 'The top step is for five ladybirds.', gd: 'Wow! One more on every step! Well done!',
+  hop: ['Hop from 1 to 5', 'The frog wants to hop from one to five. Which one comes first?'], hop2: ['Hop from 1 flower to 5', 'Now count the flowers. Hop from one flower to five!'], frog: 'Hooray! The frog is home!'
 };
 
 /* 1 · each tap adds a tower that is one block taller */

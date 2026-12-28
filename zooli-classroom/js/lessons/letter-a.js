@@ -10,18 +10,18 @@ import { LINES, PRAISE } from '../lines.js';
 
 const lines = {
   ...LINES,
-  open: ['Tap the chalk!', 'Hello! Tap the chalk, and it will write a letter.'],
-  hi: 'This is the letter A!', tickle: ['Tickle the A!', 'Tickle the A! Tap, tap, tap!'],
+  open: ['Tap the chalk!', 'Hello, hello! Are you ready? Tap the chalk, and watch the magic!'],
+  hi: 'Wow! This is the letter A!', tickle: ['Tickle the A!', 'Hee hee! Tickle the A! Tap, tap, tap!'],
   apple: 'Apple!', ant: 'Ant!', arrow: 'Arrow!',
-  b1: ['Build a bridge!', 'Oh no, a river! The ant wants the apple. Can you build a bridge?'], turn: 'Tap a block, and it turns!', go: 'Go, little ant!', splash: 'Splash! Ha ha! Build a little more!', cross1: 'Hooray! Your bridge works!',
-  b2: ['A longer bridge!', 'Wow, this river is so wide! What will you build now?'], cross2: 'You did it! What a clever builder!',
-  b3: ['Build anything!', 'Now build anything you like! A castle, a tower, or a house for the ant!'], top: 'Look how high! You built a castle!',
-  place: ['Pick a place!', "Let's make a film! Where does your story happen?"], cast: ['Who is in your story?', 'Who is in your story? Drag them in, and move them about!'], cast2: ['Add some more!', 'What happens next? Move them about!'],
-  ready: 'When your story is ready, press the green button!', once: 'Once upon a time,', pl_garden: 'in a green garden,', pl_sea: 'under the deep blue sea,', pl_space: 'far away in space,', pl_palace: 'in a big, beautiful palace,',
+  b1: ['Build a bridge!', 'Oh no, a river! The ant wants the apple! Can you build a bridge? Yes, you can!'], turn: 'Ooh! Tap a block, and it turns!', go: 'Go, little ant! Go, go, go!', splash: 'Splash! Ha ha! Come on, build a little more!', cross1: 'Hooray! It works! You built a bridge!',
+  b2: ['A longer bridge!', 'Wow! This river is so wide! What will you build now?'], cross2: 'You did it! Woo hoo! What a clever builder!',
+  b3: ['Build anything!', 'Now build anything you like! A castle! A tower! Or a house for the ant!'], top: 'Wow! Look how high! You built a castle!',
+  place: ['Pick a place!', "Yay! Let's make a film! Where does your story happen?"], cast: ['Who is in your story?', 'Ooh! Who is in your story? Drag them in, and move them about!'], cast2: ['Add some more!', 'Ooh! And what happens next? Move them about!'],
+  ready: 'Is your story ready? Press the big green button!', once: 'Once upon a time,', pl_garden: 'in a green garden,', pl_sea: 'under the deep blue sea,', pl_space: 'far away in space,', pl_palace: 'in a big, beautiful palace,',
   w_ant: 'An ant!', w_apple: 'An apple!', w_arrow: 'An arrow!', w_A: 'The letter A!', w_girl: 'A girl!', w_monkey: 'A monkey!', w_elephant: 'An elephant!', w_butterfly: 'A butterfly!',
-  end: 'The end! What a wonderful story!', again_: ['', 'Do you want to add some more?'],
+  end: 'The end! Hooray! What a wonderful story!', again_: ['', 'That was so much fun! Do you want to add some more?'],
   tr: ['Take the ant to the apple', 'The ant wants the apple! Collect the stars on the way. Put your finger on the green dot, and take the ant along the line.'],
-  x_ant: ['Write the missing A', 'Oh! The word ant has lost its first letter. Write the A!'], x_apple: ['Write the missing A', 'Apple needs its A. Write it!'], x_arrow: ['Write the missing A', 'And arrow needs its A too.']
+  x_ant: ['Write the missing A', 'Oh no! The word ant has lost its first letter! Write the A!'], x_apple: ['Write the missing A', 'Ooh! Apple needs its A! Write it!'], x_arrow: ['Write the missing A', 'One more! Arrow needs its A too!']
 };
 const A_THINGS = { apple: 'apple', ant: 'ant', k_arrow: 'arrow' };
 

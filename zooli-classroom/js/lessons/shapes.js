@@ -11,24 +11,24 @@ import { LINES, PRAISE } from '../lines.js';
 const COL = { circle: 'red', square: 'blue', triangle: 'yellow' }, KINDS = Object.keys(COL);
 const lines = {
   ...LINES,
-  open: ['Tap the chalk!', 'Hello! Tap the chalk, and it will draw for you.'],
-  hi: 'The chalk is going to draw some shapes. Each one has a secret!',
-  t_circle: 'Round and round it goes. A circle!', t_square: 'One, two, three, four sides. A square!', t_triangle: 'One, two, three sides. A triangle!',
-  w_circle: ['Tap the circle!', 'What could this circle turn into? Tap it, and see!'], w_square: ['Tap the square!', 'What is hiding in the square? Tap it!'], w_triangle: ['Tap the triangle!', 'And what could the triangle be?'],
-  i_circle: 'Surprise! It is a football!', i_square: 'Look! It is a window!', i_triangle: 'Wow! It is a tent!',
+  open: ['Tap the chalk!', 'Hello, hello! Are you ready for shapes? Tap the chalk, and watch the magic!'],
+  hi: 'Ooh! The chalk is going to draw some shapes! And each one has a secret!',
+  t_circle: 'Round and round and round it goes! A circle!', t_square: 'One, two, three, four sides. A square!', t_triangle: 'One, two, three sides. A triangle!',
+  w_circle: ['Tap the circle!', 'Ooh! What could this circle turn into? Tap it, and see!'], w_square: ['Tap the square!', 'Ooh! What is hiding in the square? Tap it!'], w_triangle: ['Tap the triangle!', "And what could the triangle be? Let's see!"],
+  i_circle: 'Surprise! It is a football!', i_square: 'Wow, look! It is a window!', i_triangle: 'Wow! It is a tent!',
   q_circle: ['Where is the circle?', 'Where is the circle? Tap it!'], q_square: ['Where is the square?', 'Where is the square? Tap it!'], q_triangle: ['Where is the triangle?', 'Where is the triangle? Tap it!'],
   circle: 'Circle!', square: 'Square!', triangle: 'Triangle!',
-  photos: ['Tap a photo!', 'Look, three photos! Can you see a shape in each one? Tap one, and see!'],
+  photos: ['Tap a photo!', 'Wow, look, three photos! Can you find the shapes? Tap one, and see!'],
   s_circle: 'The wheels are circles. Round and round they go!', s_square: 'A square box. Pop! Hello, rabbit!', s_triangle: 'The sail is a triangle. The boat is sailing on the sea!', s_end: 'Circle! Square! Triangle!',
-  m_circle: ['Tap the circle!', 'This is a circle. It is round, like a ball. Tap it, and watch it roll!'], r_circle: 'Wheee! Circles can roll.',
-  m_square: ['Tap all 4 sides', 'This is a square. Tap every side, and count with me.'], r_square: 'Four sides! They are all the same.',
-  m_triangle: ['Tap all 3 sides', 'This is a triangle. Tap every side.'], r_triangle: 'Three sides! That is a triangle.',
-  d_circle: ['Draw a circle', 'Draw a circle. Go round and round, back to the start.'], d_square: ['Draw a square', 'Now draw a square.'], d_triangle: ['Draw a triangle', 'Now draw a triangle.'],
-  me_circle: ['Draw a circle', 'Now you draw, all by yourself! Draw a circle.'], me_triangle: ['Draw a triangle', 'Draw a triangle, all by yourself.'], me_square: ['Draw a square', 'And now, draw a square.'],
+  m_circle: ['Tap the circle!', 'Look, a circle! It is round, like a ball! Tap it, and watch it roll!'], r_circle: 'Wheee! Circles can roll!',
+  m_square: ['Tap all 4 sides', 'Look, a square! Tap every side, and count with me!'], r_square: 'Wow! Four sides! They are all the same!',
+  m_triangle: ['Tap all 3 sides', 'Look, a triangle! Tap every side!'], r_triangle: 'Wow! Three sides! That is a triangle!',
+  d_circle: ['Draw a circle', "Let's draw a circle! Round and round, back to the start!"], d_square: ['Draw a square', 'Now draw a square.'], d_triangle: ['Draw a triangle', 'Now draw a triangle.'],
+  me_circle: ['Draw a circle', 'Now you draw, all by yourself! You can do it! Draw a circle!'], me_triangle: ['Draw a triangle', 'Ooh! Now draw a triangle, all by yourself!'], me_square: ['Draw a square', 'And now, draw a square.'],
   s1: 'Which one is a circle?', s2: 'Which one is a square?', s3: 'Which one is a triangle?', s4: 'Which one is round, like a circle?',
   o1: 'Yes! The clock is a circle.', o2: 'Yes! The window is a square.', o3: 'Yes! The tent is a triangle.', o4: 'Yes! The football is round.',
-  b1: ['Build the house', "Let's build a house! Put every shape in its place."], k1: 'Look! You built a house!',
-  b2: ['Build the rocket', "Now, let's build a rocket!"], k2: 'Three, two, one. Blast off!'
+  b1: ['Build the house', "Yay! Let's build a house! Put every shape in its place!"], k1: 'Wow, look! You built a house!',
+  b2: ['Build the rocket', "Woo hoo! Now, let's build a rocket!"], k2: 'Three! Two! One! Blast off!'
 };
 
 const P = { circle: 'M50 6A44 44 0 1 1 49.900 6', square: 'M10 10H90V90H10V10', triangle: 'M50 8L94 88H6L50 8' };
