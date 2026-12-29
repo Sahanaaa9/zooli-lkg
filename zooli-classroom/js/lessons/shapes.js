@@ -75,8 +75,8 @@ async function meet(s) {
 /* draw them */
 async function draw(s) {
   for (const k of KINDS) {
-    s.ask('d_' + k); const t = await trace(s, { carry: { circle: 'football', square: 'car', triangle: 'k_ladybird' }[k] || 'bee', d: [P[k]], box: '-14 -14 128 128', w: 11, size: 62, at: [50, 58, 50, 50], ink: INK[COL[k]] });
-    const e = s.put(shape(k, COL[k]), { at: [50, 58, 50, 50], w: 50, z: 4 }); s.leave(t, 250); s.act(e, k === 'circle' ? 'spin' : 'cheer', 800); s.sparkle(e, { n: 30 }); s.sfx.magic(); s.cheer(); await s.say(k); await s.clear();
+    s.ask('d_' + k); const t = await trace(s, { d: [P[k]], box: '-14 -14 128 128', w: 11, size: 62, at: [50, 58, 50, 50], ink: INK[COL[k]] });
+    const e = s.put(shape(k, COL[k]), { at: [50, 58, 50, 50], w: 50, z: 4 }); s.leave(t, 250); s.act(e, k === 'circle' ? 'spin' : 'cheer', 800); s.sparkle(e, { n: 30 }); s.sfx.magic(); s.cheer(e); await s.say(k); await s.clear();
   }
   await s.praise();
 }

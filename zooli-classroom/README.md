@@ -27,7 +27,7 @@ It has to be opened through one of these, not by double-clicking `index.html`, b
 | Lesson | Activities |
 |---|---|
 | Counting 1 to 5 | rub the dust away, board lesson, five snapshots, five eggs to hatch and count, feed the animals, trace 1 to 5, count and write the number alone |
-| Letter A | meet A and tickle it; build a bridge, a longer bridge and a castle from A blocks that really balance, for the ant to cross; make a film: pick a place, move the cast, watch it with a curtain and narrator; trace A; write the missing A into words |
+| Letter A | meet A and tickle it, trace A and see its three words hop out, write the missing A into words |
 | Colours | board lesson; firework painter: draw on the night sky with light, launch the drawing, try the magic mirror, watch the show; guess and mix two paints |
 | Shapes | board lesson, snapshots, count the sides, spot them in real things, trace, draw alone (each turns into something), build a house and rocket |
 | A seed grows | board lesson, plant it, what does it need?, water and sun, parts of a plant, trace the plant, draw it alone, put the story in order |
@@ -47,7 +47,7 @@ Then seven more, each with its own colour of board. Every one goes: introduction
 
 There are no timers. Each finished lesson wins a surprise sticker; the first six lessons share one page of stickers and the seven later ones another.
 
-When a child writes alone, the drawing may be big, small or crooked; it only has to look like the letter. If it does not, the chalk shows once more how it goes. After three tries a faint letter stays on the board to write over.
+When a child writes alone, the drawing may be big, small or crooked; common ways to write a number are all accepted, and it gets kinder after each miss. If it looks like something else, the chalk shows once more how it goes. After three tries a faint letter stays on the board to write over.
 
 A wrong answer is never marked as a failure: the thing wobbles, the voice gives a helpful hint and the child tries again. If nothing happens for a while, a hand shows what to do.
 
@@ -63,10 +63,9 @@ js/moves.js             shared interactions: choose, drag, trace, rub
 js/practise.js          writing alone, and deciding if it looks right
 js/extras.js, props.js  for the seven later lessons: demonstrations, filling places, cutting pictures; drawn props and scenery
 js/snapshots.js         photos that come alive after the teaching; their movement is in css/snapshots.css
-js/play-build.js        building with blocks; js/physics.js makes them fall, balance and lean
 js/play-fireworks.js    the firework painter
-js/play-story.js        the film maker; js/backdrops.js holds the full-colour places, css/create.css the look of both
-js/cheers.js            claps, balloons, fireworks, rainbow and stars after every right answer
+js/backdrops.js         the night sky behind it; css/create.css holds the look of both
+js/cheers.js            a ring of small stars around every right answer
 js/lessons/             one file per lesson; index.js lists them
 js/art.js, fx.js        drawn shapes and plants; sparkles and confetti
 js/audio.js, lines.js   voice, sounds, music; shared praise

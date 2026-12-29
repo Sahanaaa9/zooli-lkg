@@ -1,9 +1,9 @@
 /* Maths · Counting 1 to 5
    the board teaches each number → snapshots → hatch and count the ducklings → give exactly that many → trace it → count and write alone */
 import { glyph, INK, onBoard } from '../stage.js';
-import { draggable, tick, trace } from '../moves.js';
+import { draggable, tick, trace, popOut } from '../moves.js';
 import { tray } from '../art.js';
-import { write, sketch, drawn, colour, takeChalk, peek, DIGIT } from '../board.js';
+import { write, sketch, drawn, colour, takeChalk, peek, DIGIT, WAYS } from '../board.js';
 import { practise } from '../practise.js';
 import { snapshots } from '../snapshots.js';
 import { LINES, PRAISE } from '../lines.js';
@@ -12,14 +12,14 @@ const C = [0, INK.red, INK.orange, INK.green, INK.blue, INK.purple], num = n => 
 const WORD = ['', 'one', 'two', 'three', 'four', 'five'];
 const THINGS = ['', ['sun', 'sun'], ['bluebird', 'birds'], ['flower', 'flowers'], ['ball', 'balls'], ['star', 'stars']];
 
-/* who rides along each number, and why */
-const RIDE = { 1: ['bee', 'This bee loves stars! Start at the green dot, and fly the bee along number one.'], 2: ['duckling', 'The duckling swims along number two. Catch every star!'], 3: ['butterfly', 'Round and round again! Fly the butterfly along number three.'], 4: ['car', 'Vroom! Drive the car along number four.'], 5: ['football', 'Roll the ball along number five. Get all the stars!'] };
+/* who hops out of each number once it is traced: as many as the number says */
+const OUT = ['', ['bee', 'bee'], ['duckling', 'ducklings'], ['butterfly', 'butterflies'], ['car', 'cars'], ['football', 'footballs']];
 const lines = {
   ...LINES,
   open: ['Tap the chalk!', 'Hello, hello! Are you ready to count? Tap the chalk, and watch the magic!'],
   dust: ['Rub to find out!', 'Ooh, look! Something is hiding! Rub, rub, rub, and find out!'],
   hi: "Wow! Numbers! They were hiding! Let's see what they can do!",
-  ...Object.fromEntries([1, 2, 3, 4, 5].flatMap(n => [[`b${n}`, `This is number ${WORD[n]}.`], [`c${n}`, n === 1 ? ['Tap the sun!', 'Here is one sun. Tap it!'] : [`Count the ${THINGS[n][1]}`, `Now you count the ${THINGS[n][1]}. Tap each one.`]], [`e${n}`, `${WORD[n][0].toUpperCase() + WORD[n].slice(1)} ${THINGS[n][1]}!`], [`w${n}`, [`Write number ${n}`, RIDE[n][1]]]])),
+  ...Object.fromEntries([1, 2, 3, 4, 5].flatMap(n => [[`b${n}`, `This is number ${WORD[n]}.`], [`c${n}`, n === 1 ? ['Tap the sun!', 'Here is one sun. Tap it!'] : [`Count the ${THINGS[n][1]}`, `Now you count the ${THINGS[n][1]}. Tap each one.`]], [`e${n}`, `${WORD[n][0].toUpperCase() + WORD[n].slice(1)} ${THINGS[n][1]}!`], [`w${n}`, [`Write number ${n}`, `${n === 1 ? 'Let us write' : 'Now write'} number ${WORD[n]}! Start at the green dot.`]], [`p${n}`, `${WORD[n][0].toUpperCase() + WORD[n].slice(1)} ${OUT[n][1]}!`]])),
   all: 'One, two, three, four, five! Wow! You know them all!',
   photos: ['Tap a photo!', 'Wow, look, five photos! What is happening? Tap one, and see!'],
   s1: 'One sun is coming up! Good morning!', s2: 'Two birds are flying in the sky.', s3: 'Three flowers are opening. One, two, three!', s4: 'Four balls are jumping. Up and down!', s5: 'Five stars are shining at night.',
@@ -59,8 +59,8 @@ const snaps = s => snapshots(s, [1, 2, 3, 4, 5].map(n => ({ id: 'n' + n, word: `
 /* the child writes each number with a finger */
 async function writing(s) {
   for (let n = 1; n <= 5; n++) {
-    s.ask('w' + n); const t = await trace(s, { carry: RIDE[n][0], d: DIGIT[n], box: '-14 -12 128 128', w: 13, size: 68, at: [50, 56, 50, 50], ink: C[n] });
-    s.act(t, 'cheer', 700); s.right(t, true); await s.say('n' + n); await s.clear();
+    s.ask('w' + n); const t = await trace(s, { d: DIGIT[n], box: '-14 -12 128 128', w: 13, size: 68, at: [50, 56, 50, 50], ink: C[n] });
+    s.act(t, 'cheer', 700); s.ui.caption(''); await popOut(s, Array(n).fill(OUT[n][0]), i => s.say('n' + (i + 1))); s.right(t, true); await s.say('p' + n); await s.clear();
   }
   await s.praise();
 }
@@ -81,15 +81,13 @@ async function ducklings(s) {
   await s.say('five'); await s.praise();
 }
 
-/* a 3 is open on the left, a 5 is open on the right */
-const EMPTY = { 3: [[0, .22, .32, .42]], 5: [[.68, .17, 1, .31]] };
 /* count the pictures and write how many, with nothing to trace */
 async function countAndWrite(s) {
   const spots = { 1: [[25, 52, 50, 24]], 2: [[14, 50, 30, 24], [36, 50, 70, 24]], 3: [[14, 40, 20, 22], [36, 40, 50, 27], [25, 70, 80, 22]], 4: [[14, 38, 14, 22], [36, 38, 38, 27], [14, 70, 62, 22], [36, 70, 86, 27]], 5: [[12, 36, 14, 19], [36, 36, 50, 19], [24, 54, 86, 19], [12, 73, 32, 32], [36, 73, 68, 32]] };
   for (const [n, who] of [[2, 'frog'], [1, 'duckling'], [3, 'butterfly'], [5, 'k_ladybird'], [4, 'apple']]) {
     const pals = spots[n].map((at, i) => drawn(s, who, { at, w: n > 3 ? 20 : 24, delay: i * 140, button: true, label: who.replace('k_', '') }));
     let c = 0; pals.forEach(p => p.onclick = () => { if (!p.dataset.on) { p.dataset.on = 1; colour(s, p); s.tag(p, ++c); s.sfx.count(c - 1); s.say('n' + c); } s.act(p, 'jump'); });
-    s.ask('m' + n); const e = await practise(s, { d: DIGIT[n], also: n === 1 ? [['M50 4V96']] : n === 4 ? [['M40 6L14 60H88', 'M64 10V96']] : [], not: Object.keys(DIGIT).filter(k => +k !== n).map(k => DIGIT[k]), empty: EMPTY[n], at: [72, 55, 50, 66], size: 60, colour: C[n] });
+    s.ask('m' + n); const e = await practise(s, { d: DIGIT[n], also: WAYS[n], not: Object.keys(WAYS).filter(k => +k !== n).flatMap(k => WAYS[k]), at: [72, 55, 50, 66], size: 60, colour: C[n] });
     pals.forEach((p, i) => { colour(s, p); setTimeout(() => s.act(p, 'jump'), i * 100); }); s.right(e, true); await s.say('n' + n); await s.praise(); await s.clear();
   }
 }

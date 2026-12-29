@@ -33,7 +33,7 @@ export function fill(s, pieces, holes, { onFill, onWrong, onDrop } = {}) {
         if (miss.get(h) > 1) { const g = pieces.find(q => q.key === h.key && !q.el.dataset.done); g?.el.classList.add('glow'); setTimeout(() => g?.el.classList.remove('glow'), 2600); }
         onWrong ? onWrong(p, h) : s.say('again'); return false;
       }
-      h.full = true; h.el.dataset.full = 1; sfx.good(); s.sparkle(h.el, { n: 18 }); if (left > 1) s.clap(h.el); else s.cheer(); p.el.style.zIndex = 5; const land = s.glideTo(p.el, h.el, 240); onDrop?.(p, h);
+      h.full = true; h.el.dataset.full = 1; sfx.good(); s.sparkle(h.el, { n: 18 }); if (left > 1) s.clap(h.el); else s.cheer(h.el); p.el.style.zIndex = 5; const land = s.glideTo(p.el, h.el, 240); onDrop?.(p, h);
       const last = !--left; if (last) s.help(null);
       busy = Promise.all([busy, land]).then(() => onFill && onFill(p, h, last)); if (last) busy.then(done);
       return true;

@@ -13,7 +13,9 @@ import memory from './memory.js';
 import sort from './sort.js';
 import odd from './odd.js';
 import pattern from './pattern.js';
+/* an adventure in a landscape instead of on the board */
+import dayNight from './day-night.js';
 
 export const LESSONS = Object.fromEntries([counting, letterA, colours, shapes, seed, kannadaA,
-  listen, sequence, missing, memory, sort, odd, pattern].map(l => [l.id, l]));
+  listen, sequence, missing, memory, sort, odd, pattern, dayNight].map(l => [l.id, l]));
 export const ORDER = Object.keys(LESSONS);

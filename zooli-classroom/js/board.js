@@ -32,6 +32,8 @@ function grain(g, x, y, r) {
   for (let i = 0; i < 9; i++) { const a = Math.random() * 6.3, q = Math.sqrt(Math.random()) * r, z = r * (.05 + Math.random() * .1); g.globalAlpha = .35 + Math.random() * .5; g.fillRect(x + Math.cos(a) * q, y + Math.sin(a) * q, z * 1.6, z); }
   g.restore();
 }
+/* how much slower than the written times the chalk moves, so that small eyes can follow it */
+const PACE = 1.4;
 /* runs f(0…1) once per frame; never resolves when the activity has ended */
 function play(s, ms, f) {
   return new Promise(done => {
@@ -39,7 +41,7 @@ function play(s, ms, f) {
     let t0 = 0, scratch = 0;
     const tick = t => {
       if (!s.alive) return;
-      t0 = t0 || t; const k = Math.min(1, (t - t0) / ms); f(k); s.lastTouch = performance.now();
+      t0 = t0 || t; const k = Math.min(1, (t - t0) / (ms * PACE)); f(k); s.lastTouch = performance.now();
       if (t - scratch > 105) { scratch = t; sfx.scratch(); }
       if (k < 1) requestAnimationFrame(tick); else done();
     };
@@ -153,4 +155,12 @@ export async function wipe(s) {
 export const DIGIT = {
   1: ['M32 25L54 6V94'], 2: ['M22 28C24 0 78 -2 78 30C78 54 36 70 20 94H82'], 3: ['M22 17C40 -4 78 4 76 27C74 42 58 47 42 47C64 47 82 54 80 72C78 100 32 102 18 80'],
   4: ['M58 6L14 66H88', 'M64 36V96'], 5: ['M32 8L26 46C44 34 82 38 80 67C78 100 34 102 18 82', 'M32 8H76']
+};
+/** the ways children really write each number: straight or with a foot, open or closed, in one go or in parts */
+export const WAYS = {
+  1: [['M50 4V96'], DIGIT[1], ['M32 22L54 4V96', 'M30 96H78']],
+  2: [DIGIT[2], ['M18 26C24 0 76 0 74 28C70 52 44 78 34 88C20 98 14 80 30 82C48 84 64 98 88 92'], ['M22 14C40 0 72 2 74 22C74 40 40 70 18 96H84']],
+  3: [DIGIT[3], ['M18 6H74L44 42C84 40 84 96 48 98C34 98 24 94 16 86'], ['M26 14C40 -2 66 4 66 22C66 38 54 44 40 46C78 44 86 74 72 90C58 102 28 100 14 86']],
+  4: [DIGIT[4], ['M58 4L14 64H90', 'M60 28V98'], ['M22 4L20 56H84', 'M74 2V98'], ['M62 98V2L10 66H90']],
+  5: [DIGIT[5], ['M78 6H30L26 46C44 34 82 38 80 67C78 100 34 102 18 82'], ['M30 6L26 46C44 34 82 38 80 67C78 100 34 102 18 82']]
 };

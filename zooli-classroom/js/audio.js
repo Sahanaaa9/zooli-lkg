@@ -132,6 +132,8 @@ export const sfx = {
   chuff() { for (let i = 0; i < 8; i++) noise(i * .22 - i * i * .008, .14, .17, 700, 380); },
   toot() { [0, .32].forEach((t, i) => [587, 740, 880].forEach(f => tone(f, t, i ? .6 : .22, .06, 'triangle'))); },
   twinkle(i) { tone(SCALE[i % 8] * 2, 0, .18, .035); },
+  crickets() { for (let k = 0; k < 4; k++) for (let i = 0; i < 4; i++) tone(4300 + k % 2 * 180, .2 + k * .55 + i * .055, .045, .022); },
+  hoot() { tone(392, .05, .28, .16, 'sine', 330); tone(392, .5, .55, .16, 'sine', 300); },
   whistle(len) { tone(420, 0, len, .07, 'sine', 1900); noise(0, len, .05, 900, 3200); },
   boom() { tone(120, 0, .7, .34, 'sine', 38); noise(0, .55, .3, 500, 90); for (let i = 0; i < 16; i++) noise(.35 + Math.random() * 1.3, .04, .07, 3500, 5200); },
   note(i) { tone([392, 523, 659, 784][i % 4], 0, .5, .16, 'triangle'); tone([392, 523, 659, 784][i % 4] * 2, .02, .3, .05); },

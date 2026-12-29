@@ -1,30 +1,29 @@
-/* A cheer for every right answer: clapping hands, balloons, fireworks, a rainbow, dancing stars. They take turns, so the next one is always a surprise.
-   A cheer never holds the lesson up and never gets in the way of a finger. */
+/* A small, clean cheer for every right answer: a ring of little gold stars opens around the thing the child just did, with a happy sound.
+   It stays outside the thing, so it never covers the child's work, and it never holds the lesson up or gets in the way of a finger. */
 import { node } from './stage.js';
 import { applaud } from './audio.js';
-import { burst, confetti, calm } from './fx.js';
 
-const pic = n => `<img src="assets/img/${n}.webp" alt="" draggable="false">`;
-const KINDS = {
-  hands: ['clap', box => { for (const side of ['l', 'r']) box.append(node('i', 'clapper ' + side, pic('clap'))); }],
-  balloons: ['yay', box => ['red', 'blue', 'yellow', 'green', 'pink', 'purple', 'orange'].forEach((c, i) => { const b = node('i', 'balloon', `<svg viewBox="0 0 60 100"><path d="M30 66Q22 80 30 98" stroke="#fff" stroke-width="2" fill="none"/><path d="M30 3C48 3 57 17 57 32C57 48 42 62 30 62C18 62 3 48 3 32C3 17 12 3 30 3zM25 68L30 60L35 68z" fill="${{ red: '#ff6b57', blue: '#3fa7f5', yellow: '#ffc93f', green: '#5cc04a', pink: '#f78bb8', purple: '#a873e8', orange: '#ff9f43' }[c]}" stroke="#0002" stroke-width="2"/><ellipse cx="20" cy="20" rx="6" ry="10" fill="#fff" opacity=".6" transform="rotate(20 20 20)"/></svg>`); b.style.cssText = `left:${6 + i * 13.500}%;animation-delay:${[0, .25, .1, .35, .05, .3, .15][i]}s`; box.append(b); })],
-  fireworks: ['hooray', box => { const r = box.getBoundingClientRect(); [[.2, .3], [.8, .26], [.5, .2], [.3, .55], [.72, .5]].forEach(([x, y], i) => setTimeout(() => box.isConnected && burst(r.left + r.width * x, r.top + r.height * y, { n: 40, power: 1.35, colours: [['#ffe46b', '#fff'], ['#ff8d7f', '#ffa6d0'], ['#8fd2ff', '#fff'], ['#a8ee8a', '#ffe46b'], ['#d6b1ff', '#fff']][i] }), i * 170)); }],
-  rainbow: ['clap', box => { box.append(node('i', 'bow', `<svg viewBox="0 0 200 104">${['#ff6b57', '#ff9f43', '#ffd93f', '#5cc04a', '#3fa7f5', '#a873e8'].map((c, i) => `<path pathLength="1" d="M${8 + i * 8} 102A${92 - i * 8} ${92 - i * 8} 0 0 1 ${192 - i * 8} 102" stroke="${c}" stroke-width="8.500" fill="none"/>`).join('')}</svg>`)); for (const side of ['l', 'r']) box.append(node('i', 'clapper ' + side, pic('clap'))); }],
-  stars: ['yay', box => { confetti(50); [0, 1, 2, 3, 4].forEach(i => { const e = node('i', 'dancer', pic('star')); e.style.cssText = `left:${10 + i * 20}%;animation-delay:${i * .09}s`; box.append(e); }); }]
-};
-const ORDER = Object.keys(KINDS); let turn = Math.random() * ORDER.length | 0, last = 0;
+const STAR = '<svg viewBox="0 0 40 40"><path d="M20 3l5 11 12 1.500-9 8.200 2.600 12L20 29.600 9.400 35.700 12 23.700 3 15.500 15 14z" fill="#ffcf33" stroke="#fff6d0" stroke-width="2.500" stroke-linejoin="round"/></svg>';
+const SOUNDS = ['yay', 'clap', 'hooray']; let turn = 0, last = 0;
 
-/** the big one, over the whole board. root: where to show it */
-export function cheer(root) {
+function ring(root, el, n) {
+  const b = root.getBoundingClientRect(), box = node('div', 'cheer'); box.setAttribute('aria-hidden', 'true');
+  const r = el?.isConnected ? el.getBoundingClientRect() : { left: b.left + b.width * .3, top: b.top + b.height * .3, width: b.width * .4, height: b.height * .4 };
+  box.style.cssText = `left:${r.left - b.left + r.width / 2}px;top:${r.top - b.top + r.height / 2}px`;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * 6.283 - 1.571, e = node('i', '', STAR), x = Math.cos(a) * r.width * .62, y = Math.sin(a) * r.height * .62;
+    e.style.cssText = `--x:${x}px;--y:${y}px;animation-delay:${i * .025}s`; box.append(e);
+  }
+  root.append(box); setTimeout(() => box.remove(), 1500);
+}
+/** the big one. el: what to cheer for; without it the ring opens in the middle of the board */
+export function cheer(root, el) {
   if (performance.now() - last < 1000) return; last = performance.now();
   root.querySelectorAll('.cheer').forEach(e => e.remove());
-  const [sound, show] = KINDS[ORDER[turn++ % ORDER.length]], box = node('div', 'cheer'); box.setAttribute('aria-hidden', 'true'); root.append(box); applaud(sound); 
-  if (calm) box.append(node('i', 'clapper r', pic('clap'))); else show(box);
-  setTimeout(() => box.remove(), 2300);
+  applaud(SOUNDS[turn++ % SOUNDS.length]); ring(root, el, 12);
 }
 /** a small one beside a thing: one of several right moves */
 export function clap(root, el) {
   if (!el || performance.now() - last < 450) return; last = performance.now() - 600;      /* a big cheer may still follow soon */
-  const r = el.getBoundingClientRect(), b = root.getBoundingClientRect(), e = node('i', 'clapper little', pic('clap')); e.setAttribute('aria-hidden', 'true');
-  e.style.left = Math.min(b.width * .93, r.right - b.left) + 'px'; e.style.top = Math.max(b.height * .1, r.top - b.top) + 'px'; root.append(e); applaud('small'); setTimeout(() => e.remove(), 1000);
+  applaud('small'); ring(root, el, 7);
 }

@@ -3,12 +3,14 @@
    waiting simply never continues, so a skipped activity can never disturb the next one. */
 import { speak, hear, hush, sfx, onTalk } from './audio.js';
 import { burstAt, calm } from './fx.js';
-import { shown } from './lines.js';
+import { shown, spoken, LINES, LINES_KN } from './lines.js';
 import { wipe } from './board.js';
 import { cheer, clap } from './cheers.js';
 import { backdrops } from './backdrops.js';
 
 const never = new Promise(() => {});
+/* the quiet after a teaching line, in ms: longer after a longer line */
+const grasp = text => Math.min(1000, 300 + (text || '').length * 14);
 export const node = (tag, cls, html) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -54,13 +56,15 @@ export class Stage {
   }
   end() {
     this.alive = false; clearInterval(this.timer);
-    if (this.behind) { const p = this.behind; p.classList.add('gone'); this.ui.host.classList.remove('outdoors'); setTimeout(() => p.remove(), 500); } hush(); this.offTalk(); this.hideHand();
+    this.ui.host.classList.remove('outdoors'); if (this.behind) { const p = this.behind; p.classList.add('gone'); setTimeout(() => p.remove(), 500); } hush(); this.offTalk(); this.hideHand();
     removeEventListener('pointerdown', this.touch, true); removeEventListener('keydown', this.touch, true);
   }
 
   /* ── time and voice ── */
   wait(ms) { return new Promise(r => setTimeout(r, ms)).then(() => this.alive ? 0 : never); }
-  say(id) { if (!this.alive) return never; if (id === 'again') id = ['again', 'again2', 'again3'][this.miss++ % 3]; return speak(id, shown(this.lesson.lines[id]), this.lesson.packs).then(v => this.alive ? v : never); }
+  /** Speaks a line. After a teaching line there is a quiet moment to take it in; cheers and numbers carry straight on. */
+  say(id) { if (!this.alive) return never; if (id === 'again') id = ['again', 'again2', 'again3'][this.miss++ % 3]; const line = this.lesson.lines[id];
+    return speak(id, shown(line), this.lesson.packs).then(async v => { if (v && !(id in LINES) && !(id in LINES_KN)) await this.wait(grasp(spoken(line))); return this.alive ? v : never; }); }
   /** plays a real recording, assets/sound/animals/<name>.mp3 */
   hear(name) { if (!this.alive) return never; return hear(name).then(v => this.alive ? v : never); }
   /** What the speaker button and the hints play. An activity about sounds sets `replay` to play its sound instead. */
@@ -108,14 +112,14 @@ export class Stage {
 /** the duster cleans the board */
   /** a colourful place over the board, until this activity ends */
   backdrop(name) { this.behind = node('div', 'backdrop', backdrops[name]); this.ui.board.append(this.behind); this.ui.host.classList.add('outdoors'); }
-  clear() { return wipe(this); }
+  clear() { if (!this.lesson.soft) return wipe(this); [...this.el.children].forEach(e => this.leave(e, 500)); return this.wait(450); }      /* a landscape fades; the board is wiped */
 
   /* ── answers ── */
-  /** a cheer over the whole board, and a small clap beside one thing */
-  cheer() { if (this.alive) cheer(this.root); }
+  /** a ring of stars around the thing that was done well, and a smaller one for one of several right moves */
+  cheer(e) { if (this.alive) cheer(this.root, e); }
   clap(e) { if (this.alive) clap(this.root, e); }
   /** right: chime, sparkles, a cheer, and the thing itself is happy */
-  right(e, quiet) { sfx.good(); this.cheer(); if (e) { burstAt(e); this.act(e, 'cheer', 700); } this.hints = 0; return quiet ? Promise.resolve() : this.praise(); }
+  right(e, quiet) { sfx.good(); this.cheer(e); if (e) { burstAt(e); this.act(e, 'cheer', 700); } this.hints = 0; return quiet ? Promise.resolve() : this.praise(); }
   /** not yet: a soft sound and a little shake, never a red cross */
   wrong(e) { this.tries++; sfx.soft(); if (e) this.act(e, 'no', 420); }
 

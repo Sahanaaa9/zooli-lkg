@@ -11,7 +11,7 @@ import argparse, asyncio, math, pathlib, sys, time
 from playwright.async_api import async_playwright
 
 ALL = ['counting', 'letter-a', 'colours', 'shapes', 'seed', 'kannada-a',
-       'listen', 'sequence', 'missing', 'memory', 'sort', 'odd', 'pattern']
+       'listen', 'sequence', 'missing', 'memory', 'sort', 'odd', 'pattern', 'day-night']
 LOOK = """() => {
   const p = document.getElementById('classroom').player, s = p?.stage; if (!s) return null;
   const mid = e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width, r.height]; };
@@ -28,7 +28,7 @@ LOOK = """() => {
   const [a, b] = [].concat(h); if (!ok(a)) return { ...out, kind: 'wait' };
   const hit = document.elementFromPoint(...mid(a).slice(0, 2)), free = !!hit && (a === hit || a.contains(hit) || hit.closest('.it') === a || a.tagName === 'line');
   const bowl = a.classList.contains('bowl') && a.style.touchAction === 'none';
-  const wrong = [...s.el.querySelectorAll('button.it')].filter(e => e !== a && ok(e) && !e.classList.contains('dim') && e.onclick && !e.classList.contains('go') && !(s.asked === 'find' && e.dataset.l === 'A')).map(mid);
+  const wrong = [...s.el.querySelectorAll('button.it')].filter(e => e !== a && ok(e) && !e.classList.contains('dim') && e.onclick && !e.matches('.go, .playbtn') && !(s.asked === 'find' && e.dataset.l === 'A')).map(mid);
   const other = b && [...s.el.querySelectorAll('button.it')].find(e => e !== a && e !== b && ok(e) && !e.classList.contains('drag') && !e.dataset.full && e.getBoundingClientRect().width > 20 && e.style.visibility !== 'hidden');
   const r = mid(a);
   return { ...out, kind: bowl ? 'stir' : b ? 'drag' : 'tap', at: r, to: b && mid(b), other: other && mid(other), free, wrong, label: a.getAttribute('aria-label'), off: r[0] < 0 || r[1] < 0 || r[0] > innerWidth || r[1] > innerHeight };
@@ -41,7 +41,7 @@ async def play(b, lesson, o):
     pg = await c.new_page(); errors, notes = [], []
     pg.on('pageerror', lambda e: errors.append(str(e))); pg.on('response', lambda r: r.status > 399 and errors.append(f'{r.status} {r.url}'))
     pg.on('console', lambda m: m.type == 'error' and errors.append(m.text))
-    await pg.goto(f'{o.url}/?lesson={lesson}&fresh')
+    await pg.goto(f'{o.url}/?lesson={lesson}&fresh' + (f'&step={o.step}' if o.step else ''))
     cdp = await c.new_cdp_session(pg)
 
     async def finger(pts, gap=8):
@@ -61,7 +61,7 @@ async def play(b, lesson, o):
         s = await pg.evaluate(LOOK)
         if s and s['step'] != step:
             print(f'  {lesson} {s["step"]} at {time.time() - t0:.0f}s', flush=True); step = s['step']; last = time.time()
-            if s['done']: break
+            if s['done'] or o.step and step >= o.step: break
         if time.time() - last > 150:
             errors.append(f'stuck in activity {step + 1}: {s}'); break
         k = s and s['kind']
@@ -92,6 +92,7 @@ async def play(b, lesson, o):
             x, y, w, h = s['at']; n = 13; await finger([(x - w * .47 + w * .94 * (i if j % 2 == 0 else 14 - i) / 14, y - h * .47 + h * .94 * j / n) for j in range(n + 1) for i in range(15)], 3)
         await pg.wait_for_timeout(450)
     await pg.wait_for_timeout(900)
+    if o.step: await c.close(); print('FAIL' if errors else 'ok  ', lesson, 'activity', o.step, o.size, f'{time.time() - t0:.0f}s', *dict.fromkeys(errors), *sorted(set(notes)), sep='\n     '); return not errors
     saved = await pg.evaluate("JSON.parse(localStorage.getItem('zooli.classroom.v1')).lessons")
     if not saved.get(lesson, {}).get('done'): errors.append('completion was not saved')
     await pg.wait_for_timeout(2500)
@@ -103,7 +104,7 @@ async def play(b, lesson, o):
 
 async def main():
     a = argparse.ArgumentParser(); a.add_argument('lessons', nargs='*'); a.add_argument('--size', default='1280x720'); a.add_argument('--touch', action='store_true'); a.add_argument('--wrong', action='store_true')
-    a.add_argument('--shots'); a.add_argument('--chrome'); a.add_argument('--url', default='http://localhost:8095'); o = a.parse_args()
+    a.add_argument('--step', type=int, help='play one activity only'); a.add_argument('--shots'); a.add_argument('--chrome'); a.add_argument('--url', default='http://localhost:8095'); o = a.parse_args()
     if o.shots: pathlib.Path(o.shots).mkdir(parents=True, exist_ok=True)
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=o.chrome)

@@ -28,11 +28,11 @@ async function lesson(s) {
   colour(s, k); s.sfx.magic(); s.act(k, 'cheer', 800); await s.say('qb580fa1'); s.act(a, 'jump'); await s.say(SAY.ಅ); await s.praise();
 }
 async function write(s) {
-  s.ask('qebfbafe'); for (const faint of [false, true]) { const t = await trace(s, { carry: faint ? 'butterfly' : 'bee', d: A_STROKES, box: '-10 -4 118 108', w: 8, tol: 13, size: 74, at: [50, 57, 50, 50], ink: faint ? INK.blue : INK.red, faint }); s.act(t, 'cheer', 800); s.right(t, true); await s.say(SAY.ಅ); if (faint) await s.praise(); s.leave(t); await s.wait(300); }
+  s.ask('qebfbafe'); for (const faint of [false, true]) { const t = await trace(s, { d: A_STROKES, box: '-10 -4 118 108', w: 8, tol: 13, size: 74, at: [50, 57, 50, 50], ink: faint ? INK.blue : INK.red, faint }); s.act(t, 'cheer', 800); s.right(t, true); await s.say(SAY.ಅ); if (faint) await s.praise(); s.leave(t); await s.wait(300); }
 }
 /* the child writes ಅ alone */
 async function alone(s) {
-  for (const c of [INK.red, INK.green]) { s.asked = SAY.ಅ; s.ui.caption('ಅ ಬರೆ!'); s.say(SAY.ಅ); const e = await practise(s, { d: A_STROKES, not: [['M50 6A44 44 0 1 1 49.900 6']], close: .055, colour: c, ms: 3200 }); s.right(e, true); await s.say(SAY.ಅ); await s.praise(); await s.clear(); }
+  for (const c of [INK.red, INK.green]) { s.asked = SAY.ಅ; s.ui.caption('ಅ ಬರೆ!'); s.say(SAY.ಅ); const e = await practise(s, { d: A_STROKES, not: [['M50 6A44 44 0 1 1 49.900 6']], colour: c, ms: 3200 }); s.right(e, true); await s.say(SAY.ಅ); await s.praise(); await s.clear(); }
 }
 async function beads(s) {
   await document.fonts.load('800 100px "Baloo Tamma 2"', 'ಅ').catch(() => {}); const C = Object.values(INK), letter = (g, N, fill, edge) => { g.font = `800 ${N * .92}px "Baloo Tamma 2"`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const m = g.measureText('ಅ'), y = N / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2; g.lineJoin = 'round'; if (edge) { g.lineWidth = N * .035; g.strokeStyle = edge; g.strokeText('ಅ', N / 2, y); } g.fillStyle = fill; g.fillText('ಅ', N / 2, y); };

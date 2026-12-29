@@ -18,11 +18,11 @@ OUT = ROOT / 'assets/voice'
 MODEL = pathlib.Path(sys.argv[1])
 ONLY = {a.split('.')[0] for a in sys.argv[2:]}
 LINES = {a for a in sys.argv[2:] if '.' in a}      # e.g. shared.yes2: record this line only, keep the rest
-SOUND, BOUNCE, LIVELY, SPEED = 3, 4, 1.3, 1.0   # 3 = af_heart, 4 = af_jessica; a higher LIVELY gives bigger ups and downs, but 1.5 starts to blur word endings
+SOUND, BOUNCE, LIVELY = 3, 4, 1.3   # 3 = af_heart, 4 = af_jessica; a higher LIVELY gives bigger ups and downs, but 1.5 starts to blur word endings
 # words the model's dictionary lacks, or says wrongly. "a" is the little word; "ay" is the letter A
-SAY = {'a': 'ɐ', 'ay': 'ˈ A', "that's": 'ð ˈ æ t s', 'carrots': 'k ˈ æ ɹ ə t s', 'carrot': 'k ˈ æ ɹ ə t', 'wants': 'w ˈ ɑ n t s', 'frogs': 'f ɹ ˈ ɑ ɡ z',
+SAY = {'a': 'ɐ', 'footballs': 'f ˈ ʊ t b ˌ ɔ l z', 'ay': 'ˈ A', "that's": 'ð ˈ æ t s', 'carrots': 'k ˈ æ ɹ ə t s', 'carrot': 'k ˈ æ ɹ ə t', 'wants': 'w ˈ ɑ n t s', 'frogs': 'f ɹ ˈ ɑ ɡ z',
        'ladybirds': 'l ˈ A d i b ˌ ɜ ɹ d z', 'begins': 'b ə ɡ ˈ ɪ n z', 'wheee': 'w ˈ i ː', 'hoo': 'h ˈ u', 'hee': 'h ˈ i', 'choo': 'ʧ ˈ u', 'splish': 's p l ˈ ɪ ʃ',
-       'doo': 'd ˈ u', 'makes': 'm ˌ A k s', 'remembered': 'ɹ ə m ˈ ɛ m b ə ɹ d', 'visits': 'v ˈ ɪ z ə t s', 'baskets': 'b ˈ æ s k ə t s', 'animals': 'ˈ æ n ə m ᵊ l z', 'patterns': 'p ˈ æ ɾ ə ɹ n z'}
+       'fireflies': 'f ˈ I ə ɹ f l ˌ I z', 'doo': 'd ˈ u', 'makes': 'm ˌ A k s', 'remembered': 'ɹ ə m ˈ ɛ m b ə ɹ d', 'visits': 'v ˈ ɪ z ə t s', 'baskets': 'b ˈ æ s k ə t s', 'animals': 'ˈ æ n ə m ᵊ l z', 'patterns': 'p ˈ æ ɾ ə ɹ n z'}
 
 
 def lexicon():
@@ -41,6 +41,26 @@ def voice():
     f = pathlib.Path(tempfile.mkdtemp()) / 'voices.bin'
     v.tofile(f)
     return f
+
+
+TEACH, CHEER, PAUSE = .87, 1.0, .28   # speeds: lessons are told slowly, the cheers in shared.json stay quick; seconds added at each full stop and comma
+
+
+def breathe(x, rate):
+    """Makes every little silence inside a line longer, so that each idea can sink in."""
+    n = int(.01 * rate)
+    quiet = np.array([np.abs(x[i:i + n]).max() < .012 for i in range(0, len(x), n)])
+    out, last, i = [], 0, 0
+    while i < len(quiet):
+        j = i
+        while j < len(quiet) and quiet[j]:
+            j += 1
+        if j - i >= 13 and i > 0 and j < len(quiet):
+            cut = (i + j) // 2 * n
+            out += [x[last:cut], np.zeros(int(PAUSE * rate), x.dtype)]
+            last = cut
+        i = max(j, i + 1)
+    return np.concatenate(out + [x[last:]])
 
 
 def mp3(x, rate):
@@ -71,8 +91,9 @@ def english():
             t = re.sub(r'\bA\b(?=[.!?,]| again| is for| into| things)', 'Ay', text)
             t = re.sub(r'\.(?=\s|$)', '!', t)      # an exclamation mark lifts the voice
             short = len(t.split()) < 3      # single words: the clear voice alone, a touch slower
-            a = tts.generate(t, sid=SOUND if short else 0, speed=.94 if short else SPEED)
-            pack[key] = mp3(np.array(a.samples), a.sample_rate)
+            a = tts.generate(t, sid=SOUND if short else 0, speed=CHEER if name == 'shared' and not short else TEACH)
+            x = np.array(a.samples)
+            pack[key] = mp3(x if name == 'shared' else breathe(x, a.sample_rate), a.sample_rate)
         (OUT / f'{name}.json').write_text(json.dumps(pack))
         print(name, len(pack), 'lines')
 

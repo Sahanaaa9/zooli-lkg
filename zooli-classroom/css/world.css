@@ -1,0 +1,38 @@
+/* the landscape that turns from day to night (js/world.js), for the Day and Night Adventure */
+.world { --night: 0; --dusk: 0; }
+.it.whole { left: 0; top: 0; width: 100%; height: 100%; transform: none; pointer-events: none; }
+.whole > .act > .in { inset: calc(var(--u) * -.4) calc(var(--u) * -1.9) calc(var(--u) * -.9); border-radius: calc(var(--u) * 3.4); overflow: hidden; }
+.whole svg { pointer-events: none; }
+.sky, .skies .in > svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.sky.day { background: linear-gradient(#3fb6fb, #9fe0ff 50%, #eafaff 78%); }
+.sky.dusk { background: linear-gradient(#5a4aa8, #c763a0 30%, #ff8b63 50%, #ffd27c 72%); opacity: var(--dusk); }
+.sky.dark { background: linear-gradient(#111a55, #2c3b96 50%, #5a6fd0 80%); opacity: var(--night); }
+.dots { opacity: var(--night); } .dots .tw { animation: starry 2.6s infinite; } @keyframes starry { 50% { opacity: .25; } }
+.clouds { opacity: calc(.95 - .75 * var(--night)); } .drifting { animation: drifting 50s infinite alternate ease-in-out; } @keyframes drifting { from { transform: translateX(-70px); } to { transform: translateX(110px); } }
+.land { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; } .land svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.glowing { opacity: calc(.3 * var(--dusk)); } .shade { opacity: calc(.6 * var(--night)); }
+.dims .in > img { filter: brightness(calc(1 - .48 * var(--night))) saturate(calc(1 - .25 * var(--night))) !important; }
+.late { --night: 1; }
+.lit { position: absolute; width: 15%; aspect-ratio: 1; margin: -7.5%; border-radius: 50%; background: radial-gradient(#fff2a0, #ffcf4acc 40%, #ffcf4a00 72%); opacity: var(--night); }
+/* half day, half night */
+.skies.split .dark, .skies.split .dots, .land.split .shade { --night: 1; -webkit-mask: linear-gradient(90deg, #0000 43%, #000 57%); mask: linear-gradient(90deg, #0000 43%, #000 57%); }
+.land.split .shade { opacity: .6; }
+.light .in > img { filter: drop-shadow(0 0 calc(var(--u) * 3) #ffe27a) !important; } .light.moon .in > img { filter: drop-shadow(0 0 calc(var(--u) * 2.4) #cfdcff) !important; }
+.path { opacity: .85; transition: opacity .5s; } .path svg { width: 100%; height: 100%; }
+.unlit .in > img { filter: brightness(.5) saturate(.3) !important; } .unlit .in { opacity: .8; } .it .in { transition: opacity .4s; }
+/* places to bring things to */
+.zone .in { border-radius: calc(var(--u) * 5); transition: background .2s; } .zone.over .in { background: #ffffff40; } .zone.glow .in { filter: none; background: #fff36b38; }
+.blinks { transform-box: fill-box; transform-origin: center; animation: blinks 4s infinite; } @keyframes blinks { 0%, 92%, 100% { transform: none; } 96% { transform: scaleY(.08); } }
+.lamp { transform-box: fill-box; transform-origin: center; animation: lamp 1.8s infinite ease-in-out; } @keyframes lamp { 50% { transform: scale(.72); opacity: .5; } }
+/* painted cards of what we do, pegged under the sun and the moon */
+.card4 .in > img { width: 100%; height: 100%; border-radius: calc(var(--u) * 3); border: calc(var(--u) * 1) solid #fffdf5; background: #fffdf5; box-shadow: 0 calc(var(--u) * .7) calc(var(--u) * 1.4) #0004; filter: none; }
+.card4 .in > img[src*=school], .card4 .in > img[src*=lamp] { padding: 7%; background: #dff3ff; } .card4 .in > img[src*=lamp] { background: #3c4b9c; }
+.card4 { transition: opacity .3s; }
+.peg::after { content: ""; position: absolute; left: 50%; top: calc(var(--u) * -1.4); width: calc(var(--u) * 1.6); height: calc(var(--u) * 4); margin-left: calc(var(--u) * -.8); border-radius: calc(var(--u) * .6); background: #e0a45c; box-shadow: 0 1px 2px #0005; }
+/* the clouds that hide the picture */
+.bank { position: absolute; top: 0; bottom: 0; width: 62%; transition: transform 1.2s cubic-bezier(.4, 0, .3, 1); } .bank svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 calc(var(--u) * 1.5) #5a8fc455); }
+.bank.l { left: 0; transform: translateX(-112%); } .bank.r { right: 0; transform: translateX(112%) scaleX(-1); }
+.shut .bank.l { transform: none; } .shut .bank.r { transform: scaleX(-1); }
+@media (orientation: portrait) { .bank { width: 94%; } }
+@media (prefers-reduced-motion: reduce) { .drifting, .dots .tw, .blinks, .lamp { animation: none; } .bank { transition: none; } }
+.dims { pointer-events: none; }

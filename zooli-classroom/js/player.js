@@ -54,10 +54,12 @@ export class Player {
     while (this.open && me === this.runId && this.at < this.lesson.steps.length) {
       this.stage?.end(); this.stage?.el.remove(); this.caption(''); this.showDots();
       const s = this.stage = new Stage(this.play, this.lesson, this);
-      /* when a lesson reopens in the middle, one tap wakes the sound first */
-      if (this.at > 0 && !this.woken) await this.carryOn(s);
+      /* the page opens on the play button; that tap also wakes the sound */
+      if (!this.woken) await this.playFirst(s);
       this.woken = true;
-      await this.lesson.steps[this.at](s);
+      const done = this.lesson.steps[this.at](s);
+      if (this.at === 0 && s.asked === 'open' && this.lesson.lines.open) s.say('open');      // the hello
+      await done;
       if (me !== this.runId) return;
       s.help(null);
       const p = read(this.lesson.id);
@@ -69,7 +71,7 @@ export class Player {
     }
     if (this.open && me === this.runId) this.finish();
   }
-  carryOn(s) {
+  playFirst(s) {
     return new Promise(go => {
       const b = s.put(playButton(), { at: [50, 53], w: 44, cls: 'playbtn beat', label: 'Play', tap: async () => { b.onclick = null; sfx.pop(); s.sparkle(b); s.leave(b); await s.wait(350); go(); } });
       s.help(() => b);
