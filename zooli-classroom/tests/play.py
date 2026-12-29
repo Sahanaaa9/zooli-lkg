@@ -11,7 +11,7 @@ import argparse, asyncio, math, pathlib, sys, time
 from playwright.async_api import async_playwright
 
 ALL = ['counting', 'letter-a', 'colours', 'shapes', 'seed', 'kannada-a',
-       'listen', 'sequence', 'missing', 'memory', 'sort', 'odd', 'pattern', 'day-night']
+       'listen', 'sequence', 'missing', 'memory', 'sort', 'odd', 'pattern', 'day-night', 'zoo', 'move-count', 'detective', 'little-cloud', 'shopkeeper']
 LOOK = """() => {
   const p = document.getElementById('classroom').player, s = p?.stage; if (!s) return null;
   const mid = e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width, r.height]; };
@@ -57,12 +57,14 @@ async def play(b, lesson, o):
 
     async def tap(x, y): await (pg.touchscreen.tap(x, y) if o.touch else pg.mouse.click(x, y))
     t0 = last = time.time(); step = -1; turn = 0; missed = set()
+    asked = ''
     while True:
         s = await pg.evaluate(LOOK)
+        if s and s['asked'] != asked: asked = s['asked']; last = time.time()
         if s and s['step'] != step:
             print(f'  {lesson} {s["step"]} at {time.time() - t0:.0f}s', flush=True); step = s['step']; last = time.time()
             if s['done'] or o.step and step >= o.step: break
-        if time.time() - last > 150:
+        if time.time() - last > (80 if o.step else 150):
             errors.append(f'stuck in activity {step + 1}: {s}'); break
         k = s and s['kind']
         if not s or k == 'wait': await pg.wait_for_timeout(150); continue

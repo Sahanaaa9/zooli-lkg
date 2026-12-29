@@ -1,8 +1,8 @@
 # Zooli Classroom
 
-The teaching part of Zooli on its own, for ages 3 to 6. The class, subject and chapter are already chosen: it opens on the lesson introduction and ends when the lesson is complete. There is no login, home page or menu, and no teaching character.
+The teaching part of Zooli on its own, for ages 3 to 6. The class, subject and chapter are already chosen: it opens on the lesson introduction and ends when the lesson is complete. It opens on a picture menu; the first tile holds the blackboard lessons, the others are different ways of learning. There is no login.
 
-Everything is taught on a blackboard. A piece of chalk writes and draws while a voice explains; then a few snapshots come alive, the child plays with the idea, traces, writes alone, and tries the idea out on the same board. A duster wipes it clean for the next activity.
+The first thirteen lessons are taught on a blackboard, without a teaching character. A piece of chalk writes and draws while a voice explains; then a few snapshots come alive, the child plays with the idea, traces, writes alone, and tries the idea out on the same board. A duster wipes it clean for the next activity.
 
 This folder is independent. It uses nothing outside itself, and nothing outside it was changed.
 
@@ -15,8 +15,8 @@ It has to be opened through one of these, not by double-clicking `index.html`, b
 
 | Address | Opens |
 |---|---|
-| `/` | the unfinished lesson, or Counting. When the first six are done, the first new lesson |
-| `/?lesson=letter-a` | one lesson (`counting`, `letter-a`, `colours`, `shapes`, `seed`, `kannada-a`, `listen`, `sequence`, `missing`, `memory`, `sort`, `odd`, `pattern`) |
+| `/` | the picture menu. A lesson that was not finished carries on where the child stopped |
+| `/?lesson=letter-a` | one lesson (`counting`, `letter-a`, `colours`, `shapes`, `seed`, `kannada-a`, `listen`, `sequence`, `missing`, `memory`, `sort`, `odd`, `pattern`, `day-night`, `zoo`, `move-count`, `detective`, `little-cloud`, `shopkeeper`) |
 | `/?lesson=seed&step=4` | one activity of a lesson |
 | `/?lesson=seed&fresh` | a lesson from its beginning |
 
@@ -45,6 +45,22 @@ Then seven more, each with its own colour of board. Every one goes: introduction
 | Odd one out | a circle of fruits, and a bus | the hand thinks aloud | four groups, a little harder each time | who may join the circle? | open the windows and decide |
 | What comes next? | tap out a pattern like a song | the hand finds the next one | colours, shapes, things; AB, ABC, AAB | grow a caterpillar, then make your own | gaps in the middle |
 
+**Day and Night Adventure** (`day-night`) happens in one landscape whose sky, light and shadows really change: meet the sun and the moon; pull the sun across the sky and bring out the night; who wakes up by day, who by night; what do we do, and when; a memory game with clouds that hide the picture.
+
+### Five other ways of learning
+
+Each way is an engine in `js/ways/` that knows nothing about one topic, and one lesson that shows it. Each has its own frame, colours and kind of play.
+
+| Way | Engine | Demonstration | What the child does | What it teaches |
+|---|---|---|---|---|
+| Virtual field trip | `trip.js` | A visit to the zoo | drives there, looks around a wide place, plays with and photographs six animals, goes on three missions, picks a favourite in the album | animals, their sounds, food and homes |
+| Movement | `move.js` | Move and count | stands up and copies a dancing child; no camera, a green tick says "done", a blue arrow shows it again | counting to 5, the sound of B, left, right, up, down |
+| Mystery | `mystery.js` | The animal detective | magnifying glass over shadows, clue cards opened one by one with a guess allowed any time, footprints to follow | animals, fruits (colour, shape, taste), letter B |
+| Story | `story.js` | The little cloud | warms the sea, guides the cloud, chooses where it rains (the next page remembers) | how rain happens, what plants need |
+| Roleplay | `role.js` | Little Shopkeeper | opens a shop, fills the crates, serves three customers who speak, takes their coins | counting, fruits and vegetables, buying and selling |
+
+To use a way for another topic, copy its lesson file and change the data: `zoo.js` lists its places, animals and missions; `detective.js` its clues and suspects; `shopkeeper.js` its goods and customers; `move-count.js` its numbers, letter and words. A story is a list of pages. A line id that ends in `@girl`, `@boy`, `@man`, `@woman` or `@gran` is recorded in that voice.
+
 There are no timers. Each finished lesson wins a surprise sticker; the first six lessons share one page of stickers and the seven later ones another.
 
 When a child writes alone, the drawing may be big, small or crooked; common ways to write a number are all accepted, and it gets kinder after each miss. If it looks like something else, the chalk shows once more how it goes. After three tries a faint letter stays on the board to write over.
@@ -66,6 +82,9 @@ js/snapshots.js         photos that come alive after the teaching; their movemen
 js/play-fireworks.js    the firework painter
 js/backdrops.js         the night sky behind it; css/create.css holds the look of both
 js/cheers.js            a ring of small stars around every right answer
+js/home.js              the picture menu
+js/ways/, css/ways.css  the five other ways of learning; common.js holds what they share
+js/world.js             the landscape that turns from day to night
 js/lessons/             one file per lesson; index.js lists them
 js/art.js, fx.js        drawn shapes and plants; sparkles and confetti
 js/audio.js, lines.js   voice, sounds, music; shared praise

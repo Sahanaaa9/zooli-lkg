@@ -22,7 +22,7 @@ SOUND, BOUNCE, LIVELY = 3, 4, 1.3   # 3 = af_heart, 4 = af_jessica; a higher LIV
 # words the model's dictionary lacks, or says wrongly. "a" is the little word; "ay" is the letter A
 SAY = {'a': 'ɐ', 'footballs': 'f ˈ ʊ t b ˌ ɔ l z', 'ay': 'ˈ A', "that's": 'ð ˈ æ t s', 'carrots': 'k ˈ æ ɹ ə t s', 'carrot': 'k ˈ æ ɹ ə t', 'wants': 'w ˈ ɑ n t s', 'frogs': 'f ɹ ˈ ɑ ɡ z',
        'ladybirds': 'l ˈ A d i b ˌ ɜ ɹ d z', 'begins': 'b ə ɡ ˈ ɪ n z', 'wheee': 'w ˈ i ː', 'hoo': 'h ˈ u', 'hee': 'h ˈ i', 'choo': 'ʧ ˈ u', 'splish': 's p l ˈ ɪ ʃ',
-       'fireflies': 'f ˈ I ə ɹ f l ˌ I z', 'doo': 'd ˈ u', 'makes': 'm ˌ A k s', 'remembered': 'ɹ ə m ˈ ɛ m b ə ɹ d', 'visits': 'v ˈ ɪ z ə t s', 'baskets': 'b ˈ æ s k ə t s', 'animals': 'ˈ æ n ə m ᵊ l z', 'patterns': 'p ˈ æ ɾ ə ɹ n z'}
+       'fireflies': 'f ˈ I ə ɹ f l ˌ I z', "what's": 'w ˈ ʌ t s', 'footprints': 'f ˈ ʊ t p ɹ ˌ ɪ n t s', 'gets': 'ɡ ˈ ɛ t s', 'pitter': 'p ˈ ɪ ɾ ə ɹ', 'vegetables': 'v ˈ ɛ ʤ t ə b ə l z', 'stomps': 's t ˈ ɑ m p s', 'buh': 'b ˈ ʌ', 'arrows': 'ˈ ɛ ɹ O z', 'washes': 'w ˈ ɔ ʃ ᵻ z', 'peacocks': 'p ˈ i k ˌ ɑ k s', 'doo': 'd ˈ u', 'makes': 'm ˌ A k s', 'remembered': 'ɹ ə m ˈ ɛ m b ə ɹ d', 'visits': 'v ˈ ɪ z ə t s', 'baskets': 'b ˈ æ s k ə t s', 'animals': 'ˈ æ n ə m ᵊ l z', 'patterns': 'p ˈ æ ɾ ə ɹ n z'}
 
 
 def lexicon():
@@ -43,6 +43,8 @@ def voice():
     return f
 
 
+# characters: a line id that ends in @man, for example 'thanks@man', is spoken by that voice
+PEOPLE = {'girl': 9, 'boy': 18, 'man': 16, 'woman': 5, 'gran': 21}
 TEACH, CHEER, PAUSE = .87, 1.0, .28   # speeds: lessons are told slowly, the cheers in shared.json stay quick; seconds added at each full stop and comma
 
 
@@ -90,8 +92,9 @@ def english():
             # the letter's name, not the little word "a"
             t = re.sub(r'\bA\b(?=[.!?,]| again| is for| into| things)', 'Ay', text)
             t = re.sub(r'\.(?=\s|$)', '!', t)      # an exclamation mark lifts the voice
+            who = PEOPLE.get(key.partition('@')[2])      # a character in the lesson speaks
             short = len(t.split()) < 3      # single words: the clear voice alone, a touch slower
-            a = tts.generate(t, sid=SOUND if short else 0, speed=CHEER if name == 'shared' and not short else TEACH)
+            a = tts.generate(t, sid=who if who is not None else SOUND if short else 0, speed=CHEER if name == 'shared' and not short else TEACH)
             x = np.array(a.samples)
             pack[key] = mp3(x if name == 'shared' else breathe(x, a.sample_rate), a.sample_rate)
         (OUT / f'{name}.json').write_text(json.dumps(pack))

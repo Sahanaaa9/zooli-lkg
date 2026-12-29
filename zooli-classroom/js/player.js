@@ -9,6 +9,7 @@ import { grownUps } from './grownups.js';
 const ICON = {
   hear: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zm12.500-1.500v9a5 5 0 0 0 0-9zm0-4.500v2.500a7 7 0 0 1 0 13V21a9.500 9.500 0 0 0 0-18z"/></svg>',
   music: '<svg viewBox="0 0 24 24"><path d="M9 4v10.300A4 4 0 1 0 11.500 18V8.500l7-1.700v5.500a4 4 0 1 0 2.500 3.700V1.500z"/><path class="slash" d="M3 3l18 18" stroke-width="3" stroke-linecap="round"/></svg>',
+  house: '<svg viewBox="0 0 24 24"><path d="M12 2.500 1.500 12H5v9h5.500v-6h3v6H19v-9h3.500z"/></svg>',
   again: '<svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-7.700 5.800l2.900.8A5 5 0 1 0 12 7v3.500L6 5.800 12 1z"/></svg>'
 };
 
@@ -16,7 +17,7 @@ export class Player {
   /** opts: all (every lesson, for the stickers), onProgress(p), onComplete(p), nextLesson (id or null), openLesson(id) */
   constructor(host, lesson, opts = {}) {
     Object.assign(this, { host, lesson, opts, at: 0, open: true });
-    host.innerHTML = ''; host.className = `lesson ${lesson.id}`; host.lang = lesson.lang || 'en';
+    host.innerHTML = ''; host.className = `lesson ${lesson.id}${lesson.way ? ` way way-${lesson.way}` : ''}`; host.lang = lesson.lang || 'en';
     this.board = node('div', 'board', lesson.scene || '');
     /* the wooden frame and the wall lie over the board, so nothing drawn can spill out of it */
     this.frame = node('div', 'frame', '<div class="ledge"><i></i><i></i><i></i><i></i><b></b></div>');
@@ -27,6 +28,7 @@ export class Player {
     this.tune.classList.toggle('off', !settings.music); this.hear.hidden = true;
     this.play = node('div', 'play');
     host.append(this.board, this.play, this.frame, this.cap, this.dots, this.hear, this.tune); mountFx(host);
+    if (opts.home) { const h = this.button('house', 'All the ways to learn', () => { wake(); sfx.tap(); opts.home(); }); host.append(h); }
     this.dots.append(...lesson.steps.map(() => node('i')));
     grownUps(this);
     const first = () => { wake(); setMusic(settings.music); };

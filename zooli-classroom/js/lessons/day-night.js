@@ -104,7 +104,7 @@ async function doing(s) {
 /* 5 · look as long as you like; then clouds roll in. After a miss they open once more for a peek */
 async function remember(s) {
   for (const [round, r] of [{ t: 0, sky: 'sun', in: ['butterfly', 'rabbit'], out: ['owl'] }, { t: 1, sky: 'moon', in: ['owl', 'firefly'], out: ['bat', 'butterfly'] }].entries()) {
-    const w = world(s, { t: r.t }), light = w.light(r.sky, { at: [50, 23, 50, 20], w: 32 }), AT = { butterfly: [32, 40, 26, 42], rabbit: [58, 76, 56, 80], owl: [84, 46, 78, 47], firefly: [36, 58, 30, 45] };
+    const w = world(s, { t: r.t }), light = w.light(r.sky, { at: [50, 30, 50, 25], w: 32 }), AT = { butterfly: [32, 40, 26, 42], rabbit: [58, 76, 56, 80], owl: [84, 46, 78, 47], firefly: [36, 58, 30, 45] };
     const seen = [light, ...r.in.map((k, i) => s.put(look(k), { at: AT[k], w: 25, z: 4, idle: 'bob', delay: 300 + i * 200, button: true, label: k }))]; if (round) for (const at of [[22, 18, 18, 14], [76, 16, 82, 14]]) seen.push(s.put('star', { at, w: 12, z: 1, idle: 'float' }));
     seen.slice(0, 3).forEach((e, i) => e.onclick = () => { s.act(e, 'jump'); s.sparkle(e, { n: 10 }); s.say('w_' + [r.sky, ...r.in][i]); });
     const clouds = curtain(s); if (round) s.sfx.crickets(); s.ask(round ? 'look2' : 'look');

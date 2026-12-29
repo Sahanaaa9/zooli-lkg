@@ -15,7 +15,13 @@ import odd from './odd.js';
 import pattern from './pattern.js';
 /* an adventure in a landscape instead of on the board */
 import dayNight from './day-night.js';
+/* five other ways of learning, one demonstration of each; the engines are in js/ways */
+import zoo from './zoo.js';
+import moveCount from './move-count.js';
+import detective from './detective.js';
+import littleCloud from './little-cloud.js';
+import shopkeeper from './shopkeeper.js';
 
 export const LESSONS = Object.fromEntries([counting, letterA, colours, shapes, seed, kannadaA,
-  listen, sequence, missing, memory, sort, odd, pattern, dayNight].map(l => [l.id, l]));
+  listen, sequence, missing, memory, sort, odd, pattern, dayNight, zoo, moveCount, detective, littleCloud, shopkeeper].map(l => [l.id, l]));
 export const ORDER = Object.keys(LESSONS);

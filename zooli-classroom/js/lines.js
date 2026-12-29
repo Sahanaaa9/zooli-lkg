@@ -9,6 +9,7 @@ export const LINES = {
   watch: "Good try! Watch the chalk, then it's your turn again!",
   fin: 'Hooray! Hooray! You finished the whole lesson! You are a superstar!',
   gift: ['Tap your surprise!', 'Ooh! There is a surprise for you! What could it be? Tap it!'], got: 'Wow! Look! A new sticker for your blackboard!',
+  pick: ['How shall we learn today?', 'Hello, hello! How shall we learn today? Tap a picture!'],
   resume: 'Yay, you are back! Tap to play!'
 };
 export const PRAISE = ['yes1', 'yes2', 'yes3', 'yes4', 'yes5', 'yes6', 'yes7', 'yes8'];
