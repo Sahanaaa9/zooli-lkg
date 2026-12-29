@@ -3,15 +3,16 @@
    There is no blackboard here: every activity is one full-colour landscape whose sky, light and shadows really change (js/world.js). */
 import { shuffle } from '../stage.js';
 import { choose, dragAll, tick } from '../moves.js';
+import { haul, sweep } from '../ways/common.js';
 import { world, arc, curtain, pane, owl, firefly } from '../world.js';
 import { LINES, PRAISE } from '../lines.js';
 
 const lines = {
   ...LINES,
-  open: ['Tap the sun!', 'Hello, hello! Someone is hiding behind the hill! Tap, and wake them up!'],
-  sun1: 'The sun! Good morning, sun!', sun2: 'The sun is big and bright. When the sun shines, it is day!', sun3: ['Tap the sun!', 'Tap the sun again, and wake up the flowers!'], sun4: 'Wow! The flowers love the sun!',
-  bye: 'The sun is going down. Bye bye, sun!', moon0: ['Tap the moon!', 'Ooh! Now it is dark. Who is hiding now? Tap!'], moon1: 'The moon! Good evening, moon!', moon2: 'The moon glows softly. When the sky is dark, it is night!',
-  stars: ['Tap the stars!', 'The stars are sleeping. Tap them, and light them up!'], star: 'A star!', all: 'Sun in the day! Moon and stars at night!',
+  open: ['Pull up the sun!', 'Hello, hello! Someone is hiding behind the hill! Pull them up into the sky!'],
+  sun1: 'The sun! Good morning, sun!', sun2: 'The sun is big and bright. When the sun shines, it is day!', sun4: 'Wow! The flowers love the sun!',
+  bye: 'The sun is going down. Bye bye, sun!', moon0: ['Pull up the moon!', 'Ooh! Now it is dark. Who is hiding now? Pull them up!'], moon1: 'The moon! Good evening, moon!', moon2: 'The moon glows softly. When the sky is dark, it is night!',
+  stars: ['Light the stars!', 'The stars are sleeping. Slide your finger over them, and light them up!'], all: 'Sun in the day! Moon and stars at night!',
   pull: ['Pull the sun!', 'Now you make the night! Pull the sun slowly across the sky.'], set: 'Look at the colours! The sun is going down. This is the sunset!', pullm: ['Pull up the moon!', 'It is getting dark. Pull up the moon, and the stars will come out!'], night: 'Wow! You made the night!',
   pulls: ['Pull up the sun!', 'Now wake up the sun! Pull it up into the sky.'], day: 'Good morning! You made the day!', turns: 'Day, then night, then day again. Every single day!',
   who: ['Who wakes up?', 'Look! Here it is day. And here it is night. Let us find a home for our friends!'],
@@ -27,21 +28,19 @@ const lines = {
   w_sun: 'The sun!', w_moon: 'The moon!', w_butterfly: 'A butterfly!', w_rabbit: 'A rabbit!', w_owl: 'An owl!', w_firefly: 'A firefly!', w_bat: 'A bat!', w_day: 'Yes! It was day!', w_night: 'Yes! It was night!'
 };
 const LOOK = { bird: 'bluebird', owl, firefly }, look = k => LOOK[k] || k;
-const tapped = (s, e) => { s.help(() => e); return new Promise(go => e.onclick = () => { e.onclick = null; s.help(null); s.ui.caption(''); go(); }); };
 
 /* 1 · someone hides behind the hill */
 async function meet(s) {
-  const w = world(s, { t: .3 }), sun = w.light('sun', { at: [50, 55, 50, 55], w: 40, cls: 'light sun beat' }); s.ui.caption('Tap the sun!'); s.asked = 'open';
-  await tapped(s, sun); sun.classList.remove('beat'); s.sfx.grow(); w.to(0, 1600); await s.glide(sun, [50, 28, 50, 27], 1600); s.sparkle(sun, { n: 40, power: 1.4, colours: ['#ffe46b', '#fff', '#ffc12e'] }); s.act(sun, 'spin', 900); await s.say('sun1'); await s.say('sun2');
-  /* each touch of the sun wakes one flower */
-  const buds = [[34, 80, 28, 82], [50, 86, 50, 90], [66, 80, 72, 82]].map((at, i) => s.put('flower', { at, w: 8, z: 4, delay: i * 120, cls: 'unlit' })); s.ask('sun3'); s.help(() => sun); let n = 0;
-  await new Promise(go => sun.onclick = () => { if (n > 2) return; const b = buds[n++]; s.act(sun, 'spin', 700); s.sfx.count(n); s.sparkle(sun, { n: 14, colours: ['#ffe46b', '#fff'] }); setTimeout(() => { b.classList.remove('unlit'); b.style.transition = 'width .7s, height .7s'; b.style.setProperty('--w', 24); s.act(b, 'cheer', 700); s.sparkle(b, { n: 12 }); }, 250); if (n === 3) { sun.onclick = null; go(); } });
-  s.help(null); s.ui.caption(''); await s.wait(900); await s.say('sun4');
+  const w = world(s, { t: .3 }), sun = w.light('sun', { at: [50, 55, 50, 55], w: 40, cls: 'light sun beat' }); s.ui.caption('Pull up the sun!'); s.asked = 'open';
+  /* the land gets bright, and the flowers wake, as the child pulls */
+  const buds = [[34, 80, 28, 82], [50, 86, 50, 90], [66, 80, 72, 82]].map((at, i) => s.put('flower', { at, w: 8, z: 4, delay: i * 120, cls: 'unlit' })); let n = 0;
+  await haul(s, sun, [50, 28, 50, 27], p => { w.set(.3 * (1 - p)); if (p * 3.200 > n + 1 && buds[n]) { const b = buds[n++]; s.sfx.count(n); b.classList.remove('unlit'); b.style.transition = 'width .7s, height .7s'; b.style.setProperty('--w', 24); s.sparkle(b, { n: 12 }); } }); sun.classList.remove('beat'); s.ui.caption(''); s.sparkle(sun, { n: 40, power: 1.4, colours: ['#ffe46b', '#fff', '#ffc12e'] }); s.act(sun, 'spin', 900); await s.say('sun1'); await s.say('sun2');
+  await s.say('sun4');
   /* the sun goes, the moon comes */
   const h = s.say('bye'); w.to(1, 4200); await s.glide(sun, [78, 74, 82, 74], 4200); await h; sun.remove(); s.sfx.crickets();
-  const moon = w.light('moon', { at: [50, 56, 50, 56], w: 36, cls: 'light moon beat' }); s.ask('moon0'); await tapped(s, moon); moon.classList.remove('beat'); s.sfx.magic(); await s.glide(moon, [50, 28, 50, 27], 1700); s.sparkle(moon, { n: 30, colours: ['#fff', '#cfdcff', '#ffe46b'] }); await s.say('moon1'); await s.say('moon2');
-  const stars = [[20, 26, 18, 17], [33, 14, 24, 40], [68, 13, 78, 40], [81, 27, 82, 17]].map((at, i) => s.put('star', { at, w: 15, z: 1, delay: i * 130, cls: 'unlit', button: true, label: 'star', idle: 'float' })); let lit = 0; s.ask('stars'); s.help(() => stars.find(e => e.classList.contains('unlit')));
-  await new Promise(go => stars.forEach(e => e.onclick = async () => { s.act(e, 'spin', 700); if (!e.classList.contains('unlit')) return s.sfx.twinkle(lit); e.classList.remove('unlit'); const k = ++lit; s.sfx.note(k); s.sfx.twinkle(k * 2); s.sparkle(e, { n: 22, colours: ['#ffe46b', '#fff'] }); const said = s.say('star'); if (k === 4) { s.help(null); await said; go(); } }));
+  const moon = w.light('moon', { at: [50, 56, 50, 56], w: 36, cls: 'light moon beat' }); s.ask('moon0'); await haul(s, moon, [50, 28, 50, 27]); moon.classList.remove('beat'); s.ui.caption(''); s.sfx.magic(); s.sparkle(moon, { n: 30, colours: ['#fff', '#cfdcff', '#ffe46b'] }); await s.say('moon1'); await s.say('moon2');
+  const stars = [[20, 26, 18, 17], [33, 14, 24, 40], [68, 13, 78, 40], [81, 27, 82, 17]].map((at, i) => s.put('star', { at, w: 15, z: 1, delay: i * 130, cls: 'unlit', button: true, label: 'star', idle: 'float' })); s.ask('stars');
+  await sweep(s, stars, (e, k) => { e.classList.remove('unlit'); s.act(e, 'spin', 700); s.sfx.note(k); s.sfx.twinkle(k * 2); s.sparkle(e, { n: 22, colours: ['#ffe46b', '#fff'] }); s.say('n' + k); }); await s.wait(900);
   s.ui.caption(''); stars.forEach((e, i) => setTimeout(() => s.act(e, 'cheer', 800), i * 120)); await s.right(moon, true); await s.say('all'); await s.wait(300);
 }
 

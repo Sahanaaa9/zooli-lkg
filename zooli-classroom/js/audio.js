@@ -1,9 +1,9 @@
 /* Sound: the narrator, small sound effects and soft music.
    Narration lives in one pack per lesson, assets/voice/<pack>.json = { lineId: base64 mp3 }.
    That is the same format the main Zooli app uses for its voices. */
-let AC, master, music;
+let AC, out, master, talk, music;      // out: everything; master: sounds; talk: the narrator and the characters
 const packs = {}, clips = {};
-let playing = null, turn = 0, musicOn = true;
+let playing = null, turn = 0, soundOn = true, voiceOn = true;
 const subs = new Set();
 /** f(true) when the narrator starts a line, f(false) when it ends */
 export const onTalk = f => (subs.add(f), () => subs.delete(f));
@@ -15,7 +15,9 @@ export function wake() {
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!Ctx) return;
   AC = new Ctx();
-  master = AC.createGain(); master.connect(AC.destination);
+  out = AC.createGain(); out.connect(AC.destination);
+  master = AC.createGain(); master.gain.value = soundOn ? 1 : 0; master.connect(out);
+  talk = AC.createGain(); talk.gain.value = voiceOn ? 1 : 0; talk.connect(out);
   music = AC.createGain(); music.gain.value = 0; music.connect(master);
   for (const [url, vol] of [['assets/sound/mus.mp3', .8], ['assets/sound/amb.mp3', .6]])
     fetch(url).then(r => r.arrayBuffer()).then(b => AC.decodeAudioData(b)).then(buf => {
@@ -27,8 +29,11 @@ export function wake() {
 document.addEventListener('visibilitychange', () => AC && (document.hidden ? AC.suspend() : AC.resume()));
 
 /* the music drops far below every spoken line, so small ears catch each word */
-function duck(on) { if (AC) music.gain.setTargetAtTime(!musicOn ? 0 : on ? .05 : .32, AC.currentTime, on ? .08 : .7); }
-export function setMusic(on) { musicOn = on; duck(false); }
+function duck(on) { if (AC) music.gain.setTargetAtTime(on ? .05 : .32, AC.currentTime, on ? .08 : .7); }
+const fade = (g, on) => g && g.gain.setTargetAtTime(on ? 1 : 0, AC.currentTime, .03);
+/* a switched-off voice keeps its time, so a lesson runs at the same calm pace */
+export function setSounds(on) { if (on !== soundOn) { soundOn = on; fade(master, on); } }
+export function setVoice(on) { if (on !== voiceOn) { voiceOn = on; fade(talk, on); } }
 
 export const loadPack = name => packs[name] || (packs[name] = fetch(`assets/voice/${name}.json`)
   .then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => { delete packs[name]; return {}; }));
@@ -60,7 +65,7 @@ export async function speak(id, text, names) {
   duck(true);
   let ms = 700 + (text || '').length * 45;      /* no sound available: leave time to read */
   if (buf) {
-    playing = AC.createBufferSource(); playing.buffer = buf; playing.connect(master); playing.start();
+    playing = AC.createBufferSource(); playing.buffer = buf; playing.connect(talk); playing.start();
     ms = buf.duration * 1000 + 60; tell(true);
   }
   await sleep(ms);

@@ -35,3 +35,36 @@ export function roam(s, e, moved, spots = []) {
 export const middle = (s, e) => { const b = s.el.getBoundingClientRect(), r = e.getBoundingClientRect(); return [(r.left + r.width / 2 - b.left) / b.width * 100, (r.top + r.height / 2 - b.top) / b.height * 100]; };
 /** how far apart two things are, as a share of the first one's width */
 export const gap = (a, b) => { const p = a.getBoundingClientRect(), q = b.getBoundingClientRect(); return Math.hypot(p.left + p.width / 2 - q.left - q.width / 2, p.top + p.height / 2 - q.top - q.height / 2) / p.width; };
+/* ── moves that need no tapping ── */
+const pointer = (s, on) => { s.el.classList.add('slide'); let down = false; const d = e => { down = true; on(e, 'down'); }, m = e => down && on(e, 'move'), u = e => { if (down) { down = false; on(e, 'up'); } }; s.el.addEventListener('pointerdown', d); addEventListener('pointermove', m); addEventListener('pointerup', u); addEventListener('pointercancel', u); return () => { s.el.classList.remove('slide'); s.el.removeEventListener('pointerdown', d); removeEventListener('pointermove', m); removeEventListener('pointerup', u); removeEventListener('pointercancel', u); }; };
+/** a spot the hint hand can point to */
+export const mark = (s, at) => { const e = s.put('<i></i>', { at, w: 6, from: 'none' }); e.style.pointerEvents = 'none'; return e; };
+/** Slide a finger across things: each one it touches is collected. ordered: only the next one counts */
+export function sweep(s, things, each, { ordered = false } = {}) {
+  return new Promise(go => {
+    const left = [...things]; const off = pointer(s, e => { if (!s.alive) return off(); for (const t of ordered ? left.slice(0, 1) : [...left]) { const r = t.getBoundingClientRect(), pad = 10; if (e.clientX > r.left - pad && e.clientX < r.right + pad && e.clientY > r.top - pad && e.clientY < r.bottom + pad) { left.splice(left.indexOf(t), 1); each(t, things.length - left.length); } } if (!left.length) { off(); s.help(null); go(); } });
+    s.help(() => left[0] && [left[0], left[Math.min(left.length - 1, 2)]]);
+  });
+}
+/** Rub a thing with a finger: each(k) after every good rub, n times */
+export function rubOver(s, el, n, each) {
+  return new Promise(go => {
+    let k = 0, far = 0, last = null; const a = mark(s, s.where(el, -.3, .1)), b = mark(s, s.where(el, .3, -.1)); const off = pointer(s, (e, how) => { if (!s.alive) return off(); if (how !== 'move') { last = how === 'down' ? [e.clientX, e.clientY] : null; return; } const r = el.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) { last = null; return; } if (last) far += Math.hypot(e.clientX - last[0], e.clientY - last[1]); last = [e.clientX, e.clientY]; if (far > r.width * .5) { far = 0; each(++k); if (k === n) { off(); s.help(null); a.remove(); b.remove(); setTimeout(() => s.alive && go(), 800); } } });
+    s.help(() => [a, b]);
+  });
+}
+/** Pull a thing from where it is to another place. change(p) runs with p from 0 to 1 on the way; if the finger lets go, the thing waits there */
+export function haul(s, e, to, change = () => {}) {
+  return new Promise(go => {
+    const [x, y, px, py] = s.where(e), from = [x, y, px, py], goal = [to[0], to[1], to[2] ?? to[0], to[3] ?? to[1]], m = mark(s, goal); let p = 0, held = null, over = false; e.classList.add('drag'); e.style.transition = '';
+    const set = v => { p = Math.max(p, Math.min(1, v)); s.place(e, from.map((f, i) => f + (goal[i] - f) * p)); change(p); if (p > .94 && !over) { over = true; e.onpointerdown = e.onpointermove = e.onpointerup = e.onpointercancel = null; e.classList.remove('held', 'drag'); s.place(e, goal); change(1); m.remove(); s.help(null); go(); } };
+    s.help(() => held ? null : [e, m]);
+    e.onpointerdown = ev => { try { e.setPointerCapture(ev.pointerId); } catch { /* old browsers */ } held = [ev.clientX, ev.clientY, p]; e.classList.add('held'); s.sfx.tap(); };
+    e.onpointermove = ev => { if (!held) return; const b = s.el.getBoundingClientRect(), k = upright() ? 2 : 0, vx = (goal[k] - from[k]) * b.width / 100, vy = (goal[k + 1] - from[k + 1]) * b.height / 100; set(held[2] + ((ev.clientX - held[0]) * vx + (ev.clientY - held[1]) * vy) / (vx * vx + vy * vy)); };
+    e.onpointerup = e.onpointercancel = () => { held = null; e.classList.remove('held'); }; e.addEventListener('keydown', ev => { if (!over && (ev.key === 'Enter' || ev.key === ' ')) set(p + .25); });
+  });
+}
+/** Swipe anywhere: got('left' | 'right' | 'up' | 'down') */
+export function swipes(s, got) {
+  let from = null; return pointer(s, (e, how) => { if (how === 'down') { from = [e.clientX, e.clientY]; return; } if (!from) return; const x = e.clientX - from[0], y = e.clientY - from[1]; if (Math.max(Math.abs(x), Math.abs(y)) > 45) { from = null; got(Math.abs(x) > Math.abs(y) ? x < 0 ? 'left' : 'right' : y < 0 ? 'up' : 'down'); } });
+}

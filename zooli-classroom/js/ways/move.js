@@ -1,8 +1,8 @@
 /* Learning through movement. A child on a dance floor shows each movement, then does it again slowly together with the child in front of the screen.
-   No camera and no clock: the child taps the green tick when they have done it, or the arrow to do it once more.
+   No camera and almost no buttons: the child moves, the dancer waits a moment and goes on. The blue arrow shows it once more.
    Pieces a lesson can combine: copy (watch, then do it together), jumps (jump and count), claps (clap for a sound), steps (left, right, up, down), animals, dance (sequences that grow, then their own). */
-import { shuffle, round, upright, calm } from './common.js';
-import { choose, tick } from '../moves.js';
+import { shuffle, round, upright, calm, swipes, mark } from './common.js';
+import { draggable } from '../moves.js';
 import { sfx } from '../audio.js';
 
 const POSE = ['stand', 'clapping', 'wavearms', 'raise', 'stamp', 'dance', 'sit', 'toes', 'walk', 'run', 'bend'];
@@ -28,17 +28,15 @@ export function dancer(s, at = [50, 58, 50, 54], w = upright() ? 62 : 56) {
     async dance() { for (let i = 0; i < 4; i++) { me.pose('dance'); e.classList.toggle('flip', i % 2); sfx.note(i); move([{ transform: 'translateY(-4%)' }, { transform: 'none' }], 300); await beat(400); } e.classList.remove('flip'); me.pose('stand'); } };
   return me.pose('stand');
 }
-/** the green tick (done) and the blue arrow (once more). Runs `again` as often as the child likes */
+/** a quiet moment; the blue arrow is there for a child who wants it once more */
 async function finished(s, again) {
-  for (;;) {
-    const y = tick(s, [88, 70, 74, 90], 23, null), n = round(s, 'again', { at: [12, 72, 26, 90], w: 18, label: 'Once more' }); y.classList.add('beat'); s.help(() => y);
-    const ok = await new Promise(go => { y.onclick = () => go(true); n.onclick = () => go(false); }); s.help(null); s.leave(y); s.leave(n); if (ok) { sfx.good(); return; } sfx.tap(); await again();
-  }
+  const n = round(s, 'again', { at: [12, 72, 18, 90], w: 18, label: 'Once more' }); let more = false; n.onclick = () => { more = true; n.onclick = null; sfx.tap(); };
+  for (let i = 0; i < 10; i++) { await s.wait(calm ? 30 : 280); if (more) break; } s.leave(n); if (more) { await again(); return finished(s, again); } sfx.good();
 }
 /* 1 · watch me, then together. moves: [[move, the line to say]] */
 export const copy = moves => async s => {
   floor(s); const me = dancer(s); s.ui.caption(''); s.asked = 'open'; await s.wait(400); await s.say('open'); await me.wave();
-  for (const [m, line] of moves) { await s.say('watch'); await me[m](); s.ask(line); await s.wait(1500); await me[m](); await me[m](); await s.wait(200); await finished(s, () => me[m]()); s.ui.caption(''); s.cheer(me.e); await me.pose('wavearms'); await s.wait(700); me.pose('stand'); }
+  for (const [m, line] of moves) { await s.say('watch'); await me[m](); s.ask(line); await s.wait(1500); for (let i = 0; i < 3; i++) await me[m](); await finished(s, () => me[m]()); s.ui.caption(''); s.cheer(me.e); await me.pose('wavearms'); await s.wait(700); me.pose('stand'); }
   await s.praise();
 };
 /* 2 · the child counts the jumps: each lands on the next number of the path */
@@ -53,25 +51,25 @@ export const jumps = counts => async s => {
 /* 3 · clap when a word begins with the sound. words: [[picture, line id, begins with it?]] */
 export const claps = (letter, words) => async s => {
   floor(s); const me = dancer(s, [27, 60, 28, 46], upright() ? 46 : 50), L = s.put(`<b class="tile big">${letter}</b>`, { at: [50, 27, 74, 26], w: 22, z: 4 }); await s.say('sound'); s.act(L, 'cheer'); await me.clap(); await s.say('still');
-  const yes = s.put('clap', { at: [62, 84, 30, 87], w: 27, z: 8, button: true, label: 'Clap', cls: 'pal' }), no = s.put('a_stand', { at: [86, 84, 72, 87], w: 27, z: 8, button: true, label: 'Stand still', cls: 'pal calm' });
   for (const [pic, id, ok] of words) {
-    const e = s.put(pic, { at: [74, 47, 70, 52], w: 32, z: 5, from: 'top' }); s.ui.caption(`Clap for ${letter}!`); s.asked = 'c_' + id; s.say('c_' + id);
-    await choose(s, [{ el: yes, ok }, { el: no, ok: !ok }], { onRight: async () => { ok ? await me.clap() : (s.act(me.e, 'cheer', 500), await s.wait(400)); await s.say('r_' + id); }, onWrong: () => s.say('h_' + id) }); [yes, no].forEach(b => b.classList.remove('dim', 'glow')); s.leave(e); await s.wait(300);
+    const e = s.put(pic, { at: [74, 58, 70, 52], w: 40, z: 5, from: 'top' }); s.ui.caption(`Clap for ${letter}!`); s.asked = 'c_' + id; await s.say('c_' + id); await s.wait(calm ? 100 : 2400);      /* time to clap, or to stand like a statue */
+    if (ok) { sfx.good(); s.cheer(e); await me.clap(); me.clap(); } else s.act(me.e, 'grow', 700); await s.say('r_' + id); await s.wait(500); s.leave(e); await s.wait(350);
   }
-  s.leave(yes); s.leave(no); s.ui.caption(''); await s.praise();
+  s.ui.caption(''); await s.praise();
 };
-/* 4 · left, right, up, down: first with the arrow shining, then by ear alone */
+/* 4 · left, right, up, down: the child moves, and slides a finger the same way. First with the arrow shining, then by ear alone */
 export const steps = () => async s => {
-  floor(s); const me = dancer(s), D = ['left', 'right', 'up', 'down'], AT = { left: [11, 58, 14, 54], right: [89, 58, 86, 54], up: [73, 27, 78, 25], down: [73, 88, 50, 88] }, b = {}; await s.say('dirs');
-  for (const d of D) { b[d] = round(s, d, { at: AT[d], w: 20, label: d }); b[d].classList.add('beat'); s.ask('go_' + d); await s.wait(500); await me[d](); s.help(() => b[d]); await new Promise(go => b[d].onclick = () => { b[d].onclick = null; go(); }); s.help(null); sfx.good(); b[d].classList.remove('beat'); s.clap(b[d]); await me[d](); }
+  floor(s); const me = dancer(s), D = ['left', 'right', 'up', 'down'], AT = { left: [11, 58, 14, 54], right: [89, 58, 86, 54], up: [50, 21, 50, 21], down: [50, 91, 50, 88] }, b = {}, heart = mark(s, [50, 58, 50, 54]); let want = null, got; await s.say('dirs');
+  const off = swipes(s, d => { if (!want) return; const w = want; want = null; if (d === w) { sfx.good(); got(); } else { s.wrong(b[d]); s.say('is_' + d).then(v => { want = w; if (v) s.repeat(); }); } }), slide = d => { want = d; s.help(() => want && [heart, b[want]]); return new Promise(r => got = r).then(() => s.help(null)); };
+  for (const d of D) { b[d] = round(s, d, { at: AT[d], w: 20, label: d, cls: 'blue beat' }); b[d].style.pointerEvents = 'none'; s.ask('go_' + d); await s.wait(500); await me[d](); await slide(d); b[d].classList.remove('beat'); s.clap(b[d]); await me[d](); }
   await s.say('ears');
-  for (const d of [...shuffle(D), shuffle(D)[0]]) { s.ask('do_' + d); await choose(s, D.map(k => ({ el: b[k], ok: k === d, k })), { onRight: () => me[d](), onWrong: o => s.say('is_' + o.k) }); D.forEach(k => b[k].classList.remove('dim', 'glow')); await s.wait(200); }
-  await s.praise();
+  for (const d of shuffle(D)) { s.ask('do_' + d); await slide(d); s.cheer(b[d]); await me[d](); await s.wait(200); }
+  off(); await s.praise();
 };
 /* 5 · move like an animal. list: [{ art, id, act, sound, as }] — as: the dancer's own movement */
 export const animals = list => async s => {
   floor(s); const me = dancer(s, [70, 58, 70, 48], upright() ? 46 : 52); await s.say('zoo');
-  for (const a of list) { const e = s.put(a.art, { at: [28, 64, 27, 62], w: 38, z: 5, from: 'left' }), go = async () => { for (let i = 0; i < 2; i++) { e.querySelector('.act').animate(HOW[a.act], { duration: 800, easing: 'ease-in-out' }); a.sound && a.sound(); await me[a.as](); } }; await s.say('a_' + a.id); await go(); s.ask('b_' + a.id); await s.wait(1500); await go(); await finished(s, go); s.ui.caption(''); s.cheer(e); await s.wait(700); s.leave(e); }
+  for (const a of list) { const e = s.put(a.art, { at: [28, 64, 27, 62], w: 38, z: 5, from: 'left' }), go = async () => { for (let i = 0; i < 2; i++) { e.querySelector('.act').animate(HOW[a.act], { duration: 800, easing: 'ease-in-out' }); a.sound && a.sound(); await me[a.as](); } }; await s.say('a_' + a.id); await go(); s.ask('b_' + a.id); await s.wait(1500); await go(); await go(); await finished(s, go); s.ui.caption(''); s.cheer(e); await s.wait(700); s.leave(e); }
   await s.praise();
 };
 const T = (...v) => v.map(t => ({ transform: t })), HOW = { hop: T('none', 'scale(1.15,.8)', 'translate(6%,-40%) scale(.9,1.12)', 'scale(1.1,.88)', 'none'), stomp: T('none', 'translateY(-8%) rotate(-6deg)', 'translateY(3%)', 'translateY(-8%) rotate(6deg)', 'none'), flap: T('none', 'translateY(-16%) scale(1.14,.9)', 'translateY(-8%) scale(.86,1.08)', 'translateY(-18%) scale(1.14,.9)', 'none') };
@@ -81,11 +79,9 @@ export const dance = (moves, sizes) => async s => {
   const show = async seq => { for (const x of seq) { x.el.classList.add('glow'); s.say('m_' + x.m); await me[x.m](); x.el.classList.remove('glow'); await s.wait(250); } }; let last = null;
   for (const n of sizes) {
     const seq = []; while (seq.length < n) { const x = shuffle(b)[0]; if (x !== last) seq.push(last = x); } s.ui.caption('Watch!'); await show(seq);
-    s.replay = null; let at = 0, busy = false, done; const fin = new Promise(r => done = r); s.ask('your'); s.replay = async () => { if (busy) return false; busy = true; await show(seq); busy = false; return true; }; s.help(() => !busy && seq[at].el);
-    b.forEach(x => x.el.onclick = async () => { if (busy) return; busy = true; if (x === seq[at]) { sfx.count(at); s.clap(x.el); await me[x.m](); at++; busy = false; if (at === seq.length) done(); } else { s.wrong(x.el); await s.say('look2'); await show(seq); at = 0; busy = false; } });
-    await fin; s.help(null); b.forEach(x => x.el.onclick = null); s.right(me.e, true); await s.praise();
+    s.ask('your'); await s.wait(1200); await show(seq); s.right(me.e, true); await s.praise();
   }
   /* their own dance */
-  const own = []; s.ask('own'); s.replay = null; let busy = false; await new Promise(go => { s.help(() => !busy && b[own.length % b.length].el); b.forEach(x => x.el.onclick = async () => { if (busy || own.length > 3) return; busy = true; own.push(x); s.put(moves.find(m => m[0] === x.m)[1], { at: [11 + (own.length - 1) * 9, 36, own.length < 3 ? 12 : 88, own.length % 2 ? 36 : 48], w: 13, z: 4, cls: 'pal small' }); await me[x.m](); busy = false; if (own.length === 4) go(); }); });
+  const own = []; s.ask('own'); let busy = false; await new Promise(go => { s.help(() => !busy && [b[own.length % b.length].el, me.e]); b.forEach(x => draggable(s, x.el, () => [me.e], () => { if (busy || own.length > 2) return false; busy = true; own.push(x); s.put(moves.find(m => m[0] === x.m)[1], { at: [11 + (own.length - 1) * 9, 36, own.length < 3 ? 12 : 88, own.length % 2 ? 36 : 48], w: 13, z: 4, cls: 'pal small' }); me[x.m]().then(() => { busy = false; if (own.length === 3) go(); }); return false; })); });
   s.help(null); s.ui.caption(''); await s.say('mine'); for (const x of own) { await me[x.m](); } await me.dance(); s.right(me.e, true); await s.say('star');
 };

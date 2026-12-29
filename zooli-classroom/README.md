@@ -54,12 +54,14 @@ Each way is an engine in `js/ways/` that knows nothing about one topic, and one 
 | Way | Engine | Demonstration | What the child does | What it teaches |
 |---|---|---|---|---|
 | Virtual field trip | `trip.js` | A visit to the zoo | drives there, looks around a wide place, plays with and photographs six animals, goes on three missions, picks a favourite in the album | animals, their sounds, food and homes |
-| Movement | `move.js` | Move and count | stands up and copies a dancing child; no camera, a green tick says "done", a blue arrow shows it again | counting to 5, the sound of B, left, right, up, down |
+| Movement | `move.js` | Move and count | stands up and copies a dancing child; no camera and no "done" button: the dancer waits a moment and goes on, a blue arrow shows it once more | counting to 5, the sound of B, left, right, up, down |
 | Mystery | `mystery.js` | The animal detective | magnifying glass over shadows, clue cards opened one by one with a guess allowed any time, footprints to follow | animals, fruits (colour, shape, taste), letter B |
 | Story | `story.js` | The little cloud | warms the sea, guides the cloud, chooses where it rains (the next page remembers) | how rain happens, what plants need |
 | Roleplay | `role.js` | Little Shopkeeper | opens a shop, fills the crates, serves three customers who speak, takes their coins | counting, fruits and vegetables, buying and selling |
 
 To use a way for another topic, copy its lesson file and change the data: `zoo.js` lists its places, animals and missions; `detective.js` its clues and suspects; `shopkeeper.js` its goods and customers; `move-count.js` its numbers, letter and words. A story is a list of pages. A line id that ends in `@girl`, `@boy`, `@man`, `@woman` or `@gran` is recorded in that voice.
+
+The five ways and Day and Night ask for few taps: the child carries, pulls, rubs, slides and moves, and pages turn by themselves. The helpers for this (`sweep`, `rubOver`, `haul`, `swipes`, `roam`) are in `js/ways/common.js`.
 
 There are no timers. Each finished lesson wins a surprise sticker; the first six lessons share one page of stickers and the seven later ones another.
 
@@ -88,6 +90,7 @@ js/world.js             the landscape that turns from day to night
 js/lessons/             one file per lesson; index.js lists them
 js/art.js, fx.js        drawn shapes and plants; sparkles and confetti
 js/audio.js, lines.js   voice, sounds, music; shared praise
+js/toggles.js           the voice and sound switches on every page
 js/progress.js          saved progress
 assets/                 copies of existing Zooli pictures and sounds, chalk versions of them, and the voices
 tools/, tests/          for developers only; the lessons do not need them
@@ -125,7 +128,7 @@ Progress is kept in `localStorage` under `zooli.classroom.v1`, separate from the
 
 ## Voices
 
-English is one computer-made narrator (Kokoro, a lively blend of two of its voices; see the top of `tools/make-voice.py`). Kannada uses the recordings already in Zooli. To remake the English after changing a line:
+English is one computer-made narrator (Kokoro, a calm, warm blend of three of its voices that lifts at the end of a line; see the top of `tools/make-voice.py`). Kannada uses the recordings already in Zooli. To remake the English after changing a line:
 
 ```
 python3 tools/make-voice.py <folder of the kokoro-multi-lang-v1_0 model> [lesson …]

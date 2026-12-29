@@ -1,14 +1,14 @@
 /* Runs one lesson from its opening to its ending: the classroom blackboard, activities, progress dots, voice buttons, celebration. */
 import { Stage, node } from './stage.js';
-import { wake, hush, sfx, setMusic, loadPack } from './audio.js';
+import { wake, hush, sfx, loadPack } from './audio.js';
 import { mountFx, confetti, burstAt, calm } from './fx.js';
 import { read, write, settings } from './progress.js';
 import { playButton } from './art.js';
 import { grownUps } from './grownups.js';
+import { toggles } from './toggles.js';
 
 const ICON = {
   hear: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zm12.500-1.500v9a5 5 0 0 0 0-9zm0-4.500v2.500a7 7 0 0 1 0 13V21a9.500 9.500 0 0 0 0-18z"/></svg>',
-  music: '<svg viewBox="0 0 24 24"><path d="M9 4v10.300A4 4 0 1 0 11.500 18V8.500l7-1.700v5.500a4 4 0 1 0 2.500 3.700V1.500z"/><path class="slash" d="M3 3l18 18" stroke-width="3" stroke-linecap="round"/></svg>',
   house: '<svg viewBox="0 0 24 24"><path d="M12 2.500 1.500 12H5v9h5.500v-6h3v6H19v-9h3.500z"/></svg>',
   again: '<svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-7.700 5.800l2.900.8A5 5 0 1 0 12 7v3.500L6 5.800 12 1z"/></svg>'
 };
@@ -24,19 +24,19 @@ export class Player {
     this.dots = node('div', 'dots'); this.dots.setAttribute('role', 'progressbar'); this.dots.setAttribute('aria-label', 'Lesson progress');
     this.cap = node('p', 'cap'); this.cap.setAttribute('aria-live', 'polite');
     this.hear = this.button('hear', 'Hear it again', () => { sfx.tap(); this.stage?.asked && this.stage.repeat(); });
-    this.tune = this.button('music', 'Music', () => { settings.music = !settings.music; setMusic(settings.music); this.tune.classList.toggle('off', !settings.music); });
-    this.tune.classList.toggle('off', !settings.music); this.hear.hidden = true;
+    const [voice, tune] = toggles(() => this.showHear()); this.hear.hidden = true;
     this.play = node('div', 'play');
-    host.append(this.board, this.play, this.frame, this.cap, this.dots, this.hear, this.tune); mountFx(host);
+    host.append(this.board, this.play, this.frame, this.cap, this.dots, this.hear, voice, tune); mountFx(host);
     if (opts.home) { const h = this.button('house', 'All the ways to learn', () => { wake(); sfx.tap(); opts.home(); }); host.append(h); }
     this.dots.append(...lesson.steps.map(() => node('i')));
     grownUps(this);
-    const first = () => { wake(); setMusic(settings.music); };
+    const first = () => wake();
     host.onpointerdown = first; host.onkeydown = first;
     for (const p of lesson.packs) loadPack(p);
   }
   button(icon, label, tap) { const b = node('button', 'ui ' + icon, ICON[icon]); b.setAttribute('aria-label', label); b.onclick = tap; return b; }
-  caption(t) { this.cap.textContent = t || ''; this.cap.classList.toggle('on', !!t); this.hear.hidden = !t; }
+  caption(t) { this.cap.textContent = t || ''; this.cap.classList.toggle('on', !!t); this.showHear(); }
+  showHear() { this.hear.hidden = !this.cap.textContent || !settings.voice; }
   showDots() {
     const n = this.lesson.steps.length;
     [...this.dots.children].forEach((d, i) => d.className = i < this.at ? 'done' : i === this.at ? 'now' : '');

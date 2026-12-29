@@ -56,7 +56,7 @@ async def play(b, lesson, o):
             await pg.mouse.up()
 
     async def tap(x, y): await (pg.touchscreen.tap(x, y) if o.touch else pg.mouse.click(x, y))
-    t0 = last = time.time(); step = -1; turn = 0; missed = set()
+    t0 = last = time.time(); step = -1; turn = 0; kinds = {}; missed = set()
     asked = ''
     while True:
         s = await pg.evaluate(LOOK)
@@ -68,7 +68,7 @@ async def play(b, lesson, o):
             errors.append(f'stuck in activity {step + 1}: {s}'); break
         k = s and s['kind']
         if not s or k == 'wait': await pg.wait_for_timeout(150); continue
-        turn += 1
+        turn += 1; kinds[k] = kinds.get(k, 0) + 1
         if o.shots: await pg.wait_for_timeout(700); await pg.screenshot(path=f'{o.shots}/{lesson}-{W}-{step + 1}-{turn:03d}.jpg', type='jpeg', quality=70)
         if k in ('tap', 'drag'):
             if s.get('off'): notes.append(f'activity {step + 1}: {s["label"]} is off the screen')
@@ -94,13 +94,13 @@ async def play(b, lesson, o):
             x, y, w, h = s['at']; n = 13; await finger([(x - w * .47 + w * .94 * (i if j % 2 == 0 else 14 - i) / 14, y - h * .47 + h * .94 * j / n) for j in range(n + 1) for i in range(15)], 3)
         await pg.wait_for_timeout(450)
     await pg.wait_for_timeout(900)
-    if o.step: await c.close(); print('FAIL' if errors else 'ok  ', lesson, 'activity', o.step, o.size, f'{time.time() - t0:.0f}s', *dict.fromkeys(errors), *sorted(set(notes)), sep='\n     '); return not errors
+    if o.step: await c.close(); print('FAIL' if errors else 'ok  ', lesson, 'activity', o.step, o.size, f'{time.time() - t0:.0f}s {kinds}', *dict.fromkeys(errors), *sorted(set(notes)), sep='\n     '); return not errors
     saved = await pg.evaluate("JSON.parse(localStorage.getItem('zooli.classroom.v1')).lessons")
     if not saved.get(lesson, {}).get('done'): errors.append('completion was not saved')
     await pg.wait_for_timeout(2500)
     if o.shots: await pg.screenshot(path=f'{o.shots}/{lesson}-{W}-end.jpg', type='jpeg', quality=70)
     await c.close()
-    print(f'{"FAIL" if errors else "ok"}   {lesson} {o.size} {time.time() - t0:.0f}s, saved {saved.get(lesson)}', *dict.fromkeys(errors), *sorted(set(notes)), sep='\n     ')
+    print(f'{"FAIL" if errors else "ok"}   {lesson} {o.size} {time.time() - t0:.0f}s, saved {saved.get(lesson)}, {kinds}', *dict.fromkeys(errors), *sorted(set(notes)), sep='\n     ')
     return not errors
 
 

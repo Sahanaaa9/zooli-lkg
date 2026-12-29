@@ -1,7 +1,8 @@
 """Records the narration packs in assets/voice/.
 
-English: Kokoro (open model, Apache 2.0), one bright, excited voice for every lesson. It has the clear
-sound of one of the model's voices (heart) and the bouncy ups and downs of another (jessica).
+English: Kokoro (open model, Apache 2.0), one calm, warm voice that still sounds excited. Its sound is a clear
+voice (heart) softened with a gentle one (nicole); its melody comes from a bouncy one (jessica), toned down.
+A line is told calmly, and only its last sentence lifts.
 Kannada: copied from recordings already in the main app.
 
   pip install sherpa-onnx numpy
@@ -18,7 +19,7 @@ OUT = ROOT / 'assets/voice'
 MODEL = pathlib.Path(sys.argv[1])
 ONLY = {a.split('.')[0] for a in sys.argv[2:]}
 LINES = {a for a in sys.argv[2:] if '.' in a}      # e.g. shared.yes2: record this line only, keep the rest
-SOUND, BOUNCE, LIVELY = 3, 4, 1.3   # 3 = af_heart, 4 = af_jessica; a higher LIVELY gives bigger ups and downs, but 1.5 starts to blur word endings
+SOUND, SOFT, BOUNCE, LIVELY = 3, 6, 4, 1.2   # heart, nicole, jessica; a higher LIVELY gives bigger ups and downs: 1.0 is sleepy, 1.3 is busy. Mixing two melodies blurs the word endings
 # words the model's dictionary lacks, or says wrongly. "a" is the little word; "ay" is the letter A
 SAY = {'a': 'ɐ', 'footballs': 'f ˈ ʊ t b ˌ ɔ l z', 'ay': 'ˈ A', "that's": 'ð ˈ æ t s', 'carrots': 'k ˈ æ ɹ ə t s', 'carrot': 'k ˈ æ ɹ ə t', 'wants': 'w ˈ ɑ n t s', 'frogs': 'f ɹ ˈ ɑ ɡ z',
        'ladybirds': 'l ˈ A d i b ˌ ɜ ɹ d z', 'begins': 'b ə ɡ ˈ ɪ n z', 'wheee': 'w ˈ i ː', 'hoo': 'h ˈ u', 'hee': 'h ˈ i', 'choo': 'ʧ ˈ u', 'splish': 's p l ˈ ɪ ʃ',
@@ -36,7 +37,7 @@ def voice():
     """The voices file with speaker 0 replaced. In each style, the first half is the sound and the second half is the melody."""
     v = np.fromfile(MODEL / 'voices.bin', np.float32).reshape(-1, 510, 256)
     mean = v[:11].mean(0)      # the American women
-    v[0, :, :128] = v[SOUND, :, :128]
+    v[0, :, :128] = (.8 * v[SOUND] + .2 * v[SOFT])[:, :128]
     v[0, :, 128:] = (mean + LIVELY * (v[BOUNCE] - mean))[:, 128:]
     f = pathlib.Path(tempfile.mkdtemp()) / 'voices.bin'
     v.tofile(f)
@@ -45,7 +46,14 @@ def voice():
 
 # characters: a line id that ends in @man, for example 'thanks@man', is spoken by that voice
 PEOPLE = {'girl': 9, 'boy': 18, 'man': 16, 'woman': 5, 'gran': 21}
-TEACH, CHEER, PAUSE = .87, 1.0, .28   # speeds: lessons are told slowly, the cheers in shared.json stay quick; seconds added at each full stop and comma
+TEACH, CHEER, PAUSE = .83, .93, .28   # speeds: lessons are told slowly, the cheers in shared.json are a little quicker; seconds added at each full stop and comma
+
+
+def lift(t):
+    """Calm first, exciting at the end: only the last sentence keeps its exclamation mark."""
+    p = re.split(r'(?<=[.!?])\s+', t.strip())
+    p = [q[:-1] + '.' if q.endswith('!') else q for q in p[:-1]] + [re.sub(r'\.$', '!', p[-1])]
+    return ' '.join(p)
 
 
 def breathe(x, rate):
@@ -70,7 +78,7 @@ def mp3(x, rate):
     if loud.any():
         i = np.flatnonzero(loud)
         x = x[max(0, i[0] - int(.07 * rate)):i[-1] + int(.12 * rate)]
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(rate), '-ac', '1', '-i', '-', '-af', 'loudnorm=I=-17:TP=-1.5:LRA=11,apad=pad_dur=0.05',
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(rate), '-ac', '1', '-i', '-', '-af', 'equalizer=f=220:t=q:w=1:g=1.5,highshelf=f=5000:g=-3,loudnorm=I=-17:TP=-1.5:LRA=11,apad=pad_dur=0.05',
                         '-ar', '24000', '-b:a', '48k', '-f', 'mp3', '-'], input=x.astype(np.float32).tobytes(), capture_output=True, check=True)
     return base64.b64encode(r.stdout).decode()
 
@@ -91,8 +99,8 @@ def english():
                 continue
             # the letter's name, not the little word "a"
             t = re.sub(r'\bA\b(?=[.!?,]| again| is for| into| things)', 'Ay', text)
-            t = re.sub(r'\.(?=\s|$)', '!', t)      # an exclamation mark lifts the voice
             who = PEOPLE.get(key.partition('@')[2])      # a character in the lesson speaks
+            t = lift(t) if who is None else re.sub(r'\.(?=\s|$)', '!', t)
             short = len(t.split()) < 3      # single words: the clear voice alone, a touch slower
             a = tts.generate(t, sid=who if who is not None else SOUND if short else 0, speed=CHEER if name == 'shared' and not short else TEACH)
             x = np.array(a.samples)

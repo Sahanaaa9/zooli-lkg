@@ -38,8 +38,11 @@ button:focus-visible { outline: calc(var(--u) * .7) solid #2f8fe8; outline-offse
 .ui:active { transform: scale(.9); }
 .ui svg { width: 56%; fill: #2f8fe8; }
 .ui.hear { left: calc(var(--u) * 2.5 + env(safe-area-inset-left)); top: calc(var(--u) * 2.5 + env(safe-area-inset-top)); }
-.ui.music { right: calc(var(--u) * 2.5 + env(safe-area-inset-right)); top: calc(var(--u) * 2.5 + env(safe-area-inset-top)); width: max(44px, calc(var(--u) * 7)); height: max(44px, calc(var(--u) * 7)); }
-.ui.music svg { fill: #f064a4; } .ui.music .slash { stroke: none; } .ui.music.off svg { opacity: .55; } .ui.music.off .slash { stroke: #f04438; }
+.ui.music, .ui.voice { right: calc(var(--u) * 2.5 + env(safe-area-inset-right)); top: calc(var(--u) * 2.5 + env(safe-area-inset-top)); width: max(44px, calc(var(--u) * 7)); height: max(44px, calc(var(--u) * 7)); }
+.ui.voice { right: calc(max(44px, var(--u) * 7) + var(--u) * 4.5 + env(safe-area-inset-right)); }
+.ui.music svg { fill: #f064a4; } .ui.voice svg { fill: #19a97b; width: 62%; }
+.ui .slash { stroke: none; } .ui.off { background: #ece9e2; } .ui.off svg { fill: #9a968c; } .ui.off path[fill=none] { stroke: none; } .ui.off .slash { stroke: #f04438; }
+@media (orientation: portrait) { .ui.voice { right: auto; left: calc(var(--u) * 2.5 + env(safe-area-inset-left)); top: calc(max(52px, var(--u) * 10) + var(--u) * 4.5 + env(safe-area-inset-top)); } .home .ui.voice { top: calc(var(--u) * 2.5 + env(safe-area-inset-top)); } }
 
 /* ── things on the stage ── */
 .it { position: absolute; display: block; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * var(--u)); height: calc(var(--h, var(--w)) * var(--u)); transform: translate(-50%, -50%) translate(var(--dx, 0px), var(--dy, 0px)); }

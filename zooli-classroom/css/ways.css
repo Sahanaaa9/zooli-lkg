@@ -76,10 +76,14 @@
 .tile1 > b { font: 800 max(15px, calc(var(--u) * 4.4))/1.05 "Baloo 2"; padding: .3em .2em .35em; color: #33435c; } .won { position: absolute; right: calc(var(--u) * -2); top: calc(var(--u) * -2.400); width: calc(var(--u) * 10); height: calc(var(--u) * 10); } .won img { width: 100%; } .back .pic { background: #2f8fe8; }
 .many { gap: calc(var(--u) * 2); } .many .tile1 { width: calc(var(--u) * 25.500); height: calc(var(--u) * 23.500); } .many .tile1 > b { font-size: max(12px, calc(var(--u) * 2.900)); }
 @media (orientation: portrait) { .tile1 { width: calc(var(--u) * 38); height: calc(var(--u) * 27); } .many .tile1 { width: calc(var(--u) * 26); height: calc(var(--u) * 22); } .home h1 { font-size: max(22px, calc(var(--u) * 6)); } }
-.ui.house { right: calc(max(44px, var(--u) * 7) + var(--u) * 4.5 + env(safe-area-inset-right)); top: calc(var(--u) * 2.5 + env(safe-area-inset-top)); width: max(44px, calc(var(--u) * 7)); height: max(44px, calc(var(--u) * 7)); } .ui.house svg { fill: #ff7a3d; }
+.ui.house { right: calc(max(44px, var(--u) * 7) * 2 + var(--u) * 6.5 + env(safe-area-inset-right)); top: calc(var(--u) * 2.5 + env(safe-area-inset-top)); width: max(44px, calc(var(--u) * 7)); height: max(44px, calc(var(--u) * 7)); } .ui.house svg { fill: #ff7a3d; }
 @media (orientation: portrait) { .ui.house { right: calc(var(--u) * 2.5 + env(safe-area-inset-right)); top: calc(max(44px, var(--u) * 7) + var(--u) * 4.5 + env(safe-area-inset-top)); } }
 
 /* the place shows from the first moment, behind the play button, and again at the end behind the stickers */
 .zoo .board { background: url(../assets/scene/garden.webp) 50% 80% / cover; } .detective .board { background: url(../assets/scene/treehouse.webp) center / cover; } .little-cloud .board { background: url(../assets/scene/meadow.webp) 40% 60% / cover; } .shopkeeper .board { background: url(../assets/scene/street.webp) center / cover; } .move-count .board { background: repeating-conic-gradient(#ffd54a 0 10deg, #ffe37d 10deg 20deg); } .day-night .board { background: linear-gradient(#3fb6fb, #dff5ff 70%, #8bd968 70%); }
 .way .cap, .day-night .cap { -webkit-mask: none; mask: none; width: auto; max-width: 74%; padding: .22em .8em .28em; border-radius: 1.4em; background: #fffdf5; color: #33435c; box-shadow: 0 3px 0 #0002; }
 .way .slot .in, .day-night .slot .in { background: color-mix(in srgb, var(--edge, #5a8fd8) 82%, #0000); }
+.slide, .slide * { touch-action: none; }
+.slot3 .in { border-radius: 50%; border: calc(var(--u) * .8) dashed #fff; background: #ffffff4d; animation: beat 1.4s infinite; }
+.inbag { position: absolute; width: 44%; height: 40%; object-fit: contain; pointer-events: none; }
+@media (orientation: portrait) { .home { padding-top: calc(max(44px, var(--u) * 7) + var(--u) * 3); } }

@@ -1,24 +1,24 @@
 /* Virtual field trip · A visit to the zoo
    ride the zoo bus → meet six animals in the garden, the jungle and by the river → three little missions → the photo album */
-import { trip, doTrick, feed } from '../ways/trip.js';
+import { trip, doRub, together, feed } from '../ways/trip.js';
 import { sfx } from '../audio.js';
 import { burstAt } from '../fx.js';
 import { LINES, PRAISE } from '../lines.js';
 
 const lines = {
   ...LINES,
-  open: ['Tap our friends!', 'Hello, explorer! Today we are going to the zoo! Our friends want to come too. Tap them, and they will hop into the bus!'],
-  board: 'Everybody is in the bus!', go: ['Tap the bus!', 'Are you ready? Tap the bus, and off we go!'], way: "Beep beep! We're on our way! You can tap the bus to honk!", there: "Hooray! We're at the zoo!",
-  look: ['Tap an animal!', 'Wow! Look around! Slide the picture, or tap the arrows. When you see an animal, tap it!'], next: ['Who else is here?', 'Who else lives here? Look around, and find them!'], click: ['Take a photo!', 'Now take a photo! Tap the camera!'], click2: ['Take a photo!', 'Click! Take a photo!'], found_all: 'Wow! You met all the animals!',
-  n_elephant: 'An elephant!', m_elephant: 'Look at the long nose! It is called a trunk. The elephant drinks and washes with it.', p_elephant: ['Tap the elephant!', 'Tap the elephant, and see what the trunk can do!'], d_elephant: 'Splish, splash! A shower!',
-  n_peacock: 'A peacock!', m_peacock: 'A peacock is a big bird. Its feathers are blue and green.', p_peacock: ['Tap the peacock!', 'Tap the peacock, and it will dance!'], d_peacock: 'So beautiful! Peacocks love to dance in the rain!',
+  open: ['Into the bus!', 'Hello, explorer! Today we are going to the zoo! Our friends want to come too. Carry them to the bus!'],
+  board: 'Everybody is in the bus!', go: ['Pull the bus!', 'Are you ready? Pull the bus along the road, and off we go!'], there: "Hooray! We're at the zoo!",
+  look: ['Tap an animal!', 'Wow! Look around! Slide the picture, or tap the arrows. When you see an animal, tap it!'], next: ['Who else is here?', 'Who else lives here? Look around, and find them!'], found_all: 'Wow! You met all the animals!',
+  n_elephant: 'An elephant!', m_elephant: 'Look at the long nose! It is called a trunk. The elephant drinks and washes with it.', p_elephant: ['Wash the elephant!', 'It is bath time! Rub the elephant, and wash it!'], d_elephant: 'Splish, splash! A shower!',
+  n_peacock: 'A peacock!', m_peacock: 'A peacock is a big bird. Its feathers are blue and green.', p_peacock: ['Stroke the feathers!', 'Stroke the beautiful feathers, and the peacock will dance!'], d_peacock: 'So beautiful! Peacocks love to dance in the rain!',
   n_monkey: 'A monkey!', m_monkey: 'The monkey lives in the trees. It swings from branch to branch!', p_monkey: ['Feed the monkey!', 'The monkey is hungry! Give it the banana!'], d_monkey: 'Yummy! Thank you!',
-  n_tiger: 'A tiger!', m_tiger: 'The tiger lives in the jungle. It has black stripes!', p_tiger: ['Tap the tiger!', 'Can you roar like a tiger? Tap, and roar with it!'], d_tiger: 'What a big, brave roar!',
-  n_parrot: 'A parrot!', m_parrot: 'The parrot is green. It can say the words that we say!', p_parrot: ['Tap the parrot!', 'Say hello, and tap the parrot!'], d_parrot: 'It said hello to you!',
+  n_tiger: 'A tiger!', m_tiger: 'The tiger lives in the jungle. It has black stripes!', p_tiger: ['Roar!', 'Can you roar like a tiger? One, two, three, roar!'], d_tiger: 'What a big, brave roar!',
+  n_parrot: 'A parrot!', m_parrot: 'The parrot is green. It can say the words that we say!', p_parrot: ['Say hello!', 'Say hello to the parrot!'], d_parrot: 'It said hello to you!',
   n_panda: 'A panda!', m_panda: 'The panda is black and white. It eats bamboo all day!', p_panda: ['Feed the panda!', 'Give the panda some bamboo!'], d_panda: 'Crunch, crunch! Bamboo is so good!',
   'hello@girl': 'Hello! Hello!', 'monkey@boy': 'Ooh ooh! Ah ah!', 'crunch@boy': 'Yum yum yum!',
-  t_hear: ['Who is this?', 'Listen well! Who makes this sound? Find that animal!'], y_hear: 'Yes! That was the tiger!', t_food: ['Who eats this?', 'Look, bamboo! Who eats bamboo? Find that animal!'], y_food: 'Yes! The panda eats bamboo!', t_nose: ['Whose trunk is this?', 'Somebody has a very long nose! Who is it? Find that animal!'], y_nose: 'Yes! The elephant has a long trunk!', seek: 'Hmm, not this one! Keep looking!',
-  album: ['Tap your favourite photo!', 'Look, this is your photo album! Which animal do you love the most? Tap it!'], home: 'What a wonderful trip! You are a real explorer!'
+  t_hear: ['Who is this?', 'Listen well! Who makes this sound? Find that animal!'], y_hear: 'Yes! That was the tiger!', t_food: ['Who eats this?', 'Look, bamboo! Who eats bamboo? Carry it to that animal!'], y_food: 'Yes! The panda eats bamboo!', t_nose: ['Whose trunk is this?', 'Somebody has a very long nose! Who is it? Find that animal!'], y_nose: 'Yes! The elephant has a long trunk!', seek: 'Hmm, not this one! Keep looking!',
+  album: ['Give your heart!', 'Look, this is your photo album! Which animal do you love the most? Give it your heart!'], home: 'What a wonderful trip! You are a real explorer!'
 };
 const roar = async (s, e) => { sfx.roar(); e && s.act(e, 'cheer', 800); await s.wait(1300); }, trumpet = async (s, e) => { sfx.trumpet(); e && s.act(e, 'grow', 800); await s.wait(1300); };
 const water = (s, e) => { sfx.splash(); s.act(e, 'jump', 700); burstAt(e, { n: 34, power: 1.500, kind: 'dot', colours: ['#8fd8ff', '#fff', '#4fb4f4'] }); };
@@ -30,14 +30,14 @@ export default {
   steps: trip({
     vehicle: bus, road: 'hills', gate, friends: ['rabbit', 'cat', 'girl'], zones: ['garden', 'jungle', 'river'],
     spots: [
-      { id: 'elephant', name: 'Elephant', art: 'elephant', zone: 0, at: [36, 70, 34, 70], w: 40, play: doTrick(3, water) },
-      { id: 'peacock', name: 'Peacock', art: 'k_peacock', zone: 0, at: [76, 74, 80, 64], w: 32, idle: 'sway', play: doTrick(2, (s, e, k) => { sfx.note(k); s.act(e, 'spin', 900); burstAt(e, { n: 26, kind: 'petal', colours: ['#38b6a3', '#3f7fe8', '#ffd34d'] }); }) },
+      { id: 'elephant', name: 'Elephant', art: 'elephant', zone: 0, at: [36, 70, 34, 70], w: 40, play: doRub(3, water) },
+      { id: 'peacock', name: 'Peacock', art: 'k_peacock', zone: 0, at: [76, 74, 80, 64], w: 32, idle: 'sway', play: doRub(2, (s, e, k) => { sfx.note(k); s.act(e, 'spin', 900); burstAt(e, { n: 26, kind: 'petal', colours: ['#38b6a3', '#3f7fe8', '#ffd34d'] }); }) },
       { id: 'monkey', name: 'Monkey', art: 'monkey', zone: 1, at: [24, 52, 20, 52], w: 30, play: feed('banana') },
-      { id: 'tiger', name: 'Tiger', art: 'k_n_tiger', zone: 1, at: [54, 76, 52, 74], w: 34, play: doTrick(2, (s, e) => { sfx.roar(); s.act(e, 'cheer', 800); }) },
-      { id: 'parrot', name: 'Parrot', art: 'parrot', zone: 1, at: [82, 36, 84, 40], w: 25, idle: 'sway', play: doTrick(1, (s, e) => { s.act(e, 'jump'); sfx.boing(); }) },
+      { id: 'tiger', name: 'Tiger', art: 'k_n_tiger', zone: 1, at: [54, 76, 52, 74], w: 34, play: together(roar) },
+      { id: 'parrot', name: 'Parrot', art: 'parrot', zone: 1, at: [82, 36, 84, 40], w: 25, idle: 'sway', play: together((s, e) => { s.act(e, 'jump'); return s.say('hello@girl'); }) },
       { id: 'panda', name: 'Panda', art: 'panda', zone: 2, at: [54, 74, 50, 74], w: 36, play: feed('bamboo') }
     ],
     sounds: { elephant: trumpet, tiger: roar, monkey: s => s.say('monkey@boy'), parrot: s => s.say('hello@girl'), panda: s => s.say('crunch@boy'), peacock: null },
-    tasks: [{ ask: 't_hear', hear: 'tiger', find: 'tiger', yes: 'y_hear' }, { ask: 't_food', find: 'panda', yes: 'y_food', show: '<img src="assets/img/bamboo.webp" alt="">' }, { ask: 't_nose', find: 'elephant', yes: 'y_nose', show: '<svg viewBox="0 0 80 50"><path d="M4 6Q34 2 40 24T70 38" fill="none" stroke="#8a9099" stroke-width="15" stroke-linecap="round"/><path d="M4 6Q34 2 40 24T70 38" fill="none" stroke="#aab0ba" stroke-width="10" stroke-linecap="round"/><path d="M24 4l-3 9M35 11l-8 6M42 24l-9 3M50 32l-3 8" stroke="#8a9099" stroke-width="2"/></svg>' }]
+    tasks: [{ ask: 't_hear', hear: 'tiger', find: 'tiger', yes: 'y_hear' }, { ask: 't_food', find: 'panda', yes: 'y_food', food: true, show: '<img src="assets/img/bamboo.webp" alt="">' }, { ask: 't_nose', find: 'elephant', yes: 'y_nose', show: '<svg viewBox="0 0 80 50"><path d="M4 6Q34 2 40 24T70 38" fill="none" stroke="#8a9099" stroke-width="15" stroke-linecap="round"/><path d="M4 6Q34 2 40 24T70 38" fill="none" stroke="#aab0ba" stroke-width="10" stroke-linecap="round"/><path d="M24 4l-3 9M35 11l-8 6M42 24l-9 3M50 32l-3 8" stroke="#8a9099" stroke-width="2"/></svg>' }]
   })
 };
