@@ -43,7 +43,7 @@ export const copy = moves => async s => {
 export const jumps = counts => async s => {
   floor(s); const me = dancer(s, [50, 52, 50, 50]); await s.ask('jump');
   for (const n of counts) {
-    const tiles = Array.from({ length: n }, (_, i) => s.put(`<b class="tile">${i + 1}</b>`, { at: [50 + (i - (n - 1) / 2) * 13, 89, 50 + (i - (n - 1) / 2) * 18, 77], w: upright() ? 14 : 15, z: 6, delay: i * 90, cls: 'pad' })), run = async () => { tiles.forEach(t => t.classList.remove('counted')); for (let i = 0; i < n; i++) { const h = me.jump(); await s.wait(calm ? 50 : 560); tiles[i].classList.add('counted'); s.sparkle(tiles[i], { n: 8 }); await Promise.all([h, s.say('n' + (i + 1))]); await s.wait(350); } };
+    const tiles = Array.from({ length: n }, (_, i) => s.put(`<b class="tile">${i + 1}</b>`, { at: [50 + (i - (n - 1) / 2) * 13, 89, 50 + (i - (n - 1) / 2) * 18, 77], w: upright() ? 14 : 15, z: 6, delay: i * 90, cls: 'pad' })), run = async () => { tiles.forEach(t => t.classList.remove('counted')); for (let i = 0; i < n; i++) { const h = me.jump(); await s.wait(calm ? 50 : 560); tiles[i].classList.add('counted'); s.sparkle(tiles[i], { n: 8 }); await Promise.all([h, s.count((i + 1))]); await s.wait(350); } };
     await s.say('w' + n); await run(); s.ask('j' + n); await s.wait(1700); await run(); await finished(s, run); s.ui.caption(''); s.cheer(me.e); await s.say('y' + n); tiles.forEach(t => s.leave(t)); await s.wait(350);
   }
   await s.praise();

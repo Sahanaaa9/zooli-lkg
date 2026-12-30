@@ -8,7 +8,7 @@ const lines = {
   ...LINES,
   open: 'Hello, hello! Stand up, and make some space! Today we will move, and learn!', watch: 'Watch me!',
   t_wave: ['Wave!', 'Now you! Wave your hand up high!'], t_toes: ['Touch your toes!', 'Now you! Stretch up high, and then touch your toes!'], t_clap: ['Clap your hands!', 'Now you! Clap your hands with me!'],
-  jump: "Let's jump, and count our jumps!", w2: 'First, watch! Two jumps!', j2: ['Jump 2 times!', 'Now you! Jump two times with me!'], y2: 'Two jumps!', w3: 'Now watch! Three jumps!', j3: ['Jump 3 times!', 'Now you! Jump three times with me!'], y3: 'Three jumps!', w5: 'Ooh, five jumps! Watch!', j5: ['Jump 5 times!', 'Now you! Jump five times with me!'], y5: 'Five jumps! You are so strong!',
+  jump: "Let's jump, and count our jumps!", w1: 'First, watch! One jump!', j1: ['Jump 1 time!', 'Your turn! One big jump!'], y1: 'One jump!', w2: 'And now, two jumps!', j2: ['Jump 2 times!', 'Your turn! Jump two times!'], y2: 'Two jumps!',
   sound: 'This is the letter B. B says buh! When a word begins with buh, clap your hands!', still: 'If it does not begin with buh, stand still, like a statue!',
   c_ball: 'Ball! Buh, ball! Clap, or stand still?', r_ball: 'Yes! Ball begins with B!', c_cat: 'Cat! Clap, or stand still?', r_cat: 'Yes! Cat does not begin with B!', c_book: 'Book! Clap, or stand still?', r_book: 'Yes! Buh, book!', c_sun: 'Sun! Clap, or stand still?', r_sun: 'Yes! Sun does not begin with B!', c_banana: 'Banana! Clap, or stand still?', r_banana: 'Yes! Buh, banana!',
   dirs: "Let's move left, right, up and down! Do it with me, and slide your finger the same way!", go_left: ['Left!', 'Step to the left!'], go_right: ['Right!', 'Step to the right!'], go_up: ['Up!', 'Stretch up, up, up!'], go_down: ['Down!', 'Go down, down, down!'],
@@ -18,8 +18,8 @@ const lines = {
   own: ['Make your own dance!', 'And now, make your very own dance! Give me three pictures!'], mine: 'Here comes your dance! Everybody, dance!', star: 'Wow! You are a dancing star!'
 };
 export default {
-  id: 'move-count', way: 'move', title: 'Move and count', subject: 'Numbers, sounds and directions', group: 'ways', lang: 'en', packs: ['move-count', 'shared'], lines, praise: PRAISE.slice(0, 6), sticker: 'a_wavearms', soft: true,
-  steps: [copy([['wave', 't_wave'], ['clap', 't_clap'], ['toes', 't_toes']]), jumps([2, 3, 5]), claps('B', [['ball', 'ball', true], ['cat', 'cat', false], ['book', 'book', true], ['sun', 'sun', false], ['banana', 'banana', true]]), steps(),
+  id: 'move-count', way: 'move', title: 'Move and count', subject: 'Numbers, sounds and directions', group: 'ways', lang: 'en', packs: ['move-count', 'shared'], lines, praise: PRAISE.slice(0, 12), sticker: 'a_wavearms', soft: true,
+  steps: [copy([['wave', 't_wave'], ['clap', 't_clap'], ['toes', 't_toes']]), jumps([1, 2]), claps('B', [['ball', 'ball', true], ['cat', 'cat', false], ['book', 'book', true], ['sun', 'sun', false], ['banana', 'banana', true]]), steps(),
     animals([{ art: 'frog', id: 'frog', act: 'hop', as: 'jump' }, { art: 'elephant', id: 'elephant', act: 'stomp', as: 'stamp' }, { art: 'bluebird', id: 'bird', act: 'flap', as: 'up', sound: () => sfx.whoosh() }]),
     dance([['clap', 'clap'], ['stamp', 'a_stamp'], ['jump', 'a_wavearms'], ['turn', 'a_dance']], [2, 3])]
 };

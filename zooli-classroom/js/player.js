@@ -1,5 +1,5 @@
 /* Runs one lesson from its opening to its ending: the classroom blackboard, activities, progress dots, voice buttons, celebration. */
-import { Stage, node } from './stage.js';
+import { Stage, node, deal } from './stage.js';
 import { wake, hush, sfx, loadPack } from './audio.js';
 import { mountFx, confetti, burstAt, calm } from './fx.js';
 import { read, write, settings } from './progress.js';
@@ -69,6 +69,8 @@ export class Player {
       write(this.lesson.id, { step: this.at, steps: this.lesson.steps.length, tries: p.tries + s.tries });
       this.opts.onProgress?.(read(this.lesson.id));
       this.star(this.at - 1); this.caption('');
+      if (this.lesson.lines.next1 && this.at % 2 && this.at < this.lesson.steps.length) await s.say(deal(['next1', 'next2', 'next3', 'next4']));      /* not every time */
+      if (me !== this.runId) return;
       await s.clear();
     }
     if (this.open && me === this.runId) this.finish();
@@ -93,7 +95,7 @@ export class Player {
     sfx.win(); confetti(); setTimeout(() => s.alive && confetti(70), 1500);
     /* a place for the sticker of each lesson of this group (the first six, or the seven after them). The ones still to win are a chalk question mark */
     const every = Object.values(this.opts.all || { [L.id]: L }), all = every.filter(l => l.group === L.group);
-    const spots = all.length > 6 ? [[9, 36, 14, 60], [22, 57, 38, 60], [9, 79, 62, 60], [91, 36, 86, 60], [78, 57, 26, 75], [91, 79, 50, 75], [27, 28, 74, 75]] : [[10, 42, 20, 60], [25, 60, 50, 60], [10, 77, 80, 60], [90, 42, 20, 75], [75, 60, 50, 75], [90, 77, 80, 75]];
+    const spots = all.length > 6 ? [[9, 36, 14, 60], [22, 57, 38, 60], [9, 79, 62, 60], [91, 36, 86, 60], [78, 57, 26, 75], [91, 79, 50, 75], [27, 28, 74, 75]] : all.length < 4 ? [[13, 42, 20, 64], [13, 76, 50, 66], [87, 59, 80, 64]] : all.length < 5 ? [[14, 44, 20, 62], [14, 76, 20, 78], [86, 44, 80, 62], [86, 76, 80, 78]] : [[10, 42, 20, 60], [25, 60, 50, 60], [10, 77, 80, 60], [90, 42, 20, 75], [75, 60, 50, 75], [90, 77, 80, 75]];
     const places = all.slice(0, 7).map((l, i) => {
       const won = read(l.id).done && (l !== L || p.done), e = s.put(won ? l.sticker : '<b class="glyph pale" style="--c:#fffdf2">?</b>', { at: spots[i], w: 19, delay: 300 + i * 110, idle: won ? 'bob' : '', cls: won ? '' : 'slot', label: won ? 'Sticker' : 'A surprise', tap: () => { won ? sfx.count(i) : sfx.boing(); s.act(e, won ? 'jump' : 'no', 700); won && s.sparkle(e, { n: 12 }); } });
       return e;

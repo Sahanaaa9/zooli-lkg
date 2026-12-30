@@ -1,7 +1,7 @@
 /* The stage of one activity: puts things on screen, speaks, waits and gives hints.
    Every activity gets its own Stage. When it ends, `alive` turns false and anything still
    waiting simply never continues, so a skipped activity can never disturb the next one. */
-import { speak, hear, hush, sfx, onTalk } from './audio.js';
+import { speak, spokenUpTo, hear, hush, sfx, onTalk } from './audio.js';
 import { burstAt, calm } from './fx.js';
 import { shown, spoken, LINES, LINES_KN } from './lines.js';
 import { wipe } from './board.js';
@@ -28,6 +28,11 @@ export const onBoard = c => ON_BOARD[c] || c;
 export const glyph = (t, colour = INK.red) => `<b class="glyph" style="--c:${onBoard(colour)}">${t}</b>`;
 
 
+const AGAIN = ['again', 'again2', 'again3', 'again4', 'again5', 'again6'], NUDGE = ['nudge1', 'nudge2', 'nudge3'];
+/* Takes the next one from a shuffled pile, so nothing is heard twice until all have been heard. The piles last from lesson to lesson. */
+const piles = {};
+export const deal = list => { const k = list.join(), last = piles[k]?.last; let p = piles[k]?.left; if (!p?.length) { p = shuffle(list); if (p.at(-1) === last && p.length > 1) p.unshift(p.pop()); } const id = p.pop(); piles[k] = { left: p, last: id }; return id; };
+
 const ACTS = {
   jump: [{ transform: 'none' }, { transform: 'translateY(6%) scale(1.08,.9)', offset: .15 }, { transform: 'translateY(-34%) scale(.95,1.07)', offset: .5 }, { transform: 'translateY(3%) scale(1.07,.93)', offset: .82 }, { transform: 'none' }],
   no: [0, -7, 7, -5, 5, 0].map(d => ({ transform: `translateX(${d}%) rotate(${d / 2}deg)` })),
@@ -45,9 +50,8 @@ const ENTER = {
 
 export class Stage {
   constructor(root, lesson, ui) {
-    Object.assign(this, { root, lesson, ui, alive: true, tries: 0, praised: 0, miss: 0, sfx });
+    Object.assign(this, { root, lesson, ui, alive: true, tries: 0, praised: 0, miss: 0, wins: 0, sfx });
     this.el = node('div', 'stage'); root.append(this.el);
-    this.praiseAt = Math.random() * 5 | 0;
     this.lastTouch = performance.now(); this.hints = 0;
     this.touch = () => { this.lastTouch = performance.now(); this.hideHand(); };
     addEventListener('pointerdown', this.touch, true); addEventListener('keydown', this.touch, true);
@@ -63,8 +67,10 @@ export class Stage {
   /* ── time and voice ── */
   wait(ms) { return new Promise(r => setTimeout(r, ms)).then(() => this.alive ? 0 : never); }
   /** Speaks a line. After a teaching line there is a quiet moment to take it in; cheers and numbers carry straight on. */
-  say(id) { if (!this.alive) return never; if (id === 'again') id = ['again', 'again2', 'again3'][this.miss++ % 3]; const line = this.lesson.lines[id];
+  say(id) { if (!this.alive) return never; if (id === 'again') id = deal(AGAIN); const line = this.lesson.lines[id];
     return speak(id, shown(line), this.lesson.packs).then(async v => { if (v && !(id in LINES) && !(id in LINES_KN)) await this.wait(grasp(spoken(line))); return this.alive ? v : never; }); }
+  /** waits until the voice has come this far (0 to 1) in the line it is speaking */
+  upTo(share) { return spokenUpTo(share).then(() => this.alive ? 0 : never); }
   /** plays a real recording, assets/sound/animals/<name>.mp3 */
   hear(name) { if (!this.alive) return never; return hear(name).then(v => this.alive ? v : never); }
   /** What the speaker button and the hints play. An activity about sounds sets `replay` to play its sound instead. */
@@ -74,8 +80,10 @@ export class Stage {
   /** after a miss the praise is for not giving up */
   praise() {
     const p = this.tries > this.praised && this.lesson.lines.try1 ? ['try1', 'try2', 'try3'] : this.lesson.praise; this.praised = this.tries;
-    return this.say(p[this.praiseAt++ % p.length]);
+    return this.say(deal(p));
   }
+  /** Says a counted number. Quick little fingers do not cut a number short: the next one waits for its turn. */
+  count(n) { return this.counting = (this.counting || Promise.resolve()).then(() => this.say('n' + n)).then(async v => { await this.wait(200); return v; }); }
 
   /* ── things on the stage ── */
   /** what: picture name or html. o: at [x, y, portraitX, portraitY] in %, w (size in stage units), h,
@@ -119,7 +127,7 @@ export class Stage {
   cheer(e) { if (this.alive) cheer(this.root, e); }
   clap(e) { if (this.alive) clap(this.root, e); }
   /** right: chime, sparkles, a cheer, and the thing itself is happy */
-  right(e, quiet) { sfx.good(); this.cheer(e); if (e) { burstAt(e); this.act(e, 'cheer', 700); } this.hints = 0; return quiet ? Promise.resolve() : this.praise(); }
+  right(e, quiet) { sfx.good(); this.cheer(e); if (e) { burstAt(e); this.act(e, 'cheer', 700); } this.hints = 0; return quiet || (this.tries === this.praised && this.wins++ % 2) ? this.wait(quiet ? 0 : 500) : this.praise(); }
   /** not yet: a soft sound and a little shake, never a red cross */
   wrong(e) { this.tries++; sfx.soft(); if (e) this.act(e, 'no', 420); }
 
@@ -132,7 +140,7 @@ export class Stage {
     this.hints++; const [a, b] = [].concat(h);
     if (!a || !a.isConnected) return;
     this.showHand(a, b);
-    if (this.hints % 3 === 2 && this.asked) this.repeat();
+    if (this.hints % 3 === 2 && this.asked) (this.hints % 6 === 5 && this.lesson.lines.nudge1 ? this.say(deal(NUDGE)) : Promise.resolve(true)).then(v => v && this.repeat());      /* now and then a kind word comes first */
     this.lastTouch = performance.now();
   }
   showHand(a, b) {

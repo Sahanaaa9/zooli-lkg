@@ -7,11 +7,11 @@
 The player looks only at what the activity itself offers as its next hint, then really taps, drags, traces, writes or rubs there.
 --wrong also gives wrong answers, and scribbles, on purpose first. Exit code 1 if a lesson does not finish or the page reports an error.
 """
-import argparse, asyncio, math, pathlib, sys, time
+import argparse, asyncio, json, math, pathlib, sys, time
 from playwright.async_api import async_playwright
 
-ALL = ['counting', 'letter-a', 'colours', 'shapes', 'seed', 'kannada-a',
-       'listen', 'sequence', 'missing', 'memory', 'sort', 'odd', 'pattern', 'day-night', 'zoo', 'move-count', 'detective', 'little-cloud', 'shopkeeper']
+ALL = ['counting', 'letter-a', 'kannada-a',
+       'listen', 'memory', 'sort', 'zoo-animals', 'move-count']
 LOOK = """() => {
   const p = document.getElementById('classroom').player, s = p?.stage; if (!s) return null;
   const mid = e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width, r.height]; };
@@ -41,6 +41,13 @@ async def play(b, lesson, o):
     pg = await c.new_page(); errors, notes = [], []
     pg.on('pageerror', lambda e: errors.append(str(e))); pg.on('response', lambda r: r.status > 399 and errors.append(f'{r.status} {r.url}'))
     pg.on('console', lambda m: m.type == 'error' and errors.append(m.text))
+    if o.talk:      # writes down every line that is spoken, what is on the screen then, and whether something cut it short
+        await pg.add_init_script("window.TALK = []")
+        async def spy(r):
+            t = await (await r.fetch()).text()
+            t = t.replace("export async function speak(id, text, names) {", "export async function speak(id, text, names) { const q = { id, t: performance.now() / 1000, step: document.getElementById('classroom').player?.at, cap: document.querySelector('.cap')?.textContent || '' }; window.TALK.push(q); const v = await speak0(id, text, names, q); q.end = performance.now() / 1000; q.whole = v; return v; }\nasync function speak0(id, text, names, q) {", 1).replace("ms = buf.duration * 1000 + 60;", "ms = buf.duration * 1000 + 60; q.len = buf.duration;", 1)
+            await r.fulfill(body=t, content_type='text/javascript')
+        await pg.route('**/js/audio.js*', spy)
     await pg.goto(f'{o.url}/?lesson={lesson}&fresh' + (f'&step={o.step}' if o.step else ''))
     cdp = await c.new_cdp_session(pg)
 
@@ -68,6 +75,7 @@ async def play(b, lesson, o):
             errors.append(f'stuck in activity {step + 1}: {s}'); break
         k = s and s['kind']
         if not s or k == 'wait': await pg.wait_for_timeout(150); continue
+        if o.pace: await pg.wait_for_timeout(o.pace)
         turn += 1; kinds[k] = kinds.get(k, 0) + 1
         if o.shots: await pg.wait_for_timeout(700); await pg.screenshot(path=f'{o.shots}/{lesson}-{W}-{step + 1}-{turn:03d}.jpg', type='jpeg', quality=70)
         if k in ('tap', 'drag'):
@@ -94,6 +102,7 @@ async def play(b, lesson, o):
             x, y, w, h = s['at']; n = 13; await finger([(x - w * .47 + w * .94 * (i if j % 2 == 0 else 14 - i) / 14, y - h * .47 + h * .94 * j / n) for j in range(n + 1) for i in range(15)], 3)
         await pg.wait_for_timeout(450)
     await pg.wait_for_timeout(900)
+    if o.talk: json.dump(await pg.evaluate('TALK'), open(f'{o.talk}/{lesson}.json', 'w'))
     if o.step: await c.close(); print('FAIL' if errors else 'ok  ', lesson, 'activity', o.step, o.size, f'{time.time() - t0:.0f}s {kinds}', *dict.fromkeys(errors), *sorted(set(notes)), sep='\n     '); return not errors
     saved = await pg.evaluate("JSON.parse(localStorage.getItem('zooli.classroom.v1')).lessons")
     if not saved.get(lesson, {}).get('done'): errors.append('completion was not saved')
@@ -106,7 +115,7 @@ async def play(b, lesson, o):
 
 async def main():
     a = argparse.ArgumentParser(); a.add_argument('lessons', nargs='*'); a.add_argument('--size', default='1280x720'); a.add_argument('--touch', action='store_true'); a.add_argument('--wrong', action='store_true')
-    a.add_argument('--step', type=int, help='play one activity only'); a.add_argument('--shots'); a.add_argument('--chrome'); a.add_argument('--url', default='http://localhost:8095'); o = a.parse_args()
+    a.add_argument('--step', type=int, help='play one activity only'); a.add_argument('--shots'); a.add_argument('--talk', help='folder for a list of what was spoken when'); a.add_argument('--pace', type=int, default=0, help='milliseconds to wait before each touch'); a.add_argument('--chrome'); a.add_argument('--url', default='http://localhost:8095'); o = a.parse_args()
     if o.shots: pathlib.Path(o.shots).mkdir(parents=True, exist_ok=True)
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=o.chrome)

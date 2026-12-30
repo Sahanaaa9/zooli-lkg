@@ -30,7 +30,10 @@ async function write(s) {
   s.ask('tr'); const t = await trace(s, o); s.act(t, 'cheer', 800); s.ui.caption(''); const w = Object.keys(A_THINGS); await popOut(s, w, i => s.say(A_THINGS[w[i]])); await s.right(t); await s.clear();
 }
 
-const ALONE = { d: ['M50 2L14 98', 'M50 2L86 98', 'M28 64H72'], colour: INK.yellow };
+/* every way a small child may write it: a pointed, round or flat top, the bar high or low, and the small a */
+export const ALONE = { d: ['M50 2L14 98', 'M50 2L86 98', 'M28 64H72'], colour: INK.yellow, easy: true, quest: true,
+  also: [['M16 98V40C16 -10 84 -10 84 40V98', 'M18 60H82'], ['M36 4L14 98', 'M36 4H64L86 98', 'M26 60H74'], ['M50 2L14 98', 'M50 2L86 98', 'M18 84H82'], ['M50 2L14 98', 'M50 2L86 98', 'M36 40H64'], ['M76 44C64 24 18 26 18 65C18 102 66 104 76 76', 'M78 32V98'], ['M24 26C30 0 78 2 78 36V98', 'M78 52C50 46 22 52 22 76C22 102 66 102 78 78']],
+  not: [['M12 4H88V96H12Z'], ['M50 2L10 98H90Z'], ['M50 2A45 48 0 1 0 50.100 2'], ['M15 2V98', 'M85 2V98', 'M15 50H85'], ['M20 2V98', 'M20 2C86 0 86 50 20 50C96 50 96 98 20 98']] };
 /* words with a hole in them: write the missing A */
 async function missing(s) {
   for (const [k, rest] of [['ant', 'nt'], ['apple', 'pple'], ['k_arrow', 'rrow']]) {

@@ -39,13 +39,13 @@ export const serve = d => async s => {
     const put = (g, e) => {
       const full = (has[g.id] || 0) >= want[g.id]; if (!want[g.id] || full) { busy = true; s.wrong(bag); s.act(who, 'no', 500); s.say((full ? 'many' : 'other') + i + v).then(() => { busy = false; }); return false; }
       has[g.id] = (has[g.id] || 0) + 1; e.remove(); const m = document.createElement('img'); m.src = `assets/img/${g.art}.webp`; m.className = 'inbag'; m.style.cssText = `left:${4 + q % 3 * 27}%;top:${-16 - (q / 3 | 0) * 18}%`; bag.querySelector('.act').prepend(m); q++; sfx.count(has[g.id] - 1); s.act(bag, 'munch', 350); if (short()) fresh(g);
-      s.say('n' + has[g.id]).then(v2 => { if (v2 && !short() && !off) { bag.classList.add('beat'); s.ui.caption('Give the bag!'); s.asked = 'give'; s.say('give'); } }); return true;
+      s.count(has[g.id]).then(v2 => { if (v2 && !short() && !off) { bag.classList.add('beat'); s.ui.caption('Give the bag!'); s.asked = 'give'; s.say('give'); } }); return true;
     };
     d.goods.forEach(fresh); s.help(() => { if (busy || off) return null; const m = short(); return m ? [d.goods.find(g => g.id === m[0]).now, bag] : [bag, who]; });
     await new Promise(sold => draggable(s, bag, () => [who], () => { if (busy || off) return false; if (short()) { busy = true; s.act(who, 'no', 500); s.wrong(bag); s.say('few' + i + v).then(() => { busy = false; }); return false; } off = true; sold(); return true; }));
     s.help(null); s.ui.caption(''); loose.forEach(e => s.leave(e)); bag.classList.remove('beat'); s.glideTo(bag, who, 550, .3, .22); s.leave(ask); s.right(who, true); await s.wait(700);
     /* the money goes into the till, coin by coin */
-    const coins = Array.from({ length: p.coins }, (_, k) => s.put('coin', { at: [52 + k * 7.5, 65, 40 + k * 13, 62 - k % 2 * 4], w: tall ? 14 : 13, z: 8, delay: k * 130, button: true, label: 'A coin' })); s.ask(i ? 'coin' : 'pay'); await sweep(s, coins, (e, k) => { sfx.coin(); s.glideTo(e, box, 380).then(() => { s.leave(e, 200); s.act(box, 'jump', 350); }); s.say('n' + k); }); await s.wait(900); s.ui.caption(''); await s.say('bye' + i + v); [who, bag].forEach(e => { e.style.transition = 'left 1s, opacity 1s'; e.style.setProperty('--x', 130); e.style.setProperty('--px', 150); setTimeout(() => e.remove(), 1000); }); await s.wait(900);
+    const coins = Array.from({ length: p.coins }, (_, k) => s.put('coin', { at: [52 + k * 7.5, 65, 40 + k * 13, 62 - k % 2 * 4], w: tall ? 14 : 13, z: 8, delay: k * 130, button: true, label: 'A coin' })); s.ask(i ? 'coin' : 'pay'); await sweep(s, coins, (e, k) => { sfx.coin(); s.glideTo(e, box, 380).then(() => { s.leave(e, 200); s.act(box, 'jump', 350); }); s.count(k); }); await s.wait(900); s.ui.caption(''); await s.say('bye' + i + v); [who, bag].forEach(e => { e.style.transition = 'left 1s, opacity 1s'; e.style.setProperty('--x', 130); e.style.setProperty('--px', 150); setTimeout(() => e.remove(), 1000); }); await s.wait(900);
   }
   await s.praise();
 };

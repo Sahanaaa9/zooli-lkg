@@ -53,7 +53,7 @@ async function pairs(s) {
 async function show(s) {
   const at = grid(4, { wide: 4, tall: 2, gap: 23, y: 55, pgap: 44, py: 48, pdy: 30 }), ks = ['star', 'cat', 'cat', 'star'], cs = ks.map((k, i) => ({ k, el: flipCard(s, k, { at: at[i], w: 30, from: 'top', delay: i * 90 }) })), hand = async i => { s.showHand(cs[i].el); await s.wait(850); turn(s, cs[i].el, true); await s.wait(700); };
   await s.ask('show'); await hand(0); await hand(1); await s.say('notsame'); turn(s, cs[0].el, false); turn(s, cs[1].el, false); await s.wait(600);
-  const h = s.say('same'); await hand(3); await hand(0); await h; for (const i of [0, 3]) { cs[i].el.classList.add('paired'); s.act(cs[i].el, 'cheer', 700); s.sparkle(cs[i].el); } s.sfx.good(); await s.wait(700);
+  await hand(3); const h = s.say('same'); await s.upTo(.3); await hand(0); await h; for (const i of [0, 3]) { cs[i].el.classList.add('paired'); s.act(cs[i].el, 'cheer', 700); s.sparkle(cs[i].el); } s.sfx.good(); await s.wait(700);
   s.ask('turn'); const left = [cs[1], cs[2]]; let n = 0; s.help(() => left.find(c => !c.on)?.el); await new Promise(go => left.forEach(c => c.el.onclick = () => { if (c.on) return; c.on = true; turn(s, c.el, true); if (++n === 2) go(); })); s.help(null); await s.wait(500);
   left.forEach(c => { c.el.classList.add('paired'); s.act(c.el, 'spin', 600); }); await s.right(cs[1].el);
 }
@@ -90,6 +90,6 @@ async function gone(s) {
 }
 
 export default {
-  id: 'memory', title: 'Flip and remember', subject: 'Memory', group: 2, lang: 'en', packs: ['memory', 'shared'],
+  id: 'memory', title: 'Flip and remember', subject: 'Memory', lang: 'en', packs: ['memory', 'shared'],
   lines, praise: PRAISE, sticker: 'balloon', scene: scene.stars, steps: [pairs, show, boards, friends, gone]
 };

@@ -1,0 +1,756 @@
+# What the voices say. One line each:  id | words
+# The feeling comes from the words (Ooh is curious, Yayyy is thrilled, a full stop is calm). A tag changes it, or lets somebody else speak:
+# [teach] [curious] [wow] [happy] [kind]   and   [cloud] [sun] [moon] [elephant] [monkey] [panda] [tiger] [parrot] [girl] [boy] [man] [woman] [gran]
+# A row of numbers (One, two, three!) is always said slowly. A line that is missing here is spoken as it is written in the lesson.
+
+## shared
+yes1 | Yayyy! You got it! You're amazing!
+yes2 | Woohoo! That's it! That's it!
+yes3 | Wow! How did you do that?
+yes4 | Yayyy! I knew you could do it!
+yes5 | Hooray! High five, my friend!
+yes6 | Whoa! Look what you did!
+yes7 | Wow! I love it! It is so beautiful!
+yes8 | Ooh! I think your finger is magic!
+yes9 | Tada! You did it all by yourself!
+yes10 | [happy] Hee hee! You are so good at this!
+yes11 | Boom! Just like that!
+yes12 | [happy] You make me want to dance!
+yes13 | [curious] Ooh, clever! Very, very clever!
+yes14 | [happy] Oh, that was fun!
+try1 | [happy] You kept trying, and look! You did it!
+try2 | Yayyy! You did not give up! I am so proud of you!
+try3 | [happy] There it is! I knew you would find it!
+again | [kind] Hmm. Let's take another look. I know you can figure this out!
+again2 | [kind] Ooh, so close! Let's try one more time, together!
+again3 | [kind] Oopsie! That's okay! Shall we have another go?
+again4 | [kind] Almost! Take your time. I am right here with you.
+again5 | [curious] Hmm, not this one. I wonder which one it could be?
+again6 | [kind] Good try! Look slowly. What do you see?
+watch | [kind] Good try! Watch the chalk with me. Then it is your turn!
+nudge1 | [kind] I am right here with you. Let's do it together!
+nudge2 | [curious] Psst! Look at the little hand. It wants to help you!
+nudge3 | [kind] Take your time, my friend. There is no hurry.
+next1 | Woohoo! Another adventure is waiting for us! Let's go!
+next2 | [curious] Ooh! I wonder what comes next. Come with me!
+next3 | [happy] This is so much fun! Shall we see what is next?
+next4 | [curious] Psst! I have another surprise for you!
+fin | Yayyy! Hooray! You finished the whole lesson! [happy] You are a superstar!
+gift | [curious] Ooh! What is this? A surprise, just for you! Go on, tap it!
+got | Tada! A brand new sticker! And it is all yours!
+pick | [happy] Hello, hello, my friend! I am so happy you are here! [curious] Ooh, where shall we go today? You choose!
+resume | Yayyy! You came back! [happy] I missed you! Shall we play?
+
+## counting
+open | [happy] Hello, hello, little explorer! [curious] Ooh, I have a magic chalk! Will you tap it for me?
+dust | [curious] Ooh! Something is hiding under the dust! Can you rub it, and find out?
+hi | Wow! Numbers! They were hiding from us! [happy] Hee hee! Let's meet them!
+b1 | [happy] This is number one! [teach] It stands up tall, like a pencil.
+c1 | [curious] Look, one little sun! Can you tap it, and wake it up?
+e1 | [happy] One sun! Good morning, sun!
+w1 | [happy] Ready, little artist? Let's write number one together! [teach] Start at the green dot.
+p1 | [happy] Bzzz! One busy bee!
+b2 | [happy] And this is number two! [teach] It has a round neck, like a swan.
+c2 | [happy] Ready? Let's count the birds together! [teach] Tap each one, slowly.
+e2 | [happy] Two birds! Tweet, tweet!
+w2 | [curious] Can you write number two with me? [teach] Start at the green dot.
+p2 | [happy] Two fluffy ducklings! Quack, quack!
+all | Wow! One, and two! You know them both!
+f1 | [curious] Uhoh! I hear a rumbling tummy! It is the monkey! [happy] Can you give one banana? Then tap the green tick!
+f2 | [happy] And here is a hungry rabbit! Two carrots, please! [teach] Then tap the green tick.
+yum1 | [monkey] Yum, yum, yum! One banana! Thank you!
+yum2 | [happy] Crunch, crunch! Two carrots! What a happy rabbit!
+more | [kind] Ooh, still a little bit hungry! Can we give some more?
+less | [happy] Ha ha ha! That is too many! My tummy will pop! [kind] Shall we take one back?
+m1 | [curious] Who is this? How many ducklings can you see? [happy] Write the number, all by yourself!
+m2 | [happy] Ribbit, ribbit! Jumpy frogs! [curious] How many are there? Can you write the number?
+
+## letter-a
+open | [happy] Hello, hello, my friend! [curious] Psst! The magic chalk has a secret for you! Will you tap it?
+hi | Wow! It is the letter A! [happy] Say hello to A!
+tickle | [curious] Shh! I think the A is ticklish! [happy] Can you tickle it? Tap, tap, tap!
+apple | [happy] Apple! Crunch!
+ant | [happy] Ant! Tiny and strong!
+arrow | [happy] Arrow! Whoosh!
+tr | [happy] Ready, little artist? Let's draw the letter A together! [teach] Start at the green dot.
+x_ant | [curious] Uhoh! The ant has lost its first letter! [happy] Can you help? Write the A!
+x_apple | [curious] Ooh! Now the apple needs its A! [happy] Can you write it?
+x_arrow | [happy] One more to save! The arrow needs its A, too!
+
+## colours
+open | [happy] Hello, hello, little artist! [curious] Ooh, look, three bright chalks! Which one do you like? Tap it!
+l_red | [happy] Red! Like a yummy, crunchy apple!
+l_blue | [happy] Blue! Like a bouncy, bouncy ball!
+l_yellow | [happy] Yellow! Like the big, warm sun!
+hi | Wow! Our blackboard is so colourful now!
+m1 | [curious] Ooh! It is magic time! Can you pour the blue and the yellow into the bowl?
+m2 | [happy] More magic, please! Let's pour the red and the yellow!
+m3 | [curious] Psst! Last one! Pour the red and the blue. Something magic is coming!
+g1 | [curious] Hmm! What colour will they make? What do you think?
+find | [curious] Ooh! Shall we find out?
+right | Yayyy! You guessed it!
+wow | Whoa! Surprise!
+stir | [happy] Now stir it with your finger! Round and round and round! Wheee!
+green | Wow! Green! [teach] Blue and yellow make green.
+orange | Wow! Orange! [teach] Red and yellow make orange.
+purple | Whoa! Purple! [teach] Red and blue make purple.
+fw1 | [curious] Ooh, look at the night sky! It is waiting for you! [happy] Pick a colour, and draw with light!
+fw2 | [curious] Psst! Now the sky is magic! Draw one little line, and watch!
+fw3 | [happy] Now draw anything you like! A star? A flower? Or a funny face? Hee hee!
+fw4 | [curious] Ooh! What will you draw this time?
+fire | [curious] Are you ready, little artist? [happy] Press the big rocket!
+up | [happy] Three, two, one! [wow] Whoosh!
+wow1 | Wow! Look! You painted the whole sky!
+wow2 | Whoa! Look at that! A giant flower of light!
+wow3 | Boom! That was amazing! My socks are dancing!
+show | [curious] And now, the big moment! [happy] Your very own firework show!
+showend | Hooray! What a show! Everybody is clapping for you!
+again_ | [happy] Oh, that was so much fun! [curious] Shall we make one more?
+
+## shapes
+open | [happy] Hello, hello, little explorer! [curious] Ooh, the chalk wants to play! Will you tap it?
+hi | [curious] Psst! The chalk will draw some shapes. And each one has a secret!
+t_circle | [happy] Round and round and round it goes! [wow] Tada! A circle!
+t_square | [teach] One, two, three, four sides. [happy] A square!
+t_triangle | [teach] One, two, three sides. [happy] A triangle!
+w_circle | [curious] Ooh! What could this circle turn into? Shall we tap it?
+w_square | [curious] Knock knock! Who is hiding in the square? Tap it, and see!
+w_triangle | [curious] Hmm! And what could the triangle be? Let's find out!
+i_circle | Surprise! It is a football!
+i_square | Wow! It is a window! [happy] Peekaboo!
+i_triangle | Tada! It is a tent! [happy] Shall we go camping?
+q_circle | [curious] Where, oh where, is the circle? Can you find it?
+q_square | [curious] Hmm! Which one is the square? Can you tap it?
+q_triangle | [curious] And who is the triangle? Can you spot it?
+photos | [curious] Ooh, look, three photos! Shapes are hiding inside! Which one shall we open?
+s_circle | [happy] The wheels are circles! Round and round they go!
+s_square | [curious] A square box. Hmm, who is inside? [wow] Boing! Hello, rabbit!
+s_triangle | [happy] The sail is a triangle! Off we go, over the sea!
+s_end | [happy] Circle! Square! Triangle!
+m_circle | [happy] Look, a circle! It is round, like a ball! [curious] What happens if you tap it?
+r_circle | [happy] Wheee! There it goes! Circles can roll!
+m_square | [happy] Ready to count? Tap every side of the square with me!
+r_square | Wow! Four sides! [teach] And they are all the same.
+m_triangle | [happy] And now the triangle! Tap every side with me!
+r_triangle | Wow! Three sides! [happy] That is a triangle!
+d_circle | [happy] Let's draw a circle together! Round and round, back to the start!
+d_square | [curious] Shall we draw a square now?
+d_triangle | [happy] And now, a pointy triangle!
+me_circle | [curious] Ooh! Can you draw a circle, all by yourself? [happy] I know you can!
+me_triangle | [curious] And can you draw a triangle, all by yourself?
+me_square | [happy] And now, your very own square!
+s1 | [curious] Hmm! Which one is a circle? Can you find it?
+s2 | [curious] Someone here is a square! Who is it?
+s3 | [curious] And where is a triangle hiding?
+s4 | [curious] Which one is round, like a circle?
+o1 | [happy] Tick tock! The clock is a circle!
+o2 | [happy] Yes! The window is a square!
+o3 | [happy] Yes! The tent is a triangle!
+o4 | [happy] Goal! The football is round!
+b1 | Yayyy! Building time! [happy] Can you put every shape in its place?
+k1 | Wow! You built a house! [curious] Can I come and live there?
+b2 | Woohoo! Now, let's build a rocket!
+k2 | [happy] Three, two, one! [wow] Blast off!
+
+## seed
+open | [happy] Hello, hello, little gardener! [curious] I know a story, and it starts very, very small! Will you tap the chalk?
+dust | [curious] Shh! Something is hiding in the soil! What could it be? Rub, rub, rub!
+hi | Wow! A tiny seed! [curious] What will it turn into? Let's watch!
+t1 | [teach] First, the roots grow. Down, down, down!
+t2 | [happy] Then the stem grows! Up, up, up!
+t3 | [happy] Then come the leaves! Hello, leaves!
+t4 | [curious] And then, [wow] wow! A flower!
+paint | [curious] Can you tap the flower, and give it some colour?
+ours | Yayyy! Now let's grow our very own plant!
+dig | [happy] Can you put the little seed in its bed?
+cover | [happy] Now a warm blanket of soil! Tap, tap, tap!
+night | [kind] Shh. Good night, little seed. Sleep well.
+need | [kind] Oh, the little seed is thirsty and cold. [curious] What does it need to grow? Can you find two things?
+rain | Yayyy! Splish, splash! [teach] A seed needs water.
+sun | [happy] Ahh, so warm! [teach] A seed needs sunshine.
+no_shoes | [happy] Shoes? Ha ha ha! Seeds have no feet!
+no_cheese | [happy] Cheese? Hee hee! Seeds do not eat cheese!
+no_cap | [happy] A cap? Ha ha! Where is the head?
+g1 | [happy] Can you tap the cloud, and make it rain?
+g2 | [happy] And now the sun! Tap it, and make it shine!
+g3 | [curious] Ooh, it is thirsty again! Some more rain, please!
+g4 | [happy] One more time! Hello, sun! Can you tap it?
+a1 | Pop! [happy] Hello, little sprout!
+a2 | Wow! It is growing leaves!
+a3 | [curious] Ooh, look! A bud! Something is hiding inside!
+a4 | Wow! A flower! [happy] You grew a flower!
+parts | [curious] Look, the plant is glowing! What could this be? Tap a glowing part!
+t_roots | [happy] The roots! [teach] They drink water from the soil. Slurp!
+t_stem | [happy] The stem! [teach] It holds the plant up tall.
+t_leaf | [happy] A leaf! [teach] Leaves love the sunshine.
+t_flower | [happy] The flower! [teach] Bees love to visit it. Bzzz!
+w_roots | [curious] Where are the roots? Can you find them?
+w_stem | [curious] And where is the stem?
+w_leaf | [curious] Can you spot a leaf?
+w_flower | [curious] And where is the flower?
+trp | [happy] Ready, little artist? Let's draw the plant! [teach] Start with the roots, and go up to the flower.
+drew | Wow! You drew a whole plant!
+al_stem | [happy] Now you draw, all by yourself! A tall stem, straight up!
+al_leaf | [happy] And now, a little leaf!
+al_flower | [happy] And on top, a big, round flower!
+mine | [curious] Ooh, look, look! [wow] Your drawing is growing!
+order | [happy] Now you are the storyteller! [curious] What came first? Can you put the pictures in order?
+o1 | [happy] First, a tiny seed!
+o2 | [happy] Then, a little sprout!
+o3 | [happy] Then, green leaves!
+o4 | [curious] And then, [wow] tada! A flower!
+
+## listen
+open | [curious] Shh! Can you hear that? Someone is hiding! Tap a bush, and listen!
+more | [curious] Hee hee! Who else is hiding? Shall we try another bush?
+is_dog | [happy] It's a dog! The dog says woof!
+is_cow | [happy] It's a cow! The cow says moo!
+is_cat | [happy] It's a cat! The cat says meow!
+is_frog | [happy] It's a frog! The frog says ribbit!
+is_bird | [happy] It's a bird! The bird sings and tweets!
+is_rooster | [happy] It's a rooster! He says cock a doodle doo! [curious] What a noisy one!
+met | Hooray! You found all six friends! [happy] Shall we play a game with them?
+show | [curious] Listen, the radio plays a sound! [teach] First we listen. Then we find the animal.
+heard | [happy] I heard moo! It was the cow!
+turn | Yayyy, your turn! [curious] Who makes this sound?
+who | [curious] Ooh, listen! Who could that be?
+listen | [curious] Shh! Open your big ears!
+b_dog | [happy] Woof, woof! It is the dog!
+b_cow | [happy] Yes! It is the cow!
+b_cat | [happy] You found the cat!
+b_frog | [happy] Boing! It is the frog!
+b_bird | [happy] Yes! The little bird!
+b_rooster | [happy] Good morning, rooster! That is right!
+n_dog | [kind] Hmm, that is the dog. Listen, the dog sounds like this.
+n_cow | [kind] Hmm, that is the cow. Listen, the cow sounds like this.
+n_cat | [kind] Hmm, that is the cat. Listen, the cat sounds like this.
+n_frog | [kind] Hmm, that is the frog. Listen, the frog sounds like this.
+n_bird | [kind] Hmm, that is the bird. Listen, the bird sounds like this.
+n_rooster | [kind] Hmm, that is the rooster. Listen, the rooster sounds like this.
+boxes | [curious] Uhoh! The sounds are stuck in boxes! Tap a box to hear it. [happy] Then carry it to its animal!
+notme | [kind] Hmm, not this one! Shall we tap the box, and listen again?
+barn | [curious] Knock knock! Who is in the barn? Let's listen!
+end | Wow! You remembered every sound! [happy] What super ears you have!
+
+## sequence
+open | [happy] Hello, hello, little builder! [curious] Shall we build some stairs? Tap the star!
+s1 | [happy] One block! [curious] Shall we add one more? Tap the star!
+s2 | [happy] One, two! One more, please!
+s3 | [happy] One, two, three! And one more!
+s4 | [happy] One, two, three, four! Can you add one more?
+s5 | [happy] One, two, three, four, five!
+climb | Wow! [teach] Each step is one more. [happy] Up, up, up we go!
+order | [teach] One, two, three, four, five. [happy] That is the number order!
+show | [curious] Uhoh! The numbers are all mixed up! [teach] One goes first.
+two | [teach] After one comes two. [happy] Can you put it on the train?
+three | [happy] And after two comes three!
+t3 | Yayyy, your turn, little driver! [happy] Can you put one, two and three on the train?
+t5 | Whoa! A long, long train! [happy] Can you put all the numbers in order?
+h1 | [kind] This is the first wagon. We always start with one.
+h2 | [kind] Let's think together. One. And then?
+h3 | [kind] Count with me. One, two. And then?
+h4 | [kind] Count with me. One, two, three. And then?
+h5 | [kind] Count with me. One, two, three, four. And then?
+go | Hooray! All aboard! [happy] Choo choo! Off we go!
+g | [curious] Oh! The numbers went home! Only ladybirds are here. [happy] Can you put the smallest group on the lowest step?
+gh1 | [kind] This little step is for just one ladybird.
+gh2 | [kind] This step is for two ladybirds.
+gh3 | [kind] This step is for three ladybirds.
+gh4 | [kind] This step is for four ladybirds.
+gh5 | [kind] And the top step is for five ladybirds!
+gd | Wow! One more on every step! [happy] The ladybirds love it!
+hop | [happy] Ribbit! The frog wants to hop home, from one to five! [curious] Where does it hop first?
+hop2 | [happy] Hop again! Count the flowers this time, from one flower to five!
+frog | Hooray! The frog is home! [happy] Ribbit! Thank you!
+
+## missing
+open | [curious] Ooh! What a pretty butterfly! Can you tap her, and say hello?
+wind | [curious] Uhoh! Whoosh! The wind took her wing!
+back | [kind] Oh dear, she cannot fly with one wing. Can you tap the wing, and bring it back?
+fly | Hooray! Look at her fly! [happy] She says thank you!
+show | [curious] Hmm, look at this house. Something is missing! [happy] The roof! Watch, it fits just here!
+turn | [happy] Yayyy, your turn! [curious] What is missing from the flower? Can you bring it back?
+f_flower | [happy] Hooray! The flower has its petals back!
+f_car | [happy] Vroom, vroom! Four good wheels again!
+f_cat | [happy] Meow! There is my tail!
+f_elephant | [elephant] Ahh! Now I can hear you!
+f_umbrella | [happy] Now we can hold it! Let it rain!
+f_rabbit | [happy] Boing! Two long, long ears!
+f_bus | [happy] Beep beep! The bus can go!
+f_mango | [happy] Yummy! The mango has its leaf!
+f_butterfly | [happy] Flutter, flutter! Two wings again!
+f_house | [happy] A roof! Now nobody gets wet!
+q_car | [curious] Uhoh! The car cannot go! Which piece will fix it?
+q_cat | [curious] Hmm! Something is missing from the cat. Can you find it?
+q_umbrella | [curious] How can we hold this umbrella? Can you find the missing piece?
+no | [kind] Ooh, almost! Look at the empty place. What shape is it?
+puz | [curious] Oh, look! This picture fell into four pieces! [happy] Can you put it together?
+puz2 | Woohoo! Here is one more puzzle for you!
+whole | Hooray! All the pieces fit! [happy] What a beautiful picture!
+d_house | [curious] Uhoh! This house has no roof! [happy] Can you draw a triangle on top?
+d_wheel | [curious] This wagon cannot roll! [happy] Can you draw a round wheel?
+d_window | [curious] Ooh, it is so dark in here! [happy] Can you draw a square window?
+drew_house | [happy] A triangle roof! Now it is a cosy house!
+drew_wheel | [happy] A round wheel! Off it goes!
+drew_window | [happy] A square window! Hello, sunshine!
+look | [curious] Look very, very carefully! Can you remember this picture?
+gone | [curious] Uhoh! Something ran away! What was there?
+mem | Wow! You remembered! [happy] What super eyes you have!
+
+## memory
+open | [happy] Hello, hello, my friend! [curious] Ooh, these cards have secrets! Will you tap one?
+tap | [curious] Ooh! And what is under this one? Tap another card!
+pair | Wow! Two the same! [happy] That is called a pair!
+find | [curious] Hmm! Which two are twins? Can you tap them both?
+yespair | Yayyy! They found each other! [happy] Two the same make a pair!
+show | [curious] Shh! Now the cards are hiding! [teach] We turn two at a time.
+notsame | [teach] A star and a cat. Not the same. We turn them back, and remember where they are.
+same | [happy] A star! [curious] And I remember where the other star was. [wow] Tada! A pair!
+turn | [happy] Yayyy, your turn! Can you find the other pair?
+b4 | [happy] Four cards, and two pairs are hiding! [curious] Turn two cards. Are they twins?
+b6 | [curious] Ooh! Now there are six cards! Can you find three pairs?
+b8 | Whoa! Eight cards! [curious] Look slowly, and remember!
+peek | [curious] Not twins! Remember where they are!
+peek2 | [happy] Good looking! Now you know those two!
+peek3 | [kind] Not yet! Keep them in your mind.
+done | Hooray! You found all the pairs! [happy] They are so happy together!
+go | [happy] These cards are best friends! The rabbit loves the carrot. [curious] Who else goes together?
+rabbit | [happy] Crunch, crunch! The rabbit eats the carrot!
+monkey | [monkey] Yum! I love my banana!
+bee | [happy] Bzzz! The bee visits the flower!
+mouse | [happy] Squeak! The mouse loves the cheese!
+look | [curious] Look at these things! Can you remember them all?
+gone | [curious] Uhoh! Something is gone! Which one was here?
+here | [kind] Hmm, this one is still here! Look again. Who is gone?
+never | [kind] Hee hee, that one was not here! Think again!
+mem | Wow! You remembered! [happy] What a super memory!
+
+## sort
+open | [happy] Hello, hello, little helper! [curious] Ooh, three baskets! What is inside? Tap one!
+o_red | [happy] The red basket is for red things! Like a little red ladybird!
+o_blue | [happy] The blue basket is for blue things! Like a bouncy blue ball!
+o_yellow | [happy] The yellow basket is for yellow things! Like a shiny yellow star!
+more | [curious] And what about the others? Tap another basket!
+know | [teach] Red with red, blue with blue, yellow with yellow. [happy] That is called sorting!
+show | [curious] Hmm! Where does the apple go? [happy] The apple is red! So it goes into the red basket!
+turn | [happy] Yayyy, your turn! [curious] What colour is the umbrella? Where does it go?
+all | [curious] Uhoh, what a mess! [happy] Can you help me tidy up? Every colour has its own basket!
+h_red | [kind] Hmm, look. It is red. Where is the red basket?
+h_blue | [kind] Hmm, look. It is blue. Where is the blue basket?
+h_yellow | [kind] Hmm, look. It is yellow. Where is the yellow basket?
+neat | Hooray! So neat and tidy! [happy] Everything is sorted by colour!
+
+## odd
+open | [happy] Hello, hello, little detective! [curious] Who lives in this circle? Tap them, and see!
+apple | [happy] An apple! It is a fruit!
+banana | [happy] A banana! It is a fruit, too!
+mango | [happy] Mmm, a mango! Also a fruit!
+group | [teach] They are all fruits. [happy] They belong together!
+visit | [curious] Beep beep! Who is this? A bus! Hmm, is a bus a fruit?
+bye | [happy] Ha ha! No! We cannot eat a bus! [teach] It is the odd one out. [happy] Tap it, and say bye bye!
+show | [curious] A cow, a dog, a cat, and a ball. Three are animals. One is not!
+ball | [happy] It is the ball! [teach] The ball is the odd one out.
+turn | [happy] Yayyy, your turn! [curious] Three belong together! Who does not?
+q | [curious] Hmm! Who does not belong here?
+q2 | [curious] Look at all four. Can you find the odd one out?
+h1 | [kind] Hmm, that is a fruit, and there are more fruits. What can we not eat?
+e1 | [happy] The bus! [teach] Apple, banana and mango are fruits. The bus is not!
+h2 | [kind] Hmm, that one can drive, and so can two others. Who cannot drive?
+e2 | [happy] Boing! The rabbit hops! [teach] The car, the bus and the train can drive.
+h3 | [kind] Hmm, that is an animal. Which one is not alive?
+e3 | [happy] The umbrella! [teach] The cat, the frog and the cow are animals.
+h4 | [kind] Hmm, that is a shape. Who is not a shape?
+e4 | [happy] Quack! The duckling is an animal! [teach] Circle, square and triangle are shapes.
+h5 | [kind] Hmm, that one can fly. Who cannot fly?
+e5 | [happy] Ha ha! Elephants cannot fly! [teach] The bird, the bee and the butterfly can.
+j1 | [curious] Now the other way round! These are all animals. Who wants to join them?
+j2 | [curious] Yummy! These are all fruits. Which one can join them?
+j3 | [curious] Look carefully. These are all round. Which one can join them?
+jn1 | [kind] Hmm, that is not an animal. Can you see an animal?
+jn2 | [kind] Hmm, that is not a fruit. Can you see a fruit?
+jn3 | [kind] Hmm, that one has corners. Can you see a round one?
+jy1 | [happy] Welcome, rabbit! You are an animal, too!
+jy2 | [happy] Welcome, apple! You are a fruit, too!
+jy3 | [happy] Welcome, ball! You are round, too!
+win | [curious] Knock knock! Who is there? Open all the windows!
+r1 | [curious] Now look. Who does not belong here?
+rh1 | [kind] Hmm, that is a circle. Can you see a different shape?
+re1 | [happy] Three circles, and one square! [teach] The colour did not matter.
+rh2 | [kind] Hmm, that one is yellow. Who is not yellow?
+re2 | [happy] The apple is red! [teach] The sun, the banana and the duckling are yellow.
+rh3 | [kind] Hmm, that is something we wear. What do we not wear?
+re3 | [happy] Ha ha! Who wears a carrot? [teach] We wear the cap, the shoes and the necklace.
+end | Wow! [happy] You are a super, super thinker!
+
+## pattern
+open | [happy] Hello, hello, my friend! [curious] These balls can sing! Will you tap them, one after another?
+blue_ | [curious] What comes next? [wow] Blue!
+what | [curious] What comes next?
+pat | [teach] It goes again, and again, and again. [happy] That is a pattern!
+show | [happy] Let's say it together!
+turn | [happy] Yayyy, your turn! Say it with me!
+q1 | [curious] Ooh, shapes! [happy] Say it with me!
+q2 | [happy] Mmm, fruits! Say it with me!
+q3 | [curious] Ooh, now there are three friends! Listen!
+q4 | [curious] Psst, this one is tricky! Listen well!
+hint | [kind] Hmm. Let's say the pattern together.
+why | [happy] Listen! It goes again and again, like a song!
+worm | [curious] Look, a wiggly caterpillar! [happy] Let's help it grow!
+worm2 | [happy] Hee hee, here is its friend!
+grew | Whoa! Look how long it is!
+own | [happy] Now you make a pattern! [curious] Which two pictures do you like?
+own2 | [happy] Ooh, lovely! And one more!
+mine | Hooray! You made your very own pattern! [happy] Again and again and again!
+gap | [curious] Uhoh! Someone is missing in the middle. Who was here?
+gap2 | [curious] Oh! Now two are missing! Say the pattern with me. Can you fill them in?
+end | Wow! [happy] Now you can see patterns everywhere!
+
+## day-night
+open | [happy] Hello, hello, my friend! [curious] Shh! Somebody is sleeping behind the hill! Can you pull them up into the sky?
+sun1 | [sun] Good morning! I am the sun! Did you sleep well?
+sun2 | [happy] The sun is big and bright! [teach] When the sun shines, it is day.
+sun4 | Wow! Look, the flowers woke up! [happy] They love the sun!
+bye | [sun] Ahh, what a lovely day! Now I am sleepy. Bye bye!
+moon0 | [curious] Ooh! It is dark now. Who is hiding there? Can you pull them up?
+moon1 | [moon] Good evening, little one. I am the moon.
+moon2 | [curious] The moon glows softly. [teach] When the sky is dark, it is night.
+stars | [curious] Shh! The stars are still sleeping. Slide your finger over them, and wake them up!
+all | [happy] The sun in the day! [curious] The moon and the stars at night!
+pull | [curious] Psst! Do you want to make the night? Pull the sun slowly across the sky!
+set | Wow! Look at the colours! [teach] The sun is going down. This is the sunset.
+pullm | [curious] It is getting dark. Pull up the moon, and see who comes out!
+night | Whoa! You made the night!
+pulls | [curious] Shh! The sun is still snoring! [happy] Can you pull it up, and wake it?
+day | [happy] Good morning, everybody! You made the day!
+turns | [teach] Day, then night, then day again. [happy] Every single day!
+who | [happy] Look! Here it is day. [curious] And here it is night. [happy] Our friends are looking for their home. Can you help them?
+a_bird | [happy] Tweet, tweet! A bird! [curious] When does it wake up? In the day, or at night?
+a_owl | [curious] Hoo, hoo! An owl! When does the owl wake up?
+a_butterfly | [happy] A butterfly! [curious] When does it like to fly?
+a_bat | [curious] Ooh, a bat! It sleeps upside down! When does it wake up?
+a_bee | [happy] Bzzz! A busy bee! [curious] When does it visit the flowers?
+a_firefly | [curious] A firefly! It carries a little light! When does it glow?
+y_bird | [happy] Yes! The bird wakes up with the sun, and sings!
+y_owl | [curious] Hoo! Yes! [teach] The owl sleeps all day, and wakes up at night.
+y_butterfly | [happy] Yes! Butterflies love the warm sunshine!
+y_bat | [curious] Swoosh! [teach] Bats fly at night, and sleep in the day.
+y_bee | [happy] Yes! Bees visit the flowers in the day!
+y_firefly | Wow! Look at it glow! [teach] Fireflies shine in the dark night.
+n_day | [kind] Shh, it is dark here, and this friend is fast asleep! Shall we try the sunny side?
+n_night | [kind] Oh, it is too bright here! This friend is sleeping! Shall we try the side with the moon?
+friends | [happy] Some friends wake up in the day! [curious] And some friends wake up at night!
+do1 | [happy] What do we do in the day? [curious] And what do we do at night? [happy] Give each picture to the sun, or to the moon!
+do2 | [curious] Ooh, here are some more pictures!
+y_breakfast | [happy] Yummy! We eat breakfast in the morning!
+y_sleeping | [kind] Shh. We sleep at night. Sweet dreams!
+y_school | [happy] Hello, teacher! We go to school in the day!
+y_playing | [happy] We play outside in the day! Wheee!
+y_lamp | [curious] Click! At night it is dark, so we turn on the lamp!
+y_wakeup | [happy] Good morning! We wake up in the morning!
+d_day | [kind] Hmm, we do this when the sun is up. Shall we give it to the sun?
+d_night | [kind] Hmm, we do this when it is dark. Shall we give it to the moon?
+did | Wow! That is our whole day, and our whole night!
+look | [curious] Ooh, look at this picture! What can you see? [teach] Tap the green tick when you are ready.
+look2 | [curious] Here is another one! Look everywhere! [teach] Tap the green tick when you are ready.
+hide | [happy] Whoosh! Cheeky clouds! They are hiding it!
+q_sky | [curious] Hmm! What was in the sky? The sun, or the moon?
+q_who | [curious] And who was in the picture? Can you tap two friends?
+one | [happy] Yes! [curious] And who else?
+q_when | [curious] Was it day, or was it night?
+peek | [curious] Shall we peek?
+there | Yayyy! You remembered everything!
+w_day | [happy] Yes! It was day!
+w_night | [curious] Yes! It was night!
+
+## zoo
+open | [happy] Hello, hello, little explorer! We are going to the zoo today! [curious] Our friends want to come, too! Can you carry them to the bus?
+board | Yayyy! Everybody is in the bus!
+go | [happy] Seat belts on? Ready? Pull the bus along the road, and off we go!
+there | Hooray! We are at the zoo!
+look | [curious] Ooh! I can hear animals! Slide the picture, and look around. [happy] When you see somebody, tap them and say hello!
+next | [curious] Shh! Who else lives here? Let's look around!
+found_all | Wow! You met all the animals! [happy] They all like you!
+n_elephant | Whoa! An elephant!
+m_elephant | [elephant] Hello, little friend! This is my trunk. I drink with it, and I wash with it!
+p_elephant | [happy] It is bath time! [curious] Can you rub the elephant, and make it nice and clean?
+d_elephant | [elephant] Ha ha ha! That tickles!
+n_peacock | Wow! A peacock!
+m_peacock | [curious] Look at the feathers! They are blue and green!
+p_peacock | [curious] Psst! Stroke the feathers gently. I think it wants to dance!
+d_peacock | Wow! So beautiful! [teach] Peacocks love to dance in the rain.
+n_monkey | [happy] Hee hee! A monkey!
+m_monkey | [monkey] Hello! I live in the trees! Swing, swing, swing!
+p_monkey | [monkey] I am so hungry! Banana? Please, please, please!
+d_monkey | [monkey] Yummy! You are my best friend!
+n_tiger | [curious] Shh! A tiger!
+m_tiger | [tiger] I am the tiger! I live in the jungle! Do you like my stripes?
+p_tiger | [tiger] Can you roar like me? One, two, three, roar!
+d_tiger | [tiger] Whoa! You are louder than me!
+n_parrot | [happy] A parrot!
+m_parrot | [curious] The parrot is green, and it loves to copy us! It says everything we say!
+p_parrot | [happy] Say hello to the parrot! Hello!
+d_parrot | [happy] Hee hee! It said hello to you!
+n_panda | [happy] Aww! A panda!
+m_panda | [panda] Hello. I am a panda. I eat bamboo all day. Munch, munch.
+p_panda | [panda] Mmm, bamboo! Can I have some, please?
+d_panda | [panda] Crunch, crunch! So good! Thank you!
+hello@girl | [parrot] Hello! Hello! Pretty parrot!
+t_hear | [curious] Shh! Who makes this sound? Can you find that animal?
+y_hear | [happy] Yes! It was the tiger! What a big voice!
+t_food | [curious] Ooh, bamboo! Who loves to eat bamboo? [happy] Can you carry it over?
+y_food | [panda] For me? Oh, thank you! I love bamboo!
+t_nose | [curious] Hee hee! Somebody has a very, very long nose! Who could it be?
+y_nose | [elephant] It is me! It is my trunk! Ha ha!
+seek | [kind] Hmm, not this one! Let's keep looking!
+album | [curious] Ooh, your photo album! Which animal do you love the most? [happy] Give it your heart!
+home | [happy] What a wonderful trip! You are a real explorer! [curious] Where shall we go next time?
+
+## move-count
+open | [happy] Hello, hello, my friend! Stand up! Shake your arms, shake your legs! [curious] Are you ready to move?
+t_wave | [happy] Now you! Wave your hand up high! Hello!
+t_toes | [happy] Now you! Stretch up to the sky, and then touch your toes!
+t_clap | [happy] Now you! Clap your hands with me!
+jump | [happy] Now let's jump like popcorn, and count!
+w1 | [curious] First, watch me! One big jump!
+j1 | [happy] Your turn! One big jump! Ready?
+y1 | [wow] Boing! One jump!
+w2 | [curious] And now, watch! Two jumps!
+j2 | [happy] Your turn! Let's jump two times! Ready?
+y2 | [wow] Boing, boing! Two jumps! [happy] You are so strong!
+sound | [happy] This is the letter B! [teach] B says buh. [happy] When a word starts with buh, clap your hands!
+still | [curious] And if it does not, stand very still, like a statue! Shh!
+c_ball | [curious] Ball! Buh, ball! Shall we clap, or stand still?
+r_ball | [happy] Clap, clap! Ball starts with B!
+c_cat | [curious] Cat! Hmm! Clap, or stand still?
+r_cat | [happy] What a good statue! Cat does not start with B!
+c_book | [curious] Book! What do you think? Clap, or stand still?
+r_book | [happy] Clap, clap! Buh, book!
+c_sun | [curious] Sun! Ooh! Clap, or stand still?
+r_sun | [happy] Freeze! Sun does not start with B!
+c_banana | [curious] Banana! Clap, or stand still?
+r_banana | [happy] Clap, clap! Buh, banana! Yummy!
+dirs | [happy] Now let's go left, right, up and down! Move with me, and slide your finger the same way!
+go_left | [happy] One big step to the left!
+go_right | [happy] And one big step to the right!
+go_up | [happy] Stretch up, up, up, to the stars!
+go_down | [curious] And down, down, down, like a tiny mouse!
+ears | [curious] Ooh, now only your ears can help you! Listen, move, and slide your finger!
+is_left | [kind] Oh, that was left. Let's listen again!
+is_right | [kind] Oh, that was right. Let's listen again!
+is_up | [kind] Oh, that was up. Let's listen again!
+is_down | [kind] Oh, that was down. Let's listen again!
+zoo | [curious] Psst! Shall we turn into animals? [wow] Abracadabra!
+a_frog | [happy] Look, a jumpy frog! Ribbit!
+b_frog | [happy] Now you! Hop, hop, hop, like a frog!
+a_elephant | [happy] Look, a big, heavy elephant! Boom, boom!
+b_elephant | [happy] Now you! Stomp, stomp, like an elephant!
+a_bird | [happy] Look, a little bird! It flaps its wings!
+b_bird | [happy] Now you! Flap your arms, and fly away!
+dance | Woohoo! It's dance time! [curious] Watch me first. [happy] Then dance with me!
+your | [happy] Your turn! Shall we dance it together?
+own | [curious] And now, you make the dance! Which three pictures do you want? Give them to me!
+mine | [happy] Here comes your dance! Everybody, dance!
+star | Wow! You are a dancing star! [happy] Phew! My legs are wobbly!
+
+## detective
+open | [curious] Psst! Hello, detective! Dark shadows are hiding in the trees! Move your magnifying glass, and find out who they are!
+more | [curious] Hmm! Who else is hiding? Keep looking!
+clever | Wow! You found them all! [happy] What sharp eyes!
+f_cat | [happy] Meow! It is a cat!
+g_cat | [teach] Two pointed ears, and a long tail!
+f_umbrella | [happy] Ha ha! It is an umbrella!
+g_umbrella | [teach] It keeps us dry in the rain.
+f_butterfly | Wow! It is a butterfly!
+g_butterfly | [teach] It has two big wings.
+clue | [curious] Ooh, clues! Move your magnifying glass to a clue. What will you find?
+guess | [curious] Hmm! Do you know already? [happy] Carry your answer over, or look at one more clue!
+more1 | [curious] What do you think, detective? Make a guess, or open the last clue!
+now | [curious] Now you have all the clues! Who is it? [happy] Carry your answer over!
+try | [kind] Hmm, not that one. Good detectives keep looking! Let's open another clue!
+solved | Tada! Mystery solved!
+bush | [curious] Shh! Somebody is hiding behind this bush! Did you see it move? Who can it be?
+c_loud | [curious] Listen! Ooh, what a sound!
+c_milk | [curious] It eats grass, and it gives us milk. Mmm!
+c_tail | [curious] Look! I can see a bit of it! White, with dark spots!
+w_dog | [kind] Hmm, the dog says woof!
+w_cat | [kind] Hmm, the cat says meow!
+w_cow | [kind] Hmm, the cow says moo!
+is_cow | Surprise! It is a cow! [happy] Moo!
+about_cow | [teach] The cow lives on a farm. Her baby is called a calf.
+track | [curious] Ooh! Footprints! Somebody walked here! Slide your finger along them, and see where they go!
+whose | [curious] They stop at this bush! Whose feet are these?
+feet | [curious] Hmm! Three long toes! Who has feet like that? Can you carry them to the footprint?
+p_dog | [kind] Hmm, the dog has round, soft paws.
+p_elephant | [kind] Hee hee, the elephant has big, round feet!
+match | [kind] Look for three long toes!
+is_bird | Surprise! It is a bird! [happy] Tweet, tweet!
+about_bird | [teach] A bird has three long toes in front, to hold on to a branch.
+bag | [curious] Ooh, a mystery bag! It smells yummy! There is a fruit inside. Which one?
+c_yellow | [curious] The first clue is a colour. It is yellow!
+c_shape | [curious] It is long and curved, like a big smile!
+c_taste | [curious] You peel it, and it is soft and sweet. Monkeys love it!
+w_apple | [kind] Hmm, an apple is red and round.
+w_mango | [kind] Hmm, a mango is yellow, too. But it is not long and curved.
+is_banana | Tada! It is a banana!
+about_banana | [happy] Bananas are long, yellow and sweet! Who ate the other one? Hee hee!
+letter | [curious] Psst! A secret letter came for you, detective! One letter of the alphabet is hiding in it! The pictures will help you.
+c_ball | [curious] Buh! This is a ball!
+c_bee | [curious] Buh! This is a bee! Bzzz!
+c_book | [curious] Buh, book! Hmm! They all start with the same sound!
+w_M | [kind] Hmm, that is M. M is for mango.
+w_S | [kind] Hmm, that is S. S is for sun.
+is_B | Yayyy! It is the letter B!
+about_B | [teach] B is for ball, bee and book. [happy] You are a super detective!
+
+## little-cloud
+open | [curious] Come close, I have a story for you! Once upon a time, there was a little cloud. A very small, and very thirsty cloud!
+hi@girl | [cloud] Hello! I am Little Cloud! My tummy is empty! Will you help me find some water?
+s1 | [curious] Ooh, the sea is full of water! [happy] Can you pull the sun up high, and make the sea warm?
+s2 | [sun] Ahh! I am shining on the sea! The water gets nice and warm!
+s3 | [curious] Look! Tiny drops are going up, up, up into the sky!
+g0 | [cloud] Yummy, drops! Move me with your finger, and let's catch them!
+g3 | [happy] Look! Little Cloud is getting bigger!
+full@girl | [cloud] Yippee! I am big, and full of water! Look at my tummy!
+g6 | [teach] When a cloud is full of water, it turns grey.
+w0 | [curious] Whoosh! Here comes the wind! Where shall Little Cloud go? To the dry garden, or to the thirsty tree? [happy] You choose!
+w_garden | [cloud] Wheee! Off to the garden!
+w_tree | [cloud] Wheee! Off to the tree!
+r_garden | [kind] Oh no, the poor flowers are so thirsty! Their heads are hanging down.
+r_tree | [kind] Oh no, the poor tree is so thirsty! It has no leaves at all.
+r0 | [cloud] I can help! Move me with your finger, and I will rain on them all!
+r1 | [happy] Pitter, patter! Pitter, patter! It is raining!
+r2 | [happy] Drink, drink! Look, they are waking up!
+e_garden | Wow! All the flowers are awake! [happy] You saved the garden!
+e_tree | Wow! The tree is green again! [happy] You saved the tree!
+thanks@girl | [cloud] We did it! Thank you, my friend! I love raining!
+bow | [curious] Ooh, look! [wow] The sun and the rain made a rainbow!
+c0 | [happy] What a story! [curious] Shall we tell it once more, together?
+c1 | [curious] Who makes the sea warm? Can you put it up in the sky?
+c2 | [curious] Then the drops go up, up, up. What do they make?
+c3 | [curious] The cloud is full! What comes down?
+a_sun | [happy] The sun! It warms the sea!
+a_cloud | [happy] A cloud! The drops make a cloud!
+a_rain | [happy] Splash! The rain comes down again!
+end | [happy] And then it runs back to the sea, and it all begins again! [kind] The end.
+
+## shopkeeper
+open | [happy] Good morning, little shopkeeper! This is your very own shop! [curious] Can you pull up the shutter, and open it?
+up | Tada! Here is your shop!
+sign | [happy] And now we turn the sign, so that everybody knows!
+ready | Hooray! We are open!
+box | [curious] Ooh, a big box came for you! What could be inside?
+sort | Wow! Fruits and vegetables! [happy] Can you put each one into its own crate?
+full | Wow! What a beautiful shop! [happy] It smells so good!
+how | [happy] Can you put them into the bag? Let's count together!
+give | [happy] All ready! Can you give the bag?
+hi0@gran | Good morning, my dear! Two apples, please! I am baking a cake!
+few0@gran | Just a little more, dear. Two apples, please!
+many0@gran | Oh my! Two apples are enough for me, dear!
+other0@gran | Oh, that looks nice! But I would like apples, please!
+bye0@gran | Thank you, my dear! What a lovely shop!
+hi1@man | Hello, hello! Four bananas, please! We love bananas at home!
+few1@man | A few more, please! I need four bananas.
+many1@man | Ha ha! That is too many! Four is just right!
+other1@man | Hmm, bananas, please! Long and yellow!
+bye1@man | Thank you very much! See you tomorrow!
+hi2@girl | Hi! One mango, and three carrots, please! The carrots are for my rabbit! He is always hungry!
+few2@girl | Not yet! One mango, and three carrots, please!
+many2@girl | Oh! That is too many! Even for my rabbit!
+other2@girl | Hee hee, not that! A mango and carrots, please!
+bye2@girl | Yay, thank you! My rabbit will do a happy dance!
+pay | [curious] Ooh, shiny coins! [happy] Slide your finger over them, and put them into the till!
+coin | [happy] Clink, clink! Can you put the coins into the till?
+close | [happy] What a busy day! Look, your customers came back to say thank you!
+snack | [curious] Phew! You worked so hard! Are you hungry, too? Choose something yummy!
+healthy | Yummy! [teach] Fruits and vegetables make us strong.
+bye9@gran | Bye bye, little shopkeeper! See you tomorrow!
+
+## zoo-animals
+welcome | [wow] Hey there, little explorer! [happy] Welcome to our zoo! [curious] Are you ready to meet some amazing animals?
+open_gate | [happy] Pull the golden ring, and open the big gate! Come on, let's explore!
+inside | Wow! We are inside! [happy] Look at all the animals!
+start | [happy] They are waving at us! Let's go and say hello!
+m_lion | [wow] Whoa! Look who's here! [happy] This is Leo the lion! [curious] See the fluffy hair around his face? [teach] That is his mane!
+p_lion | [curious] Shh! Leo loves a cuddle. [happy] Can you stroke his fluffy mane?
+d_lion | [happy] Hee hee! He likes you! And his roar is so, so loud!
+m_elephant | [wow] Wow! Look at this big, big elephant! [curious] See that long nose? [teach] It is called a trunk!
+p_elephant | [happy] Can you help the elephant lift its trunk, up, up, up?
+d_elephant | [wow] Splash! A shower! [teach] The elephant drinks and washes with its trunk!
+m_giraffe | [happy] Hello, tall friend! [teach] This is a giraffe! [wow] Look at its super long neck!
+p_giraffe | [curious] Can you pull its neck up, up, up to the sky?
+d_giraffe | [wow] Whoa, so tall! [teach] With a long neck, it can eat leaves from the very top of the trees!
+m_monkey | [wow] Oopsie! Look who's jumping around! [happy] It's a monkey! [teach] Monkeys love to climb trees!
+p_monkey | [happy] Can you help the monkey swing across the trees?
+d_monkey | [wow] Wheee! [teach] The monkey swings with its long arms and its curly tail!
+m_zebra | [wow] Look at those beautiful stripes! [happy] This is a zebra! [teach] Black, white, black, white!
+p_zebra | [curious] Can you run your finger over the stripes?
+d_zebra | [curious] Listen, the stripes make music! [teach] Every zebra has its own stripes!
+come1 | [happy] Come on! Another animal friend is waiting for us!
+come2 | [curious] Ooh! I can hear somebody! Who could it be?
+come3 | [happy] This way, little explorer! Let's walk on!
+come4 | [curious] Shh! I think I see somebody over there!
+met | [wow] Hooray! You met five animal friends! [happy] Lion, elephant, giraffe, monkey, and zebra!
+h_lion | [wow] Wait! Did you hear that? [curious] Someone is hiding behind a bush! Which one is moving? [happy] Pull it away, and look!
+not_here | [happy] Oh! Only a butterfly! Hee hee! [curious] Shh, listen again!
+f_lion | [wow] Aha! It was Leo the lion! [happy] He was hiding, with his big, fluffy mane!
+h_elephant | [curious] Look, something long is waving above the leaves! Who could it be? [happy] Push the leaves away!
+f_elephant | [wow] Woohoo! You found the elephant! [happy] We could see its long trunk!
+h_giraffe | [wow] Oh my! Somebody is looking at us from above the trees! [curious] Who is so, so tall? [happy] Push the trees away!
+f_giraffe | [wow] Tada! It's the giraffe! [happy] Its neck is too long to hide!
+h_monkey | [curious] Did you see that? Somebody is jumping from tree to tree! [happy] Let's put a banana here. I wonder who will come!
+f_monkey | [happy] Ha ha ha! It is our cheeky little monkey! It smelled the banana!
+h_zebra | [curious] Hmm! I see black, and white, and black, and white! Who has stripes like that? [happy] Slide the tall grass away!
+f_zebra | [wow] Yayyy! It's the zebra! [happy] Those stripes are super for hiding in the grass!
+more1 | [curious] Shh! I think somebody else is hiding, too!
+more2 | [curious] Come on, tiptoe, tiptoe! Let's look over there!
+all_found | [wow] Woohoo! You found everybody! [happy] What sharp eyes you have!
+hungry | [curious] Oh no! Did you hear that rumbling? Some of our animal friends are hungry! [happy] Shall we help them?
+e_monkey | [curious] The monkey is hungry! What do you think it would like to eat?
+e_giraffe | [curious] And the giraffe is looking for something green, from the top of the trees!
+e_elephant | [happy] What a big tummy! [curious] The elephant would love something green, from the ground!
+try_food | [curious] Hmm! Let's try another one. What do you think our friend would like to eat?
+no_toy | [happy] Ha ha ha! We cannot eat that! [kind] Let's try another one!
+no_bone | [curious] Hmm! That is for a dog. What would our friend like?
+y_monkey | [happy] Yummy, yummy! Monkeys love bananas!
+y_giraffe | [happy] Crunch, crunch! Giraffes love fresh, green leaves!
+y_elephant | [happy] Munch, munch! Elephants eat lots and lots of grass!
+babies | [happy] Aww! Look who is coming! The baby animals want to play!
+b_lion | [curious] Look! This is a baby lion. [teach] A baby lion is called a cub!
+w_lion | [happy] Can you help this little cub find its mommy? Bring them together!
+h_lion_mom | [happy] Aww! A big hug! [teach] The mommy lion has no mane. And her baby is a cub!
+b_elephant | [happy] Oh, look at those big ears! [teach] This is a baby elephant. It is called a calf!
+w_elephant | [curious] Where is your mommy, little one? [happy] Can you take the calf to its mommy?
+h_elephant_mom | [wow] Hooray! [happy] The little calf is with its mommy!
+b_giraffe | [teach] And this is a baby giraffe! [wow] It is a baby, and it is already taller than you!
+w_giraffe | [curious] Who is its mommy? [happy] Look for the long neck, and bring them together!
+h_giraffe_mom | [happy] A kiss from way up high! The baby giraffe is so happy!
+not_mom | [kind] Hmm! That is somebody else's mommy! [curious] Who looks just like the baby?
+v_elephant | [happy] It's time to move! Look, the elephant swings its long trunk! Swish, swish!
+g_elephant | [happy] Stand up! Swing your arm like a trunk! Swish, and swish!
+n_elephant | [wow] Woohoo! What a wonderful elephant you are!
+v_monkey | [happy] Boing, boing! The monkey is jumping!
+g_monkey | [happy] Jump like a monkey! Up, and up, and up!
+n_monkey | [happy] Ha ha ha! You jump so high, little monkey!
+v_penguin | [curious] Ooh, who is this? [happy] A penguin! It walks with a funny little waddle!
+g_penguin | [happy] Arms down, feet together, and waddle, waddle, waddle!
+n_penguin | [happy] Hee hee! What a cute little penguin!
+v_giraffe | [wow] And look at the giraffe! [happy] It stretches up tall, up to the clouds!
+g_giraffe | [happy] Stand on your toes, and stretch up tall! Up, up, up!
+n_giraffe | [wow] Whoa! You are as tall as a giraffe! [happy] Phew, what fun!
+jeep | [wow] Beep beep! [happy] Our safari jeep is here! Jump in!
+drive | [happy] Pull the jeep, and off we go, to say hello to our friends again!
+who_trunk | [curious] Look, two friends! Who has a long, long trunk?
+r_elephant | [happy] Yes! The elephant has a long trunk! Hello, big friend!
+who_roar | [curious] Ooh! Did you hear that? Who makes a big, big roar?
+r_lion | [wow] That's Leo! [happy] The lion makes a big roar!
+who_neck | [curious] Look up, up, up! Who has a long neck?
+r_giraffe | [wow] The giraffe! [happy] It is looking down at us!
+who_stripes | [curious] Black, white, black, white! Who has beautiful stripes?
+r_zebra | [happy] Yes, the zebra! Bye bye, stripy friend!
+i_lion | [happy] Hello, Leo! You have a fluffy mane!
+i_elephant | [happy] Hello, elephant! You have a long trunk!
+i_giraffe | [happy] Hello, giraffe! You have a long neck!
+i_monkey | [happy] Hello, monkey! You have a curly tail!
+i_zebra | [happy] Hello, zebra! You have stripes!
+explorer | [wow] Yayyyy! You did it, little explorer! You met all our animal friends! You are now a Zoo Explorer!
+bye | [happy] Here is your Zoo Explorer badge! Wear it with a big smile!

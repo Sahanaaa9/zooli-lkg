@@ -93,6 +93,6 @@ async function recall(s) {
 }
 
 export default {
-  id: 'listen', title: 'Listen and guess', subject: 'Animal sounds', group: 2, lang: 'en', packs: ['listen', 'shared'],
+  id: 'listen', title: 'Listen and guess', subject: 'Animal sounds', lang: 'en', packs: ['listen', 'shared'],
   lines, praise: PRAISE, sticker: 'dog', scene: scene.meadow, steps: [meet, show, guess, boxes, recall]
 };

@@ -10,11 +10,11 @@ const B = c => shape('circle', c), IT = { red: B('red'), blue: B('blue'), yellow
 const lines = {
   ...LINES,
   open: ['Tap the balls!', 'Hello, hello! Tap the balls, one after another! Listen to the song!'], red: 'Red', blue: 'blue', yellow: 'yellow', green: 'green', circle: 'circle', square: 'square', triangle: 'triangle', apple: 'apple', banana: 'banana', sun: 'sun', moon: 'moon', star: 'star', cat: 'cat', dog: 'dog', flower: 'flower', leaf: 'leaf',
-  pat: 'Red, blue, red, blue. It goes again and again. That is a pattern!',
-  show: ['What comes next?', 'Let us say it. Red, blue, red, blue, red. What comes next? Blue!'], turn: ['What comes next?', 'Yay, your turn! Say it with me, and find what comes next!'],
-  q1: ['What comes next?', 'Circle, square, circle, square. What comes next?'], q2: ['What comes next?', 'Apple, banana, apple, banana. What comes next?'], q3: ['What comes next?', 'Wow, now there are three friends! Sun, moon, star, sun, moon. What comes next?'], q4: ['What comes next?', 'Careful, this one is tricky! Cat, cat, dog, cat, cat. What comes next?'],
+  what: ['What comes next?', 'What comes next?'], blue_: 'What comes next? Blue!', pat: 'It goes again and again. That is a pattern!',
+  show: ['What comes next?', 'Let us say it together!'], turn: ['What comes next?', 'Yay, your turn! Say it with me!'],
+  q1: ['What comes next?', 'Ooh, shapes! Say it with me!'], q2: ['What comes next?', 'Mmm, fruits! Say it with me!'], q3: ['What comes next?', 'Wow, now there are three friends!'], q4: ['What comes next?', 'Careful, this one is tricky!'],
   hint: 'Hmm, let us say the pattern together.', why: 'Listen! It goes again and again.',
-  worm: ['Grow the caterpillar!', 'This caterpillar grows in a pattern. Yellow, green, yellow, green. Give it the next ball!'], worm2: ['Red, red, blue!', 'Here is another one! Red, red, blue. Red, red, blue. What comes next?'], grew: 'Wow! Look how long it is!',
+  worm: ['Grow the caterpillar!', 'Look, a caterpillar! Let us help it grow!'], worm2: ['Red, red, blue!', 'Here is its friend!'], grew: 'Wow! Look how long it is!',
   own: ['Choose two for your own pattern', 'Now make your own pattern! Choose any two pictures!'], own2: ['Woo hoo! And one more!', 'And one more!'], mine: 'Hooray! You made a pattern! It goes again and again!',
   gap: ['Fill the empty place', 'Oh! One is missing in the middle. Which one was here?'], gap2: ['Fill the empty places', 'Now two are missing! Say the pattern, and fill them in.'], end: 'Wow! You can see patterns everywhere now!'
 };
@@ -29,18 +29,19 @@ async function chant(s, es, ks, voice = true) { const kinds = [...new Set(ks)]; 
 async function song(s) {
   s.ui.caption('Tap the balls!'); s.asked = 'open'; cord(s, 50, 45); const ks = ['red', 'blue', 'red', 'blue', 'red', 'blue'], at = line(6, 50, 45), es = ks.map((k, i) => s.put(look(k), { at: at[i], w: size(6), idle: 'bob', delay: i * 110, from: 'top', button: true, label: k + ' ball' })); let n = 0, done; const all = new Promise(r => done = r);
   s.help(() => es[n]); es.forEach((e, i) => e.onclick = async () => { if (i !== n) return s.act(e, i < n ? 'jump' : 'no'); n++; s.act(e, 'jump'); s.sfx.note(i % 2); s.sparkle(e, { n: 12 }); s.glide(e, [at[i][0], i % 2 ? 60 : 42, at[i][2], i % 2 ? 52 : 40], 300); const h = s.say(ks[i]); if (n === 6) { s.help(null); await h; done(); } });
-  await all; s.ui.caption(''); s.say('pat'); for (let r = 0; r < 2; r++) await chant(s, es, ks, false); await s.wait(1800);
+  await all; s.ui.caption(''); await s.wait(400); await chant(s, es, ks); await s.say('pat');
 }
 
 /* A row with empty places. ks: the whole pattern, holes: which are empty, extra: things that do not belong */
-async function puzzle(s, ks, holes, extra, ask, { watch, first } = {}) {
+async function puzzle(s, ks, holes, extra, ask, { watch } = {}) {
   cord(s); const n = ks.length, at = line(n), w = size(n), es = ks.map((k, i) => holes.includes(i) ? null : s.put(look(k), { at: at[i], w, delay: i * 90, button: true, label: k, tap: e => { s.act(e, 'jump'); s.sfx.note([...new Set(ks)].indexOf(k)); } }));
   const hs = holes.map(i => ({ i, key: ks[i], el: s.put('<i></i>', { at: at[i], w, delay: i * 90, cls: 'want', button: true, label: 'Empty place' }) })), bits = shuffle([...holes.map(i => ks[i]), ...extra]), low = row(bits.length, { gap: 22, y: 82, pgap: 92 / Math.max(3, bits.length), py: 73 });
   const ps = bits.map((k, i) => ({ key: k, el: s.put(look(k), { at: low[i], w: 22, delay: 500 + i * 110, idle: 'bob', button: true, label: k }) })), fit = p => p.el.style.setProperty('--w', w);
-  const until = holes[0], said = s.ask(ask);
+  /* the voice reads exactly what is on the cord, while each thing jumps, and then asks */
+  const until = holes[0], between = until < n - 1, end = between ? ask : watch ? 'blue_' : 'what', read = async () => await chant(s, es.slice(0, until), ks) && await s.say(end);
+  let said; if (between) said = s.ask(ask); else { s.ui.caption(lines.what[0]); s.asked = ask; s.replay = read; said = s.wait(700).then(() => s.say(ask)).then(v => v && read()); }
   if (watch) { await said; const p = ps.find(q => q.key === hs[0].key); await demo(s, p.el, hs[0].el); fit(p); hs[0].el.dataset.full = 1; es[until] = p.el; s.sfx.good(); s.sparkle(p.el); }
   else {
-    if (first) { await said; }
     await fill(s, ps, hs, { onDrop: (p, h) => { fit(p); es[h.i] = p.el; }, onWrong: async () => { if (await s.say('hint')) { let stop = es.findIndex(e => !e); await chant(s, es.slice(0, stop < 0 ? n : stop), ks); } } });
   }
   ps.forEach(p => es.includes(p.el) || s.leave(p.el)); await s.wait(250); if (!watch) s.right(es[until], true); await chant(s, es, ks); es.forEach(e => s.sparkle(e, { n: 8 })); if (!watch) await s.praise(); await s.clear();
@@ -67,7 +68,7 @@ async function grow(s) {
       if (busy) return; if (cs[i] !== want()) { s.wrong(t); s.act(face, 'no', 500); if (await s.say('hint')) await chant(s, body, ks); return; }
       busy = true; s.act(t, 'jump', 350); s.sfx.note(i); s.sfx.munch(); s.act(face, 'munch', 500); const e = add(cs[i], 'bottom'); s.sparkle(e, { n: 12 }); if (ks.length < total) s.clap(t); else s.cheer(); s.say(cs[i]); await s.wait(420); busy = false; if (ks.length === total) { s.help(null); done(); }
     });
-    s.ask(r ? 'worm2' : 'worm'); await all; body.forEach((e, i) => setTimeout(() => s.act(e, 'jump', 400), i * 80)); s.act(face, 'cheer', 900); await s.say('grew'); await s.praise(); await s.clear();
+    s.ask(r ? 'worm2' : 'worm').then(async v => v && await chant(s, [...body], [...ks]) && s.say('what')); await all; body.forEach((e, i) => setTimeout(() => s.act(e, 'jump', 400), i * 80)); s.act(face, 'cheer', 900); await s.say('grew'); await s.praise(); await s.clear();
   }
   const pool = ['star', 'flower', 'sun', 'leaf', 'moon', 'apple'], at = pool.map((_, i) => [[25, 50, 75][i % 3], [42, 76][i / 3 | 0], [20, 50, 80][i % 3], [42, 66][i / 3 | 0]]), es = pool.map((k, i) => s.put(k, { at: at[i], w: 26, idle: 'bob', delay: i * 80, button: true, label: k })), mine = [];
   s.ask('own'); s.help(() => es.find((e, i) => !mine.includes(pool[i])));
@@ -82,6 +83,6 @@ async function recall(s) {
 }
 
 export default {
-  id: 'pattern', title: 'What comes next?', subject: 'Patterns', group: 2, lang: 'en', packs: ['pattern', 'shared'],
+  id: 'pattern', title: 'What comes next?', subject: 'Patterns', lang: 'en', packs: ['pattern', 'shared'],
   lines, praise: PRAISE, sticker: 'rabbit', scene: scene.bunting, steps: [song, show, next, grow, recall]
 };

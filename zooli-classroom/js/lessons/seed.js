@@ -55,7 +55,7 @@ async function planting(s) {
   s.ask('dig'); await dragAll(s, [{ el: e, to: g }], [g], { stay: false, onPlace: async () => { await s.glideTo(e, g, 420, 0, -.14); e.style.setProperty('--w', 9); s.sfx.drop(); await s.wait(300); s.leave(e, 260); } });
   g.classList.remove('over'); let n = 0; s.help(() => g); s.ask('cover');
   await new Promise(done => g.onclick = async () => {
-    if (n >= 3) return; const k = ++n; s.sfx.count(k - 1); s.act(g, 'munch', 400); s.sparkle(g, { n: 18, kind: 'dot', colours: ['#8a5a34', '#b07a4a', '#6b4120'], power: .8 }); if (k === 1) g.querySelector('.in').innerHTML = soil('shut'); const h = s.say('n' + k); if (k === 3) { g.onclick = null; await h; done(); }
+    if (n >= 3) return; const k = ++n; s.sfx.count(k - 1); s.act(g, 'munch', 400); s.sparkle(g, { n: 18, kind: 'dot', colours: ['#8a5a34', '#b07a4a', '#6b4120'], power: .8 }); if (k === 1) g.querySelector('.in').innerHTML = soil('shut'); const h = s.count(k); if (k === 3) { g.onclick = null; await h; done(); }
   });
   s.help(null); s.put('moon', { at: [80, 36, 78, 30], w: 22, idle: 'sway' }); s.sfx.magic(); await s.say('night'); await s.wait(500);
 }

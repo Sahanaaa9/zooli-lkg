@@ -141,3 +141,7 @@ button.it:active .in { scale: .93; }
 @keyframes petals { to { transform: rotate(360deg); } }
 @keyframes twinkle { 0%, 100% { transform: scale(.35) rotate(0); opacity: .4; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .playbtn .petals, .playbtn .tw { animation: none; } }
+/* the question in the empty box */
+.quest .in { animation: quest 2.3s .7s both; --c: #ffe46b; } .quest .glyph { --c: #ffe46b; }
+@keyframes quest { 0% { transform: scale(0) rotate(-40deg); } 16% { transform: scale(1.25) rotate(8deg); } 24%, 60% { transform: scale(1) rotate(-6deg); } 42% { transform: scale(1.06) rotate(7deg); } 78% { transform: scale(1.2); opacity: 1; } 100% { transform: scale(0) rotate(30deg); opacity: 0; } }
+@media (orientation: portrait) { .cap { width: 64%; } }

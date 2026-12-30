@@ -35,7 +35,7 @@ const fade = (g, on) => g && g.gain.setTargetAtTime(on ? 1 : 0, AC.currentTime, 
 export function setSounds(on) { if (on !== soundOn) { soundOn = on; fade(master, on); } }
 export function setVoice(on) { if (on !== voiceOn) { voiceOn = on; fade(talk, on); } }
 
-export const loadPack = name => packs[name] || (packs[name] = fetch(`assets/voice/${name}.json`)
+export const loadPack = name => packs[name] || (packs[name] = fetch(`assets/voice/${name}.json`, { cache: 'no-cache' })      /* never an older recording with a newer lesson */
   .then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => { delete packs[name]; return {}; }));
 
 async function clip(id, names) {
@@ -68,10 +68,16 @@ export async function speak(id, text, names) {
     playing = AC.createBufferSource(); playing.buffer = buf; playing.connect(talk); playing.start();
     ms = buf.duration * 1000 + 60; tell(true);
   }
+  line = { turn: me, from: performance.now(), ms };
   await sleep(ms);
   if (me !== turn) return false;
   hush();
   return true;
+}
+/** Waits until this share (0 to 1) of the line that has just begun is spoken, or until it is cut off. Keeps pictures and words together. */
+let line = null;
+export async function spokenUpTo(share) {
+  const me = turn; while (me === turn && !(line?.turn === me && performance.now() - line.from >= share * line.ms)) await new Promise(r => setTimeout(r, 30));
 }
 
 /** Clapping, under the voice and never waited for: 'clap', 'yay', 'hooray' or 'small'. */

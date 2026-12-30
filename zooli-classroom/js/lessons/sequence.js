@@ -58,13 +58,13 @@ async function show(s) {
   s.ask('two'); await fill(s, t.cards.filter(c => c.key > 1), t.holes.slice(1), { onWrong: (p, h) => s.say('h' + h.key), onDrop: p => s.sfx.count(p.key - 1), onFill: (p) => s.say(p.key === 2 ? 'three' : 'n' + p.key) });
   await count(s, t); await t.leave();
 }
-async function count(s, t) { for (const c of [...t.cards].sort((a, b) => a.key - b.key)) { s.act(c.el, 'jump', 450); s.sfx.count(c.key - 1); await s.say('n' + c.key); } }
+async function count(s, t) { for (const c of [...t.cards].sort((a, b) => a.key - b.key)) { s.act(c.el, 'jump', 450); s.sfx.count(c.key - 1); await s.count(c.key); } }
 
 /* 3 · a short train, then the long one */
 async function load(s) {
   for (const n of [3, 5]) {
     const t = train(s, n, mixed(n)); s.ask('t' + n);
-    await fill(s, t.cards, t.holes, { onWrong: (p, h) => s.say('h' + h.key), onDrop: p => s.sfx.count(p.key - 1), onFill: p => s.say('n' + p.key) });
+    await fill(s, t.cards, t.holes, { onWrong: (p, h) => s.say('h' + h.key), onDrop: p => s.sfx.count(p.key - 1), onFill: p => s.count(p.key) });
     s.right(null, true); await count(s, t); await t.leave(); await s.clear();
   }
 }
@@ -76,7 +76,7 @@ async function amounts(s) {
   at.forEach((a, i) => s.put(step(i + 1), { at: [a[0], a[1] + 12, a[2], a[3] + 6.700], w: 17 + (innerWidth > innerHeight ? 9 : 0), h: 5.500, delay: i * 110, z: 1, cls: 'prop' }));
   const w = innerWidth > innerHeight ? 17 : 15.500, holes = at.map((a, i) => ({ key: i + 1, el: s.put('<i></i>', { at: a, w, delay: i * 110, cls: 'want', button: true, label: 'Empty step' }) }));
   const low = grid(5, { wide: 5, tall: 3, gap: 19, y: 86, pgap: 29, py: 83, pdy: 15 }), pieces = mixed(5).map((k, i) => ({ key: k, el: s.put(herd(k), { at: low[i], w, delay: 500 + i * 90, button: true, label: `${k} ladybirds`, cls: 'paper' }) }));
-  s.ask('g'); await fill(s, pieces, holes, { onWrong: (p, h) => s.say('gh' + h.key), onDrop: p => s.sfx.count(p.key - 1), onFill: p => s.say('n' + p.key) });
+  s.ask('g'); await fill(s, pieces, holes, { onWrong: (p, h) => s.say('gh' + h.key), onDrop: p => s.sfx.count(p.key - 1), onFill: p => s.count(p.key) });
   for (const p of [...pieces].sort((a, b) => a.key - b.key)) { s.act(p.el, 'jump', 450); s.sfx.count(p.key - 1); await s.wait(300); } s.right(pieces.find(p => p.key === 5).el, true); await s.say('gd');
 }
 
@@ -90,7 +90,7 @@ async function hop(s) {
     pads.forEach((p, i) => p.onclick = async () => {
       if (busy || i < n) return; if (i !== n) { s.wrong(p); if (++miss > 1) { pads[n].classList.add('glow'); setTimeout(() => pads[n]?.classList.remove('glow'), 2200); } return s.say(n ? 'h' + (n + 1) : 'again'); }
       busy = true; s.sfx.boing(); s.act(frog, 'jump', 520); await s.glideTo(frog, p, 520, 0, -.55); s.sfx.splash(); s.sfx.count(n); s.act(p, 'grow'); s.sparkle(p, { n: 14, kind: 'dot', colours: ['#fff', '#8fd2ff'] }); p.classList.remove('glow'); if (n < 4) s.clap(p);
-      const h = s.say('n' + ++n); miss = 0; if (n === 5) { s.help(null); await h; done(); } else busy = false;
+      const h = s.count(++n); miss = 0; if (n === 5) { s.help(null); await h; done(); } else busy = false;
     });
     s.ask(round ? 'hop2' : 'hop'); await all; s.right(frog, true); await s.say('frog'); await s.praise(); await s.clear();
   }

@@ -37,10 +37,10 @@ async function meet(s) {
   await haul(s, sun, [50, 28, 50, 27], p => { w.set(.3 * (1 - p)); if (p * 3.200 > n + 1 && buds[n]) { const b = buds[n++]; s.sfx.count(n); b.classList.remove('unlit'); b.style.transition = 'width .7s, height .7s'; b.style.setProperty('--w', 24); s.sparkle(b, { n: 12 }); } }); sun.classList.remove('beat'); s.ui.caption(''); s.sparkle(sun, { n: 40, power: 1.4, colours: ['#ffe46b', '#fff', '#ffc12e'] }); s.act(sun, 'spin', 900); await s.say('sun1'); await s.say('sun2');
   await s.say('sun4');
   /* the sun goes, the moon comes */
-  const h = s.say('bye'); w.to(1, 4200); await s.glide(sun, [78, 74, 82, 74], 4200); await h; sun.remove(); s.sfx.crickets();
+  const h = s.say('bye'); await s.upTo(.6); w.to(1, 4200); await s.glide(sun, [78, 74, 82, 74], 4200); await h; sun.remove(); s.sfx.crickets();
   const moon = w.light('moon', { at: [50, 56, 50, 56], w: 36, cls: 'light moon beat' }); s.ask('moon0'); await haul(s, moon, [50, 28, 50, 27]); moon.classList.remove('beat'); s.ui.caption(''); s.sfx.magic(); s.sparkle(moon, { n: 30, colours: ['#fff', '#cfdcff', '#ffe46b'] }); await s.say('moon1'); await s.say('moon2');
   const stars = [[20, 26, 18, 17], [33, 14, 24, 40], [68, 13, 78, 40], [81, 27, 82, 17]].map((at, i) => s.put('star', { at, w: 15, z: 1, delay: i * 130, cls: 'unlit', button: true, label: 'star', idle: 'float' })); s.ask('stars');
-  await sweep(s, stars, (e, k) => { e.classList.remove('unlit'); s.act(e, 'spin', 700); s.sfx.note(k); s.sfx.twinkle(k * 2); s.sparkle(e, { n: 22, colours: ['#ffe46b', '#fff'] }); s.say('n' + k); }); await s.wait(900);
+  await sweep(s, stars, (e, k) => { e.classList.remove('unlit'); s.act(e, 'spin', 700); s.sfx.note(k); s.sfx.twinkle(k * 2); s.sparkle(e, { n: 22, colours: ['#ffe46b', '#fff'] }); s.count(k); }); await s.wait(900);
   s.ui.caption(''); stars.forEach((e, i) => setTimeout(() => s.act(e, 'cheer', 800), i * 120)); await s.right(moon, true); await s.say('all'); await s.wait(300);
 }
 

@@ -165,7 +165,7 @@ const AROUND = [[15, 42, 20, 86], [85, 42, 80, 86], [15, 78, 50, 88], [85, 78, 3
 export async function popOut(s, names, each) {
   const out = [];
   for (const [i, n] of names.entries()) {
-    const e = s.put(n, { at: AROUND[i], w: 21, z: 4, idle: 'bob' }); out.push(e); sfx.pop(); s.sparkle(e, { n: 12 }); await (each ? each(i) : s.wait(350)); await s.wait(150);
+    const e = s.put(n, { at: AROUND[i], w: 21, z: 4, idle: 'bob' }); out.push(e); sfx.pop(); s.sparkle(e, { n: 12 }); await (each ? each(i) : s.wait(350)); await s.wait(each ? 450 : 150);
   }
   out.forEach((e, i) => setTimeout(() => s.act(e, 'jump'), i * 90)); return out;
 }

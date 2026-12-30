@@ -12,7 +12,7 @@ const heading = (a, b) => { const t = 2 * Math.atan2(b[1] - a[1], b[0] - a[0]); 
 const dots = d => known[d] ||= d.flatMap(q => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', q); const n = p.getTotalLength(), k = Math.max(2, Math.round(n / 3)), at = i => { const a = p.getPointAtLength(n * i / k); return [a.x, a.y]; }; return Array.from({ length: k + 1 }, (_, i) => [...at(i), ...heading(at(Math.max(0, i - 1)), at(Math.min(k, i + 1)))]); });
 const frame = p => { const x = p.map(a => a[0]), y = p.map(a => a[1]), l = Math.min(...x), t = Math.min(...y); return [l, t, Math.max(...x) - l, Math.max(...y) - t]; };
 /* a drawing (a list of strokes) as about 120 even points; the small shakes of the hand are smoothed away */
-function even(strokes) {
+export function even(strokes) {
   const size = Math.max(...frame(strokes.flat()).slice(2), 1), step = size / 45, out = [];
   for (const st of strokes) {
     const p = [st[0]]; let need = step;
@@ -25,7 +25,7 @@ function even(strokes) {
 }
 /** How far is a drawing from a pattern? 0 is the same; a child's crooked letter is about .06, another letter .12 or more.
     The drawing is first moved, straightened a little and stretched onto the pattern. */
-function away(ink, d, missing) {
+export function away(ink, d, missing) {
   const t = dots(d), [tx, ty, tw, th] = frame(t), S = Math.max(tw, th); let best = 9;
   for (const lean of [-.22, 0, .22]) {
     const p = ink.map(([x, y, c, s]) => [x + lean * y, y, c, s]), [ix, iy, iw, ih] = frame(p), k = S / Math.max(iw, ih, 1), fit = (a, b) => Math.min(k * 1.7, Math.max(k * .6, a / Math.max(b, 1))), sx = fit(tw, iw), sy = fit(th, ih);
@@ -40,14 +40,15 @@ function away(ink, d, missing) {
 /** Is this drawing (a list of strokes) one of the `ways`? Crooked, wobbly or leaning is fine. It is only turned down when it looks like
     nothing on the list, or when it is clearly nearer to one of the `others`.
     kind: 0 while the child may still be writing, 1 once the hand rests, and one more after each miss, up to 3 */
-const KIND = [[.09, 1, .7], [.11, 1.06, .7], [.12, 1.08, .55], [.135, 1.1, .55]];
-export function looksLike(strokes, ways, others = [], kind = 0) {
+const KIND = [[.09, 1, .7], [.12, 1.08, .6], [.135, 1.1, .5], [.155, 1.15, .4]];
+export function looksLike(strokes, ways, others = [], kind = 0, easy = false) {
+  if (easy && kind) kind = 3;
   const ink = even(strokes), [close, slack, whole] = KIND[Math.min(3, kind)]; if (ink.length < 8) return false;
   const a = Math.min(...ways.map(d => away(ink, d, whole)));
   return a < close && others.every(o => a <= away(ink, o, .7) * slack);
 }
 
-/** o: d [svg paths], box (as for write), also [other ways to write it], not [patterns it could be mixed up with], at, size, colour, ms.
+/** o: d [svg paths], box (as for write), also [other ways to write it], not [patterns it could be mixed up with], at, size, colour, ms, quest (a question mark pops up first), easy (be kind from the first try).
     Resolves with the drawing when it looks right. After a miss the chalk shows once more how to do it. */
 export function practise(s, o) {
   return new Promise(done => {
@@ -64,12 +65,12 @@ export function practise(s, o) {
       if (last) strokes.at(-1).push(q); else strokes.push([q]);
       last = q; if (Math.random() < .3) sfx.scratch();
     };
-    const good = kind => { const [, , w, h] = frame(ink); return ink.length > 8 && Math.max(w, h) > N * .22 && looksLike(strokes, [o.d, ...(o.also || [])], o.not, kind); };
-    const won = async () => { busy = true; clearTimeout(idle); s.help(null); cv.onpointerdown = cv.onpointermove = null; await comeAlive(); done(host); };
+    const good = kind => { const [, , w, h] = frame(ink); return ink.length > 8 && Math.max(w, h) > N * .22 && looksLike(strokes, [o.d, ...(o.also || [])], o.not, kind, o.easy) || (kind > 2 && ink.length > 40 && Math.max(w, h) > N * .3); };      /* after two misses, any honest try is good */
+    const won = async () => { busy = true; clearTimeout(idle); s.help(null); cv.onpointerdown = cv.onpointermove = null; s.el.removeEventListener('pointerdown', near); await comeAlive(); done(host); };
     const check = () => {
       if (busy || !s.alive || !ink.length) return;
       if (good(0)) return won();
-      clearTimeout(idle); idle = setTimeout(() => { if (busy || !s.alive || last) return; if (good(1 + miss)) won(); else idle = setTimeout(again, 1600); }, 1600);   /* a letter may need more strokes, so wait; then look again, more kindly */
+      clearTimeout(idle); idle = setTimeout(() => { if (busy || !s.alive || last) return; if (good(1 + miss)) won(); else idle = setTimeout(again, 2800); }, 1600);   /* a letter may need more strokes, so wait; then look again, more kindly */
     };
     /* what the child wrote fills with a rainbow and hops */
     const comeAlive = async () => {
@@ -87,8 +88,12 @@ export function practise(s, o) {
     const demo = { d: o.d, box: [-8, -8, 116, 116], at: o.at || [50, 57, 50, 51], w: size * .9, line: 9, colour: '#fffdf2', ms: o.ms || 700 }; let ghost = null;
     const show = async () => { const e = await write(s, demo); await s.wait(500); s.leave(e); await s.wait(300); };
     cv.onpointerdown = e => { if (busy) return; try { cv.setPointerCapture(e.pointerId); } catch { /* fine */ } clearTimeout(idle); last = null; line(point(e)); };
+    /* a finger often starts a little outside the box */
+    const near = e => { if (e.target === cv || e.target.closest('button') || !cv.onpointerdown) return; const [x, y] = point(e), m = N * .22; if (x > -m && y > -m && x < N + m && y < N + m) cv.onpointerdown(e); }; s.el.addEventListener('pointerdown', near);
     cv.onpointermove = e => { if (last && !busy) line(point(e)); };
     cv.onpointerup = cv.onpointercancel = () => { if (!last) return; last = null; s.lastTouch = performance.now(); check(); };
+    /* a question mark pops up in the empty box and vanishes: what comes here? */
+    if (o.quest) { const q = s.put('<b class="glyph">?</b>', { at: o.at, w: size * .7, z: 6, from: 'none', cls: 'quest' }); q.style.pointerEvents = 'none'; setTimeout(() => s.alive && q.isConnected && sfx.pop(), 700); setTimeout(() => { if (s.alive && q.isConnected) { sfx.twinkle(5); s.sparkle(q, { n: 14, colours: ['#ffe46b', '#fff'] }); } q.remove(); }, 3000); cv.addEventListener('pointerdown', () => q.remove(), { once: true }); }
     host.pattern = { d: o.d, k: N };                              /* the test player writes this */
     s.help(() => !busy && !ink.length && host);
   });

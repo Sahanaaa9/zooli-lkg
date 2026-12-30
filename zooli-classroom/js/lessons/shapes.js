@@ -65,7 +65,7 @@ async function meet(s) {
       hit.onclick = async () => {
         if (hit.dataset.on) return; hit.dataset.on = 1; hit.style.pointerEvents = 'none'; const q = ++n; show.setAttribute('stroke', [INK.pink, INK.green, INK.orange, INK.purple][q - 1]); show.setAttribute('opacity', 1); show.setAttribute('stroke-width', 13); s.sfx.count(q - 1);
         const t = document.createElementNS('http://www.w3.org/2000/svg', 'text'); t.textContent = q; for (const [a, b] of Object.entries({ x: (x + u) / 2 + ((x + u) / 2 - 50) * .32, y: (y + v) / 2 + ((y + v) / 2 - 50) * .32 + 6, 'text-anchor': 'middle', class: 'sidenum' })) t.setAttribute(a, b); svg.append(t);
-        const h = s.say('n' + q); if (q === total) { await h; done(); }
+        const h = s.count(q); if (q === total) { await h; done(); }
       };
     }));
     s.help(() => svg.querySelector('.side:not([data-on])')); s.ask('m_' + k); await all; s.help(null); s.right(e, true); await s.say('r_' + k); await s.wait(300); await s.clear();
