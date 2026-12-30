@@ -127,9 +127,9 @@ export const hide = names => async s => { guide(s); for (const [i, n] of names.e
 export const feed = rounds => async s => {
   guide(s);
   for (const [i, { name, zone, food, other }] of rounds.entries()) {
-    const at = upright() ? [50, 42, 52, 43] : [50, 45, 50, 45], e = await travel(s, zone, () => beast(s, name, at, { k: name === 'giraffe' ? .9 : .88 }));
+    const at = upright() ? [50, 42, 52, 48] : [50, 45, 50, 45], e = await travel(s, zone, () => beast(s, name, at, { k: name === 'giraffe' ? .9 : .88 }));
     if (!i) await s.say('hungry'); s.sfx.soft(); s.act(e, 'no', 500);
-    const foods = shuffle([{ ...food, ok: true }, ...other]).map((f, k) => ({ ...f, el: s.put(f.art, { at: [36 + k * 23, 84, 42 + k * 24, 86], w: 20, z: 9, delay: k * 140, idle: 'bob', button: true, label: f.label, cls: 'food' }) })), good = foods.find(f => f.ok); s.ask('e_' + name); s.help(() => [good.el, e]);
+    const foods = shuffle([{ ...food, ok: true }, ...other]).map((f, k) => ({ ...f, el: s.put(f.art, { at: [36 + k * 23, 84, 21 + k * 29, 78], w: upright() ? 24 : 20, z: 9, delay: k * 140, idle: 'bob', button: true, label: f.label, cls: 'food' }) })), good = foods.find(f => f.ok); s.ask('e_' + name); s.help(() => [good.el, e]);
     await new Promise(go => foods.forEach(f => draggable(s, f.el, () => [e], () => {
       if (!f.ok) { s.tries++; s.sfx.soft(); live(e, 'nope', 700); s.say(f.why || 'try_food').then(v => v && s.asked && s.repeat()); return false; }
       const r = s.where(e, name === 'monkey' ? 0 : -.18, name === 'giraffe' ? -.2 : name === 'monkey' ? -.08 : .1); s.help(null); s.ui.caption(''); f.el.style.transition = 'left .35s, top .35s, transform .35s'; s.place(f.el, r); go(); return true; })));
@@ -141,7 +141,7 @@ export const feed = rounds => async s => {
 export const babies = rounds => async s => {
   guide(s);
   for (const [i, { name, zone, moms }] of rounds.entries()) {
-    const wide = !upright(), two = moms.length > 1, order = two ? shuffle(moms) : moms, at = two ? [[37, 42, 27, 32], [81, 42, 72, 34]] : [[70, 44, 58, 36]], k = two ? (wide ? .8 : .66) : .96, got = await travel(s, zone, () => ({ moms: order.map((m, j) => beast(s, m, at[j], { k: m === 'giraffe' ? k * .92 : k, mother: true })), baby: beast(s, name, [118, name === 'giraffe' ? 71 : 78, 120, 76], { baby: true, k: name === 'giraffe' ? .86 : 1.05, put: { z: 9 } }) })), mom = got.moms.find(m => m.kind === name), b = got.baby;
+    const wide = !upright(), two = moms.length > 1, order = two ? shuffle(moms) : moms, at = two ? [[37, 42, 27, 48], [81, 42, 74, 50]] : [[70, 44, 58, 48]], k = two ? (wide ? .8 : .66) : .96, got = await travel(s, zone, () => ({ moms: order.map((m, j) => beast(s, m, at[j], { k: m === 'giraffe' ? k * .92 : k, mother: true })), baby: beast(s, name, [118, name === 'giraffe' ? 71 : 78, 120, 76], { baby: true, k: name === 'giraffe' ? .86 : 1.05, put: { z: 9 } }) })), mom = got.moms.find(m => m.kind === name), b = got.baby;
     if (!i) await s.say('babies'); await walk(s, b, two ? [59, name === 'giraffe' ? 71 : 78, 50, 76] : [40, 78, 48, 78], 1900); live(b, 'happy', 1800); s.act(b, 'jump', 600); await s.say('b_' + name); s.ask('w_' + name); s.help(() => [b, mom]);
     b.addEventListener('pointerdown', () => live(b, 'walk')); b.addEventListener('pointerup', () => still(b, 'walk'));
     await new Promise(go => { draggable(s, b, () => got.moms, m => { still(b, 'walk'); if (m !== mom) { s.tries++; s.sfx.soft(); live(m, 'nope', 700); s.say('not_mom'); return false; } go(); return true; }); got.moms.forEach(m => m.addEventListener('click', () => { if (b.classList.contains('picked')) b.dispatchEvent(new CustomEvent('dropon', { detail: m })); else { s.act(m, 'jump', 500); live(m, 'happy', 700); } })); });
@@ -155,8 +155,8 @@ export const moves = list => async s => {
   guide(s);
   for (const { name, zone, how, beat } of list) {
     const e = await travel(s, zone, () => beast(s, name, name === 'giraffe' ? [54, 58, 53, 56] : STAND())); live(e, 'happy', 1200); await s.say('v_' + name);
-    live(e, how); let on = true; (async () => { while (on && s.alive) { s.sfx[beat](); await s.wait(700); } })(); await s.wait(1600); on = false; s.ask('g_' + name); on = true;
-    s.ui.host.classList.add('party'); for (let i = 0; i < 9; i++) { s.sfx[beat](); s.sfx.note(i % 4); if (i % 3 === 2) s.sparkle(e, { n: 14 }); await s.wait(760); }
+    live(e, how); let on = true; (async () => { while (on && s.alive) { s.sfx[beat](2); await s.wait(700); } })(); await s.wait(1600); on = false; s.ask('g_' + name); on = true;
+    s.ui.host.classList.add('party'); for (let i = 0; i < 9; i++) { s.sfx[beat](i); s.sfx.note(i % 4); if (i % 3 === 2) s.sparkle(e, { n: 14 }); await s.wait(760); }
     on = false; s.ui.host.classList.remove('party'); s.ui.caption(''); still(e, how); s.cheer(e); live(e, 'happy', 1800); await s.say('n_' + name);
   }
 };
@@ -166,7 +166,7 @@ export const ride = stops => async s => {
   const wide = !upright(); place(s, 'park'); const jeep = s.put(`<span class="riders"><img src="assets/img/girl.webp" alt="" draggable="false"><span class="guide"><img src="assets/img/guide.webp" alt="" draggable="false">${HAT}</span><img src="assets/img/boy.webp" alt="" draggable="false"></span>${JEEP}`, { at: [18, 77, 26, 84], w: wide ? 52 : 46, h: wide ? 38 : 34, z: 15, from: 'left', cls: 'stay jeepbox', button: true, label: 'jeep' });
   await s.say('jeep'); s.ask('drive'); await haul(s, jeep, [32, 77, 44, 84], () => jeep.classList.add('jolt')); s.ui.caption(''); s.sfx.toot();
   for (const [i, { ask, who, zone, also }] of stops.entries()) {
-    jeep.classList.add('jolt'); const ks = shuffle([who, also]), spots = wide ? [[52, 40, 0, 0], [82, 42, 0, 0]] : [[0, 0, 28, 32], [0, 0, 73, 50]];
+    jeep.classList.add('jolt'); const ks = shuffle([who, also]), spots = wide ? [[52, 40, 0, 0], [82, 42, 0, 0]] : [[0, 0, 27, 47], [0, 0, 73, 58]];
     const es = await travel(s, zone, () => ks.map((k, j) => beast(s, k, spots[j], { k: (k === 'giraffe' ? .74 : .72) * (wide ? 1 : .86) }))); jeep.classList.remove('jolt'); const e = es[ks.indexOf(who)];
     if (who === 'lion') await s.hear('lion'); es.forEach(x => live(x, 'happy', 900)); s.ask(ask); s.help(() => e);
     await new Promise(go => es.forEach(x => x.onclick = async () => { if (x === e) return go(); live(x, 'happy', 900); s.act(x, 'jump', 500); await s.say('i_' + x.kind) && s.asked && s.repeat(); })); s.help(null); s.ui.caption(''); es.forEach(x => x.onclick = null);
